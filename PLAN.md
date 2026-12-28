@@ -54,6 +54,11 @@ What is different here (I read abstracts and summaries, not every paper in full,
 
 The requests and known-good answers are my own work with help from Claude; no dataset was used.
 
+## How far the checks can be trusted
+- **Textbook.** Cantilever within 0.1%; plate with a hole within 0.4% on the finest of three meshes.
+- **Finer mesh** (`results/finer-mesh.json`). All 30 known-good parts solved again on a mesh 1.4 times finer. Bending changes 0.2% typically, 3.4% at most. Stress changes 1.4% typically, but 23% and 14% for two parts where the highest stress sits next to a screw. One of 30 verdicts changes. So a part close to the limit can go either way, and the winners of the sealed test are checked again on the finer mesh.
+- **Grader** (`results/grader-test.json`). 60 of 60 good parts pass, 382 of 382 wrong parts fail, 380 for the reason I expected. The other two were "too thin" parts so thin that they fell apart, so they failed as "not one piece".
+
 ## Prompt versions (tuned on the 10 practice requests only)
 - **v0** Plain CadQuery or OpenSCAD. Both first tries failed on shape or on a made-up command. Dropped.
 - **v1** Helper commands `block`, `rod_x`, `rod_y`, `rod_z`. Practice, one seed: 1 of 10 right on the first try in each language; with the loop 2 of 10 (CadQuery) and 1 of 10 (OpenSCAD). Reading the 57 misses showed three faults of mine: the feedback always advised "1.4 times thicker", even for a part that was too heavy; a piece with no thickness gave an error message that explains nothing; and the model repeated its own program word for word.

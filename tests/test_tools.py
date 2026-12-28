@@ -23,11 +23,12 @@ def test_plate_with_a_hole():
 
 @pytest.mark.parametrize('name', ['bracket-20kg', 'fork-60kg'])
 def test_grader(name):
+    # made too thin, the cheeks of a fork are narrower than their pin hole and come apart: 'not one piece' is then right too
     spec = requests()[name]
     for case, (language, code, must) in cases(spec).items():
         r = run(language, code, spec)
         failed = [k for k, c in r['checks'].items() if not c['ok']]
-        assert (r['passed'] if must is None else any(k in failed for k in must)), (case, failed)
+        assert (r['passed'] if must is None else any(k in failed for k in [*must, *(['solid'] if case == 'too thin' else [])])), (case, failed)
 
 
 def test_a_post_bends_like_the_formula_says():
