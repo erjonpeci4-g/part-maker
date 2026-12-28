@@ -66,7 +66,7 @@ def worker():
                 job['doing'] = 'The model is writing the part' if n == 0 else 'The model is fixing it'
                 r = one_try(job['spec'], 'cadquery', job['seed'], n, 'loop', before, shop, JOBS / job['id'] / str(n + 1))
                 job['tries'].append(dict(summary(r['report']), code=ask.program(r['code'], 'cadquery'), files=f'/made/{job["id"]}/{n + 1}/'))
-                before = (r['code'], r['report'])
+                before = r['next']
                 if r['report']['passed']:
                     break
             job['state'] = 'done'

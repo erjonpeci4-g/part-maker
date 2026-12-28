@@ -35,15 +35,32 @@ S = [
     ('what is the weather today', dict(kind='none')),
 ]
 
+# Written after the first 24 had been used to fix the form, and never used for fixing.
+NEW = [
+    ('wall bracket for a microwave, 18 kilos, 35 cm deep', dict(kind='wall_bracket', kg=18, length=350)),
+    ('plastic hook for keys, half a kilo is enough, 4 cm peg', dict(kind='peg_hook', length=40, material='pla')),
+    ('metal strip, holes 90 mm apart, pulled with 450 kg', dict(kind='strap', kg=450, length=90)),
+    ('steel bar over a gap of 60 cm for a 70 kg person', dict(kind='bar', kg=70, length=600, material='steel')),
+    ('aluminium ceiling plate for a swing chair, 110 kg', dict(kind='ceiling_plate', kg=110, material='aluminium')),
+    ('something to lift an engine of 250 kg with a crane hook', dict(kind='lifting_eye', kg=250)),
+    ('pedal crank 17 cm, 60 kg at the end', dict(kind='lever', kg=60, length=170)),
+    ('short round pole on the ground 200 mm tall, pushed with 15 kg', dict(kind='post', kg=15, height=200)),
+    ('saddle over a cable that a 90 kg person can step on', dict(kind='pipe_bridge', kg=90)),
+    ('Z bracket for a raised floor, 35 kg, stainless', dict(kind='step_bracket', kg=35, material='stainless')),
+    ('two cheeks with a pin to pull 120 kg upwards', dict(kind='fork', kg=120)),
+    ('a wooden chair', dict(kind='none')),
+]
+
 if __name__ == '__main__':
-    rows = []
-    for s, want in S:
+    import sys
+    rows, new = [], 'new' in sys.argv
+    for s, want in NEW if new else S:
         got = form_from(s)
         said = {k: v for k, v in got.items() if v is not None}
         wrong = [k for k in want if got.get(k) != want[k]] + ([k for k in said if k not in want] if want['kind'] != 'none' else [])
         rows.append(dict(sentence=s, want=want, got=said, wrong=wrong))
         print('ok ' if not wrong else 'BAD', s, '' if not wrong else (wrong, said), flush=True)
     out = dict(sentences=len(rows), kind_right=sum('kind' not in r['wrong'] for r in rows), all_right=sum(not r['wrong'] for r in rows), rows=rows)
-    Path(__file__).parent.parent.joinpath('results/sentences.json').write_text(json.dumps(out, indent=1))
+    Path(__file__).parent.parent.joinpath(f'results/sentences{"-new" if new else ""}.json').write_text(json.dumps(out, indent=1))
     print({k: v for k, v in out.items() if k != 'rows'})
     ask.unload()

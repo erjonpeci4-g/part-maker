@@ -88,5 +88,12 @@ def form_from(sentence, seed=1):
         v, scales = out.get(k), ((1, 1000, .4536, .001, .4536) if k == 'kg' else (1, 10, 1000, 25.4))
         if v is not None and not any(abs(v - s * m) < .02 * abs(v) for s in said for m in scales):
             out[k] = None
+    if out.get('kg') and out['kg'] >= 1000 and out['kg'] / 1000 in said and not re.search(r'\bton|\d\s*t\b', text):
+        out['kg'] /= 1000
+    if out['kind'] == 'post' and out.get('length') and not out.get('height') and re.search(r'\b(high|tall|height)\b', text):
+        out['length'], out['height'] = None, out['length']  # "length" is the foot of a post
+    sizes = re.findall(r'(\d+(?:\.\d+)?)\s*(mm|cm|m)\b', text)
+    if out['kind'] != 'none' and len(sizes) == 1 and not any(out.get(k) for k in ('length', 'width', 'height', 'hole')):
+        out['length'] = float(sizes[0][0]) * dict(mm=1, cm=10, m=1000)[sizes[0][1]]
     out['material'] = next((m for m in ('stainless', 'aluminium', 'pla', 'steel') if re.search(WORDS[m], text)), None)
     return out

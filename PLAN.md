@@ -62,7 +62,8 @@ The requests and known-good answers are my own work with help from Claude; no da
 ## Prompt versions (tuned on the 10 practice requests only)
 - **v0** Plain CadQuery or OpenSCAD. Both first tries failed on shape or on a made-up command. Dropped.
 - **v1** Helper commands `block`, `rod_x`, `rod_y`, `rod_z`. Practice, one seed: 1 of 10 right on the first try in each language; with the loop 2 of 10 (CadQuery) and 1 of 10 (OpenSCAD). Reading the 57 misses showed three faults of mine: the feedback always advised "1.4 times thicker", even for a part that was too heavy; a piece with no thickness gave an error message that explains nothing; and the model repeated its own program word for word.
-- **v2** Error messages say which side has no thickness; the advice follows from what was measured (how many times lighter or thicker); the old program is quoted in the question; no stress sums asked for.
+- **v2** Error messages say which side has no thickness; the advice follows from what was measured (how many times lighter or thicker); the old program is quoted in the question; no stress sums asked for. Practice, one seed: still 1 of 10 on the first try in each language; with the loop 7 of 10 (CadQuery) and 5 of 10 (OpenSCAD). All six bracket runs failed the same way: the arm was put on top of z = 80 instead of under it.
+- **v3** The example in the prompt has a piece whose *top* face is given; the advice says which side to move a piece that sticks out; an answer without a program costs a try but the next question goes back to the last real program; OpenSCAD: every piece inside union().
 
 ## Status
 **Done and checked:** container with all four tools; textbook checks (cantilever within 0.1%, plate with a hole within 0.4% on the finest mesh); 30 requests with fitted known-good answers, frozen before any model saw the sealed ones; builder and grader containers with 8 escape tests passing; page looked at on desktop and phone width.

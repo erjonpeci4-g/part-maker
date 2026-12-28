@@ -31,7 +31,7 @@ def score(report):
 
 
 def one_try(spec, language, seed, number, mode, before, shop, folder):
-    """before: (code, report) of the try before this one, or None."""
+    """before: (code, report) of the last try that had a program, or None. An answer without a program still costs a try."""
     text = request_text(spec)
     if number == 0 or mode == 'again' or not before:
         messages = ask.first_question(text, language)
@@ -40,4 +40,8 @@ def one_try(spec, language, seed, number, mode, before, shop, folder):
         messages = ask.repair_question(text, language, code, without_strength(report) if mode == 'shape' else report)
     answer = ask.chat(messages, seed * 1000 + number)
     code = ask.code_in(answer)
-    return dict(number=number, answer=answer, code=code, report=shop.make_and_grade(folder, ask.program(code, language), language, spec))
+    if not code:
+        report = dict(passed=False, checks=dict(runs=dict(ok=False, problems=['the answer had no program in it'])))
+        return dict(number=number, answer=answer, code=code, report=report, next=before)
+    report = shop.make_and_grade(folder, ask.program(code, language), language, spec)
+    return dict(number=number, answer=answer, code=code, report=report, next=(code, report))

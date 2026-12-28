@@ -38,6 +38,7 @@ def test_code_is_taken_out_of_the_answer():
     assert ask.code_in('# thick\n```python\na = 1\n```\nbye') == 'a = 1\n'
     assert ask.code_in('```openscad\ncube(1);') == 'cube(1);\n'
     assert ask.code_in('cube(1);') == 'cube(1);\n'
+    assert ask.code_in('Make it 12 mm thick, so x from 0 to 12.') == ''
 
 
 def report(**failed):

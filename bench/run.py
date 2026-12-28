@@ -67,7 +67,7 @@ def main():
                 for number in range(1, TRIES):
                     if content(last['report'], mode) or time.time() > end + 300:
                         break
-                    last = attempt(mode, number, (last['code'], last['report']))
+                    last = attempt(mode, number, last['next'])
         shop.close()
 
     threads = [threading.Thread(target=work, args=(k,)) for k in range(a.threads)]

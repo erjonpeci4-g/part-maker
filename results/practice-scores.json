@@ -1,0 +1,259 @@
+{
+ "cadquery": {
+  "first": {
+   "met": 1,
+   "of": 10,
+   "share": 0.1,
+   "low": 0.0,
+   "high": 0.3,
+   "requests_ever": 1
+  },
+  "loop": {
+   "met": 7,
+   "of": 10,
+   "share": 0.7,
+   "low": 0.4,
+   "high": 1.0,
+   "requests_ever": 7
+  },
+  "again": {
+   "met": 1,
+   "of": 1,
+   "share": 1.0,
+   "low": 1.0,
+   "high": 1.0,
+   "requests_ever": 1
+  },
+  "shape": {
+   "met": 1,
+   "of": 2,
+   "share": 0.5,
+   "low": 0.0,
+   "high": 1.0,
+   "requests_ever": 1
+  },
+  "loop minus first": {
+   "points": 0.6,
+   "low": 0.3,
+   "high": 0.9
+  },
+  "after each try": {
+   "loop": [
+    0.1,
+    0.4,
+    0.7,
+    0.7
+   ],
+   "again": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "failed checks": {
+   "first: weight": 6,
+   "first: size": 3,
+   "first: shape": 3,
+   "end: size": 3,
+   "end: shape": 3,
+   "first: holes": 2,
+   "end: holes": 1,
+   "end: weight": 1,
+   "first: strength": 1
+  },
+  "shape right on the first try": 0.7,
+  "per request": {
+   "bracket-20kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 1
+   },
+   "bracket-6kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 1
+   },
+   "bracket-printed": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 1
+   },
+   "strap-900kg": {
+    "first": 0,
+    "loop": 1,
+    "again": 0,
+    "of": 1
+   },
+   "strap-500kg": {
+    "first": 1,
+    "loop": 1,
+    "again": 1,
+    "of": 1
+   },
+   "bar-100kg": {
+    "first": 0,
+    "loop": 1,
+    "again": 0,
+    "of": 1
+   },
+   "bar-40kg": {
+    "first": 0,
+    "loop": 1,
+    "again": 0,
+    "of": 1
+   },
+   "ceiling-60kg": {
+    "first": 0,
+    "loop": 1,
+    "again": 0,
+    "of": 1
+   },
+   "ceiling-25kg": {
+    "first": 0,
+    "loop": 1,
+    "again": 0,
+    "of": 1
+   },
+   "ceiling-printed": {
+    "first": 0,
+    "loop": 1,
+    "again": 0,
+    "of": 1
+   }
+  }
+ },
+ "openscad": {
+  "first": {
+   "met": 1,
+   "of": 10,
+   "share": 0.1,
+   "low": 0.0,
+   "high": 0.3,
+   "requests_ever": 1
+  },
+  "loop": {
+   "met": 5,
+   "of": 10,
+   "share": 0.5,
+   "low": 0.2,
+   "high": 0.8,
+   "requests_ever": 5
+  },
+  "again": {
+   "met": 1,
+   "of": 1,
+   "share": 1.0,
+   "low": 1.0,
+   "high": 1.0,
+   "requests_ever": 1
+  },
+  "shape": {
+   "met": 1,
+   "of": 2,
+   "share": 0.5,
+   "low": 0.0,
+   "high": 1.0,
+   "requests_ever": 1
+  },
+  "loop minus first": {
+   "points": 0.4,
+   "low": 0.1,
+   "high": 0.7
+  },
+  "after each try": {
+   "loop": [
+    0.1,
+    0.3,
+    0.4,
+    0.5
+   ],
+   "again": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "failed checks": {
+   "end: size": 4,
+   "first: weight": 4,
+   "first: size": 3,
+   "first: solid": 2,
+   "first: shape": 2,
+   "end: shape": 2,
+   "end: solid": 1,
+   "first: strength": 1,
+   "first: runs": 1,
+   "end: weight": 1,
+   "first: holes": 1,
+   "end: holes": 1
+  },
+  "shape right on the first try": 0.4,
+  "per request": {
+   "bracket-20kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 1
+   },
+   "bracket-6kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 1
+   },
+   "bracket-printed": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 1
+   },
+   "strap-900kg": {
+    "first": 0,
+    "loop": 1,
+    "again": 0,
+    "of": 1
+   },
+   "strap-500kg": {
+    "first": 1,
+    "loop": 1,
+    "again": 1,
+    "of": 1
+   },
+   "bar-100kg": {
+    "first": 0,
+    "loop": 1,
+    "again": 0,
+    "of": 1
+   },
+   "bar-40kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 1
+   },
+   "ceiling-60kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 1
+   },
+   "ceiling-25kg": {
+    "first": 0,
+    "loop": 1,
+    "again": 0,
+    "of": 1
+   },
+   "ceiling-printed": {
+    "first": 0,
+    "loop": 1,
+    "again": 0,
+    "of": 1
+   }
+  }
+ }
+}
