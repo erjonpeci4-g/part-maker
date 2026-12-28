@@ -4,7 +4,7 @@ The container has no network, no writable folder and no view of any other part. 
 gets its own copy of the process (fork), with a limit on processor time and memory. Afterwards everything the program may
 have left behind is killed and wiped. Programs come in and shapes go out as lines of JSON.
 """
-import base64, ctypes, json, os, re, resource, shutil, signal, subprocess, sys, tempfile, traceback
+import base64, ctypes, json, os, re, resource, select, shutil, signal, subprocess, sys, tempfile, traceback
 from pathlib import Path
 
 from maker.build_save import save
@@ -75,11 +75,20 @@ def apart(code, language):
         now = int(Path('/proc/self/statm').read_text().split()[0]) * resource.getpagesize()
         resource.setrlimit(resource.RLIMIT_AS, (now + MEMORY, now + MEMORY))
         with os.fdopen(out, 'w') as f:
-            f.write(json.dumps(make(code, language)))
+            f.write(json.dumps(make(code, language)) + '\n')
         os._exit(0)
     os.close(out)
-    with os.fdopen(back) as f:
-        answer = f.read()
+    answer = b''
+    while True:  # until the answer is complete or the process is gone, even if it left something running that holds the line open
+        gone = os.waitpid(child, os.WNOHANG)[0]
+        while select.select([back], [], [], 0 if gone else .1)[0]:
+            piece = os.read(back, 1 << 20)
+            answer += piece
+            if not piece:
+                break
+        if gone or answer.endswith(b'\n'):
+            break
+    os.close(back)
     try:
         os.kill(-1, signal.SIGKILL)  # this is process 1 of the container, so this reaches everything else in it
     except ProcessLookupError:
@@ -91,7 +100,7 @@ def apart(code, language):
         pass
     for p in Path('/tmp').iterdir():
         shutil.rmtree(p, ignore_errors=True) if p.is_dir() else p.unlink(missing_ok=True)
-    return answer or json.dumps(dict(ok=False, error='the program crashed or used too much time or memory'))
+    return answer.decode().strip() or json.dumps(dict(ok=False, error='the program crashed or used too much time or memory'))
 
 
 def main(folder):

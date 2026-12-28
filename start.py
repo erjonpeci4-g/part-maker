@@ -35,7 +35,7 @@ def get_tools():
 
 
 def test():
-    ok = subprocess.run([sys.executable, '-m', 'pytest', '-q', 'tests/test_laptop.py'], cwd=HERE).returncode == 0
+    ok = subprocess.run([sys.executable, '-m', 'pytest', '-q', 'tests/test_laptop.py', 'tests/test_escape.py'], cwd=HERE).returncode == 0
     from maker import sandbox
     if sandbox.ready():
         sys.exit(f'The slower tests were skipped: {sandbox.ready()}.')
