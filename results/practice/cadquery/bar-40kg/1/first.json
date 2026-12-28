@@ -1,0 +1,153 @@
+{
+ "number": 0,
+ "answer": "The chosen thickness for the bar is 20 mm. This ensures the material can handle the load and stay within the safety factor and stress limits.\n\n```python\n# solid bar lying on z = 0, x from -100 to 100, y from -20 to 20, thickness 20 mm\nbar = block(-100, 100, -20, 20, 0, 20)\nresult = bar\n```",
+ "code": "# solid bar lying on z = 0, x from -100 to 100, y from -20 to 20, thickness 20 mm\nbar = block(-100, 100, -20, 20, 0, 20)\nresult = bar\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 432.0 g, but may weigh 181 g at most"
+    ]
+   },
+   "strength": {
+    "ok": true,
+    "problems": []
+   },
+   "stiffness": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 432.0,
+  "volume": 160000.0,
+  "box": [
+   [
+    -100.0,
+    100.0
+   ],
+   [
+    -20.0,
+    20.0
+   ],
+   [
+    -0.0,
+    20.0
+   ]
+  ],
+  "sim": {
+   "stress": 6.594501161309156,
+   "at": [
+    -2.5,
+    -15.7,
+    0.0
+   ],
+   "raw_peak": 6.594501161309156,
+   "bend": 0.03672590039259104,
+   "nodes": 2042,
+   "elements": 1021,
+   "size": 10.0,
+   "force_error": 5.684341886080802e-14,
+   "allowed": 120.0,
+   "factor": 36.3939582584522
+  },
+  "seconds": 1.6
+ },
+ "next": [
+  "# solid bar lying on z = 0, x from -100 to 100, y from -20 to 20, thickness 20 mm\nbar = block(-100, 100, -20, 20, 0, 20)\nresult = bar\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 432.0 g, but may weigh 181 g at most"
+     ]
+    },
+    "strength": {
+     "ok": true,
+     "problems": []
+    },
+    "stiffness": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 432.0,
+   "volume": 160000.0,
+   "box": [
+    [
+     -100.0,
+     100.0
+    ],
+    [
+     -20.0,
+     20.0
+    ],
+    [
+     -0.0,
+     20.0
+    ]
+   ],
+   "sim": {
+    "stress": 6.594501161309156,
+    "at": [
+     -2.5,
+     -15.7,
+     0.0
+    ],
+    "raw_peak": 6.594501161309156,
+    "bend": 0.03672590039259104,
+    "nodes": 2042,
+    "elements": 1021,
+    "size": 10.0,
+    "force_error": 5.684341886080802e-14,
+    "allowed": 120.0,
+    "factor": 36.3939582584522
+   },
+   "seconds": 1.6
+  }
+ ],
+ "seconds": 8.1
+}

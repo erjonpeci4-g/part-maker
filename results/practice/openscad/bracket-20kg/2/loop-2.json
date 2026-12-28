@@ -1,0 +1,115 @@
+{
+ "number": 2,
+ "answer": "I change the back plate to start at z = 0 instead of z = -0.0, and I add a flat top face to the arm to cover the entire area from z = 80 to z = 85. \n\nHere is the corrected program:\n\n```openscad\ndifference() {\n  union() {\n    // back plate: 10 mm thick, so x from 0 to 10, z from 0 to 80\n    block(0, 10, -30, 30, 0, 80);\n    // arm: 5 mm thick, so y from 0 to 5, z from 80 to 85\n    block(0, 120, -30, 5, 80, 85);\n    // flat top face for the arm, 5 mm thick, so z from 85 to 90\n    block(0, 120, -30, 35, 85, 90);\n  }\n  // screw hole: diameter 6, along the x axis, centre at y = -18, z = 50\n  rod_x(6, -18, 50, -1, 121);\n  // screw hole: diameter 6, along the x axis, centre at y = 18, z = 50\n  rod_x(6, 18, 50, -1, 121);\n}\n```",
+ "code": "difference() {\n  union() {\n    // back plate: 10 mm thick, so x from 0 to 10, z from 0 to 80\n    block(0, 10, -30, 30, 0, 80);\n    // arm: 5 mm thick, so y from 0 to 5, z from 80 to 85\n    block(0, 120, -30, 5, 80, 85);\n    // flat top face for the arm, 5 mm thick, so z from 85 to 90\n    block(0, 120, -30, 35, 85, 90);\n  }\n  // screw hole: diameter 6, along the x axis, centre at y = -18, z = 50\n  rod_x(6, -18, 50, -1, 121);\n  // screw hole: diameter 6, along the x axis, centre at y = 18, z = 50\n  rod_x(6, 18, 50, -1, 121);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along y the part covers -30.0 to 35.0, but it must cover -30 to 30",
+     "along z the part covers -0.0 to 90.0, but it must cover 0 to 80"
+    ]
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": false,
+    "problems": [
+     "the top face of the arm must be a full flat face at z = 80 covering x from 0 to 120 and y from -30 to 30, but only 0% of it is there"
+    ]
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 843.4 g, but may weigh 700 g at most"
+    ]
+   }
+  },
+  "weight": 843.44,
+  "volume": 107444.8,
+  "box": [
+   [
+    -0.0,
+    120.0
+   ],
+   [
+    -30.0,
+    35.0
+   ],
+   [
+    -0.0,
+    90.0
+   ]
+  ],
+  "seconds": 0.4
+ },
+ "next": [
+  "difference() {\n  union() {\n    // back plate: 10 mm thick, so x from 0 to 10, z from 0 to 80\n    block(0, 10, -30, 30, 0, 80);\n    // arm: 5 mm thick, so y from 0 to 5, z from 80 to 85\n    block(0, 120, -30, 5, 80, 85);\n    // flat top face for the arm, 5 mm thick, so z from 85 to 90\n    block(0, 120, -30, 35, 85, 90);\n  }\n  // screw hole: diameter 6, along the x axis, centre at y = -18, z = 50\n  rod_x(6, -18, 50, -1, 121);\n  // screw hole: diameter 6, along the x axis, centre at y = 18, z = 50\n  rod_x(6, 18, 50, -1, 121);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along y the part covers -30.0 to 35.0, but it must cover -30 to 30",
+      "along z the part covers -0.0 to 90.0, but it must cover 0 to 80"
+     ]
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": false,
+     "problems": [
+      "the top face of the arm must be a full flat face at z = 80 covering x from 0 to 120 and y from -30 to 30, but only 0% of it is there"
+     ]
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 843.4 g, but may weigh 700 g at most"
+     ]
+    }
+   },
+   "weight": 843.44,
+   "volume": 107444.8,
+   "box": [
+    [
+     -0.0,
+     120.0
+    ],
+    [
+     -30.0,
+     35.0
+    ],
+    [
+     -0.0,
+     90.0
+    ]
+   ],
+   "seconds": 0.4
+  }
+ ],
+ "seconds": 37.5
+}

@@ -1,0 +1,105 @@
+{
+ "number": 1,
+ "answer": "Cut every hole out of the part, with a rod that starts before the part and ends behind it. Here is the corrected program:\n\n```python\n# flat strap: 10 mm thick, so z from 0 to 10\nstrap = block(-20, 160, -20, 20, 0, 10)\n# bolt hole at x = 0, y = 0\nhole1 = rod_z(12, 0, 0, -1, 11)\n# bolt hole at x = 140, y = 0\nhole2 = rod_z(12, 140, 0, 139, 141)\nresult = strap.cut(hole1).cut(hole2)\n```",
+ "code": "# flat strap: 10 mm thick, so z from 0 to 10\nstrap = block(-20, 160, -20, 20, 0, 10)\n# bolt hole at x = 0, y = 0\nhole1 = rod_z(12, 0, 0, -1, 11)\n# bolt hole at x = 140, y = 0\nhole2 = rod_z(12, 140, 0, 139, 141)\nresult = strap.cut(hole1).cut(hole2)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the bolt hole (diameter 12, along z, at x = 140, y = 0) is missing or blocked"
+    ]
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 556.32,
+  "volume": 70869.0,
+  "box": [
+   [
+    -20.0,
+    160.0
+   ],
+   [
+    -20.0,
+    20.0
+   ],
+   [
+    -0.0,
+    10.0
+   ]
+  ],
+  "seconds": 0.2
+ },
+ "next": [
+  "# flat strap: 10 mm thick, so z from 0 to 10\nstrap = block(-20, 160, -20, 20, 0, 10)\n# bolt hole at x = 0, y = 0\nhole1 = rod_z(12, 0, 0, -1, 11)\n# bolt hole at x = 140, y = 0\nhole2 = rod_z(12, 140, 0, 139, 141)\nresult = strap.cut(hole1).cut(hole2)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the bolt hole (diameter 12, along z, at x = 140, y = 0) is missing or blocked"
+     ]
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 556.32,
+   "volume": 70869.0,
+   "box": [
+    [
+     -20.0,
+     160.0
+    ],
+    [
+     -20.0,
+     20.0
+    ],
+    [
+     -0.0,
+     10.0
+    ]
+   ],
+   "seconds": 0.2
+  }
+ ],
+ "seconds": 18.3
+}

@@ -1,0 +1,149 @@
+{
+ "number": 1,
+ "answer": "Change the thickness of the plate to 4 mm (so z from 0 to 4). The rest remains the same.\n\n```openscad\ndifference() {\n  // flat plate: 4 mm thick, so z from 0 to 4\n  block(-40, 40, -30, 30, 0, 4);\n  // screw holes: diameter 5, along the z axis, centre at x = -32, y = -22\n  rod_z(5, -32, -22, -1, 40);\n  // screw hole: diameter 5, along the z axis, centre at x = -32, y = 22\n  rod_z(5, -32, 22, -1, 40);\n  // screw hole: diameter 5, along the z axis, centre at x = 32, y = -22\n  rod_z(5, 32, -22, -1, 40);\n  // screw hole: diameter 5, along the z axis, centre at x = 32, y = 22\n  rod_z(5, 32, 22, -1, 40);\n  // middle hole: diameter 10, along the z axis, centre at x = 0, y = 0\n  rod_z(10, 0, 0, -1, 40);\n}\n```",
+ "code": "difference() {\n  // flat plate: 4 mm thick, so z from 0 to 4\n  block(-40, 40, -30, 30, 0, 4);\n  // screw holes: diameter 5, along the z axis, centre at x = -32, y = -22\n  rod_z(5, -32, -22, -1, 40);\n  // screw hole: diameter 5, along the z axis, centre at x = -32, y = 22\n  rod_z(5, -32, 22, -1, 40);\n  // screw hole: diameter 5, along the z axis, centre at x = 32, y = -22\n  rod_z(5, 32, -22, -1, 40);\n  // screw hole: diameter 5, along the z axis, centre at x = 32, y = 22\n  rod_z(5, 32, 22, -1, 40);\n  // middle hole: diameter 10, along the z axis, centre at x = 0, y = 0\n  rod_z(10, 0, 0, -1, 40);\n}\n",
+ "report": {
+  "passed": true,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   },
+   "strength": {
+    "ok": true,
+    "problems": []
+   },
+   "stiffness": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 23.04,
+  "volume": 18581.7,
+  "box": [
+   [
+    -40.0,
+    40.0
+   ],
+   [
+    -30.0,
+    30.0
+   ],
+   [
+    -0.0,
+    4.0
+   ]
+  ],
+  "sim": {
+   "stress": 8.556287788196538,
+   "at": [
+    0.5,
+    -5.0,
+    0.0
+   ],
+   "raw_peak": 14.050361513003855,
+   "bend": 0.16964701092694268,
+   "nodes": 35497,
+   "elements": 20155,
+   "size": 3.445512978371314,
+   "force_error": 4.263256414560601e-14,
+   "allowed": 17.5,
+   "factor": 4.0905589978264585
+  },
+  "seconds": 17.4
+ },
+ "next": [
+  "difference() {\n  // flat plate: 4 mm thick, so z from 0 to 4\n  block(-40, 40, -30, 30, 0, 4);\n  // screw holes: diameter 5, along the z axis, centre at x = -32, y = -22\n  rod_z(5, -32, -22, -1, 40);\n  // screw hole: diameter 5, along the z axis, centre at x = -32, y = 22\n  rod_z(5, -32, 22, -1, 40);\n  // screw hole: diameter 5, along the z axis, centre at x = 32, y = -22\n  rod_z(5, 32, -22, -1, 40);\n  // screw hole: diameter 5, along the z axis, centre at x = 32, y = 22\n  rod_z(5, 32, 22, -1, 40);\n  // middle hole: diameter 10, along the z axis, centre at x = 0, y = 0\n  rod_z(10, 0, 0, -1, 40);\n}\n",
+  {
+   "passed": true,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    },
+    "strength": {
+     "ok": true,
+     "problems": []
+    },
+    "stiffness": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 23.04,
+   "volume": 18581.7,
+   "box": [
+    [
+     -40.0,
+     40.0
+    ],
+    [
+     -30.0,
+     30.0
+    ],
+    [
+     -0.0,
+     4.0
+    ]
+   ],
+   "sim": {
+    "stress": 8.556287788196538,
+    "at": [
+     0.5,
+     -5.0,
+     0.0
+    ],
+    "raw_peak": 14.050361513003855,
+    "bend": 0.16964701092694268,
+    "nodes": 35497,
+    "elements": 20155,
+    "size": 3.445512978371314,
+    "force_error": 4.263256414560601e-14,
+    "allowed": 17.5,
+    "factor": 4.0905589978264585
+   },
+   "seconds": 17.4
+  }
+ ],
+ "seconds": 33.0
+}

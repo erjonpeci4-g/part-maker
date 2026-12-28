@@ -40,6 +40,9 @@ def one_try(spec, language, seed, number, mode, before, shop, folder):
         messages = ask.repair_question(text, language, code, without_strength(report) if mode == 'shape' else report)
     answer = ask.chat(messages, seed * 1000 + number)
     code = ask.code_in(answer)
+    if not code:  # it stopped after its first sentence: nothing was built or measured yet, so let it finish the same answer, once
+        answer += '\n\n' + ask.chat(messages + [dict(role='assistant', content=answer), dict(role='user', content='Go on: now write the whole program in one code block.')], seed * 1000 + number)
+        code = ask.code_in(answer)
     if not code:
         report = dict(passed=False, checks=dict(runs=dict(ok=False, problems=['the answer had no program in it'])))
         return dict(number=number, answer=answer, code=code, report=report, next=before)

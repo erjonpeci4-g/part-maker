@@ -1,0 +1,39 @@
+{
+ "number": 0,
+ "answer": "A flat back plate against the wall: 6 mm thick, so z from 0 to 6.  \nA flat arm that sticks out from the wall: 4 mm thick, so z from 60 to 64.\n\n```openscad\ndifference() {\n  union() {\n    // back plate: 6 mm thick, so z from 0 to 6\n    block(0, 70, -20, 20, 0, 6);\n    // arm: 4 mm thick, so z from 60 to 64\n    block(0, 70, -20, 20, 60, 64);\n  }\n  // screw hole: diameter 5, along the x axis, centre at y = -12, z = 36\n  rod_x(5, -12, 36, -1, 71);\n  // screw hole: diameter 5, along the x axis, centre at y = 12, z = 36\n  rod_x(5, 12, 36, -1, 71);\n}\n```",
+ "code": "difference() {\n  union() {\n    // back plate: 6 mm thick, so z from 0 to 6\n    block(0, 70, -20, 20, 0, 6);\n    // arm: 4 mm thick, so z from 60 to 64\n    block(0, 70, -20, 20, 60, 64);\n  }\n  // screw hole: diameter 5, along the x axis, centre at y = -12, z = 36\n  rod_x(5, -12, 36, -1, 71);\n  // screw hole: diameter 5, along the x axis, centre at y = 12, z = 36\n  rod_x(5, 12, 36, -1, 71);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "difference() {\n  union() {\n    // back plate: 6 mm thick, so z from 0 to 6\n    block(0, 70, -20, 20, 0, 6);\n    // arm: 4 mm thick, so z from 60 to 64\n    block(0, 70, -20, 20, 60, 64);\n  }\n  // screw hole: diameter 5, along the x axis, centre at y = -12, z = 36\n  rod_x(5, -12, 36, -1, 71);\n  // screw hole: diameter 5, along the x axis, centre at y = 12, z = 36\n  rod_x(5, 12, 36, -1, 71);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 21.4
+}

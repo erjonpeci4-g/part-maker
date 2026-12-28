@@ -1,0 +1,149 @@
+{
+ "number": 2,
+ "answer": "Change the plate thickness to 4 mm. \n\n```openscad\ndifference() {\n  // plate: 4 mm thick, so z from 0 to 4\n  block(-40, 40, -30, 30, 0, 4);\n  // screw holes: diameter 5, along the z axis\n  rod_z(5, -32, -22, -1, 40);\n  rod_z(5, -32, 22, -1, 40);\n  rod_z(5, 32, -22, -1, 40);\n  rod_z(5, 32, 22, -1, 40);\n  // middle hole: diameter 10, along the z axis\n  rod_z(10, 0, 0, -1, 40);\n}\n```",
+ "code": "difference() {\n  // plate: 4 mm thick, so z from 0 to 4\n  block(-40, 40, -30, 30, 0, 4);\n  // screw holes: diameter 5, along the z axis\n  rod_z(5, -32, -22, -1, 40);\n  rod_z(5, -32, 22, -1, 40);\n  rod_z(5, 32, -22, -1, 40);\n  rod_z(5, 32, 22, -1, 40);\n  // middle hole: diameter 10, along the z axis\n  rod_z(10, 0, 0, -1, 40);\n}\n",
+ "report": {
+  "passed": true,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   },
+   "strength": {
+    "ok": true,
+    "problems": []
+   },
+   "stiffness": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 23.04,
+  "volume": 18581.7,
+  "box": [
+   [
+    -40.0,
+    40.0
+   ],
+   [
+    -30.0,
+    30.0
+   ],
+   [
+    -0.0,
+    4.0
+   ]
+  ],
+  "sim": {
+   "stress": 8.559073267225232,
+   "at": [
+    0.5,
+    -5.0,
+    0.0
+   ],
+   "raw_peak": 14.052655413397854,
+   "bend": 0.16965301093659263,
+   "nodes": 35472,
+   "elements": 20140,
+   "size": 3.445512978371314,
+   "force_error": 4.263256414560601e-14,
+   "allowed": 17.5,
+   "factor": 4.0892277595079705
+  },
+  "seconds": 44.8
+ },
+ "next": [
+  "difference() {\n  // plate: 4 mm thick, so z from 0 to 4\n  block(-40, 40, -30, 30, 0, 4);\n  // screw holes: diameter 5, along the z axis\n  rod_z(5, -32, -22, -1, 40);\n  rod_z(5, -32, 22, -1, 40);\n  rod_z(5, 32, -22, -1, 40);\n  rod_z(5, 32, 22, -1, 40);\n  // middle hole: diameter 10, along the z axis\n  rod_z(10, 0, 0, -1, 40);\n}\n",
+  {
+   "passed": true,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    },
+    "strength": {
+     "ok": true,
+     "problems": []
+    },
+    "stiffness": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 23.04,
+   "volume": 18581.7,
+   "box": [
+    [
+     -40.0,
+     40.0
+    ],
+    [
+     -30.0,
+     30.0
+    ],
+    [
+     -0.0,
+     4.0
+    ]
+   ],
+   "sim": {
+    "stress": 8.559073267225232,
+    "at": [
+     0.5,
+     -5.0,
+     0.0
+    ],
+    "raw_peak": 14.052655413397854,
+    "bend": 0.16965301093659263,
+    "nodes": 35472,
+    "elements": 20140,
+    "size": 3.445512978371314,
+    "force_error": 4.263256414560601e-14,
+    "allowed": 17.5,
+    "factor": 4.0892277595079705
+   },
+   "seconds": 44.8
+  }
+ ],
+ "seconds": 64.2
+}

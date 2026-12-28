@@ -65,6 +65,23 @@ The requests and known-good answers are my own work with help from Claude; no da
 - **v2** Error messages say which side has no thickness; the advice follows from what was measured (how many times lighter or thicker); the old program is quoted in the question; no stress sums asked for. Practice, one seed: still 1 of 10 on the first try in each language; with the loop 7 of 10 (CadQuery) and 5 of 10 (OpenSCAD). All six bracket runs failed the same way: the arm was put on top of z = 80 instead of under it.
 - **v3** The example in the prompt has a piece whose *top* face is given; the advice says which side to move a piece that sticks out; an answer without a program costs a try but the next question goes back to the last real program; OpenSCAD: every piece inside union().
 
+  Practice, one seed: 4 and 3 of 10. In 12 tries the model wrote its opening sentence and then stopped without a program.
+- **Fix for that, in both versions:** an answer without a program is asked once to go on. It is still the same try, since nothing was built or measured. Then both versions ran on two seeds of practice (20 runs per language), with the loop:
+
+| | CadQuery | OpenSCAD | Together |
+|---|---|---|---|
+| v2 with the fix | 12 of 20 | 10 of 20 | **22 of 40** |
+| v3 with the fix | 11 of 20 | 7 of 20 | 18 of 40 |
+
+  The gap is within luck. The rule was "the higher total", so **v2 with the fix is final** and v3 is dropped. Known weakness that stays: v2 never met a wall bracket (0 of 12).
+
+## The sealed test, written down before it ran (29 Dec 2026)
+- Settings: v2 with the fix, Qwen2.5-Coder 7B, temperature 0.6, 4 tries, frozen in the commit that adds this section.
+- 20 sealed requests, 2 seeds each, both languages, with the loop. The two controls (*start over* and *no simulation*) run in CadQuery only, to keep the shared graphics card free. All of it runs once.
+- Main number: share of runs fully met on the first try against within four tries, CadQuery and OpenSCAD apart, 95% range from redrawing whole requests.
+- Second question: loop minus *start over*, and loop minus *no simulation*.
+- Afterwards: passing parts are solved again on a finer mesh, and seed 1 in CadQuery runs a second time to see how far a repeat agrees.
+
 ## Status
 **Done and checked:** container with all four tools; textbook checks (cantilever within 0.1%, plate with a hole within 0.4% on the finest mesh); 30 requests with fitted known-good answers, frozen before any model saw the sealed ones; builder and grader containers with 8 escape tests passing; page looked at on desktop and phone width.
 

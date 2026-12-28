@@ -1,0 +1,123 @@
+{
+ "number": 3,
+ "answer": "Change the thickness of the back plate to 6 mm, so z from 0 to 6, and the thickness of the arm to 15 mm, so z from 6 to 21. Adjust the screw hole positions and sizes to fit within the part.\n\n```python\n# back plate: 6 mm thick, so z from 0 to 6\nback_plate = block(-20, 20, 0, 20, 0, 6)\n# arm: 15 mm thick, so z from 6 to 21\narm = block(0, 70, -20, 20, 6, 21)\nresult = back_plate.union(arm)\n# screw holes along the x axis through both the back plate and the arm\nresult = result.cut(rod_x(5, -22, 36, -30, 22))\nresult = result.cut(rod_x(5, 22, 36, -30, 22))\n```",
+ "code": "# back plate: 6 mm thick, so z from 0 to 6\nback_plate = block(-20, 20, 0, 20, 0, 6)\n# arm: 15 mm thick, so z from 6 to 21\narm = block(0, 70, -20, 20, 6, 21)\nresult = back_plate.union(arm)\n# screw holes along the x axis through both the back plate and the arm\nresult = result.cut(rod_x(5, -22, 36, -30, 22))\nresult = result.cut(rod_x(5, 22, 36, -30, 22))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along x the part covers -20.0 to 70.0, but it must cover 0 to 70",
+     "along z the part covers -0.0 to 21.0, but it must cover 0 to 60"
+    ]
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the screw hole (diameter 5, along x, at y = -12, z = 36) is too large, open at the side or in the wrong place",
+     "the screw hole (diameter 5, along x, at y = 12, z = 36) is too large, open at the side or in the wrong place"
+    ]
+   },
+   "shape": {
+    "ok": false,
+    "problems": [
+     "the back face against the wall must be a full flat face at x = 0 covering y from -20 to 20 and z from 0 to 60, but only 22% of it is there",
+     "the top face of the arm must be a full flat face at z = 60 covering x from 0 to 70 and y from -20 to 20, but only 0% of it is there"
+    ]
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 58.0 g, but may weigh 55 g at most"
+    ]
+   }
+  },
+  "weight": 58.03,
+  "volume": 46800.0,
+  "box": [
+   [
+    -20.0,
+    70.0
+   ],
+   [
+    -20.0,
+    20.0
+   ],
+   [
+    -0.0,
+    21.0
+   ]
+  ],
+  "seconds": 0.1
+ },
+ "next": [
+  "# back plate: 6 mm thick, so z from 0 to 6\nback_plate = block(-20, 20, 0, 20, 0, 6)\n# arm: 15 mm thick, so z from 6 to 21\narm = block(0, 70, -20, 20, 6, 21)\nresult = back_plate.union(arm)\n# screw holes along the x axis through both the back plate and the arm\nresult = result.cut(rod_x(5, -22, 36, -30, 22))\nresult = result.cut(rod_x(5, 22, 36, -30, 22))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along x the part covers -20.0 to 70.0, but it must cover 0 to 70",
+      "along z the part covers -0.0 to 21.0, but it must cover 0 to 60"
+     ]
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the screw hole (diameter 5, along x, at y = -12, z = 36) is too large, open at the side or in the wrong place",
+      "the screw hole (diameter 5, along x, at y = 12, z = 36) is too large, open at the side or in the wrong place"
+     ]
+    },
+    "shape": {
+     "ok": false,
+     "problems": [
+      "the back face against the wall must be a full flat face at x = 0 covering y from -20 to 20 and z from 0 to 60, but only 22% of it is there",
+      "the top face of the arm must be a full flat face at z = 60 covering x from 0 to 70 and y from -20 to 20, but only 0% of it is there"
+     ]
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 58.0 g, but may weigh 55 g at most"
+     ]
+    }
+   },
+   "weight": 58.03,
+   "volume": 46800.0,
+   "box": [
+    [
+     -20.0,
+     70.0
+    ],
+    [
+     -20.0,
+     20.0
+    ],
+    [
+     -0.0,
+     21.0
+    ]
+   ],
+   "seconds": 0.1
+  }
+ ],
+ "seconds": 21.1
+}

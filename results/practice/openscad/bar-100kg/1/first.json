@@ -1,0 +1,31 @@
+{
+ "number": 0,
+ "answer": "I choose a thickness of 20 mm for the steel bar.\n\n```openscad\ndifference() {\n  // solid bar: 20 mm thick, so x from -150 to 150 and y from -25 to 25\n  block(-150, 150, -25, 25, 0, 0);\n\n  // cut holes for support at both ends\n  rod_z(10, -150, 0, -1, 150);\n  rod_z(10, 150, 0, -1, 150);\n}\n```",
+ "code": "difference() {\n  // solid bar: 20 mm thick, so x from -150 to 150 and y from -25 to 25\n  block(-150, 150, -25, 25, 0, 0);\n\n  // cut holes for support at both ends\n  rod_z(10, -150, 0, -1, 150);\n  rod_z(10, 150, 0, -1, 150);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": false,
+    "problems": [
+     "ValueError: ERROR: Assertion '(a1 > a0)' failed: \"block(-150, 150, -25, 25, 0, 0) has no thickness along z: z0 = 0 and z1 = 0, but z1 must be larger than z0\" in file clean.scad, line 2 Current top level object is empty."
+    ]
+   }
+  }
+ },
+ "next": [
+  "difference() {\n  // solid bar: 20 mm thick, so x from -150 to 150 and y from -25 to 25\n  block(-150, 150, -25, 25, 0, 0);\n\n  // cut holes for support at both ends\n  rod_z(10, -150, 0, -1, 150);\n  rod_z(10, 150, 0, -1, 150);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": false,
+     "problems": [
+      "ValueError: ERROR: Assertion '(a1 > a0)' failed: \"block(-150, 150, -25, 25, 0, 0) has no thickness along z: z0 = 0 and z1 = 0, but z1 must be larger than z0\" in file clean.scad, line 2 Current top level object is empty."
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 7.5
+}

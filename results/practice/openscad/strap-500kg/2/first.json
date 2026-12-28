@@ -1,0 +1,149 @@
+{
+ "number": 0,
+ "answer": "A thickness of 10 mm for the strap.\n\n```openscad\ndifference() {\n  union() {\n    // strap: 10 mm thick, so z from 0 to 10\n    block(-15, 105, -15, 15, 0, 10);\n  }\n  // bolt hole along z through the strap, cut from below to above\n  rod_z(10, 0, 0, -1, 106);\n  // bolt hole along z through the strap, cut from below to above\n  rod_z(10, 90, 0, -1, 106);\n}\n```\n\nA comment line per piece with where it starts and ends:\n- The strap starts at x = -15, y = -15, z = 0 and ends at x = 105, y = 15, z = 10.\n- The first bolt hole starts at x = 0, y = 0, z = -1 and ends at x = 0, y = 0, z = 106.\n- The second bolt hole starts at x = 90, y = 0, z = -1 and ends at x = 90, y = 0, z = 106.",
+ "code": "difference() {\n  union() {\n    // strap: 10 mm thick, so z from 0 to 10\n    block(-15, 105, -15, 15, 0, 10);\n  }\n  // bolt hole along z through the strap, cut from below to above\n  rod_z(10, 0, 0, -1, 106);\n  // bolt hole along z through the strap, cut from below to above\n  rod_z(10, 90, 0, -1, 106);\n}\n",
+ "report": {
+  "passed": true,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   },
+   "strength": {
+    "ok": true,
+    "problems": []
+   },
+   "stiffness": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 92.99,
+  "volume": 34439.3,
+  "box": [
+   [
+    -15.0,
+    105.0
+   ],
+   [
+    -15.0,
+    15.0
+   ],
+   [
+    -0.0,
+    10.0
+   ]
+  ],
+  "sim": {
+   "stress": 108.50426067120637,
+   "at": [
+    91.4,
+    4.8,
+    7.5
+   ],
+   "raw_peak": 108.50426067120637,
+   "bend": 0.03404658332324061,
+   "nodes": 5999,
+   "elements": 3057,
+   "size": 6.550402273698383,
+   "force_error": 9.094947017729282e-13,
+   "allowed": 120.0,
+   "factor": 2.2118947082387566
+  },
+  "seconds": 7.7
+ },
+ "next": [
+  "difference() {\n  union() {\n    // strap: 10 mm thick, so z from 0 to 10\n    block(-15, 105, -15, 15, 0, 10);\n  }\n  // bolt hole along z through the strap, cut from below to above\n  rod_z(10, 0, 0, -1, 106);\n  // bolt hole along z through the strap, cut from below to above\n  rod_z(10, 90, 0, -1, 106);\n}\n",
+  {
+   "passed": true,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    },
+    "strength": {
+     "ok": true,
+     "problems": []
+    },
+    "stiffness": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 92.99,
+   "volume": 34439.3,
+   "box": [
+    [
+     -15.0,
+     105.0
+    ],
+    [
+     -15.0,
+     15.0
+    ],
+    [
+     -0.0,
+     10.0
+    ]
+   ],
+   "sim": {
+    "stress": 108.50426067120637,
+    "at": [
+     91.4,
+     4.8,
+     7.5
+    ],
+    "raw_peak": 108.50426067120637,
+    "bend": 0.03404658332324061,
+    "nodes": 5999,
+    "elements": 3057,
+    "size": 6.550402273698383,
+    "force_error": 9.094947017729282e-13,
+    "allowed": 120.0,
+    "factor": 2.2118947082387566
+   },
+   "seconds": 7.7
+  }
+ ],
+ "seconds": 30.8
+}

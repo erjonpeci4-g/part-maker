@@ -1,0 +1,123 @@
+{
+ "number": 0,
+ "answer": "To meet the strength and stiffness requirements, I will choose a thickness of 10 mm for the back plate and 8 mm for the arm.\n\n```python\n# back plate: 10 mm thick, so x from -5 to 5\nback_plate = block(-5, 5, -25, 25, 0, 60)\n# arm: 8 mm thick, so z from 60 to 68\narm = block(0, 90, -25, 25, 60, 68)\nresult = back_plate.union(arm)\n\n# screw hole: diameter 5, along the x axis, centre at y = -15, z = 36\nresult = result.cut(rod_x(5, -15, 36, -1, 26))\n# screw hole: diameter 5, along the x axis, centre at y = 15, z = 36\nresult = result.cut(rod_x(5, 15, 36, -1, 26))\n\n# load application: 6 kg pressing down on the top of the arm, on its last 20 mm (x from 70 to 90)\n# calculate the weight distribution\nweight_per_mm = 6000 / 20  # 6 kg / 20 mm = 300 N/mm\nmax_bend = 1.5  # maximum allowable bend\nmax_stress = 120 * 2  # safety factor of 2\n\n# check if the thicknesses meet the stress and stiffness requirements\n# for the back plate:\nstress_back_plate = weight_per_mm * 60 / (10 * 1000)  # stress = weight / (thickness * area)\nbend_back_plate = weight_per_mm * 60 / (10 * 1000 * 240)  # bend = weight / (thickness * area * yield stress)\n\n# for the arm:\nstress_arm = weight_per_mm * 20 / (8 * 1000)  # stress = weight / (thickness * area)\nbend_arm = weight_per_mm * 20 / (8 * 1000 * 240)  # bend = weight / (thickness * area * yield stress)\n\n# print the results for verification\nprint(f\"Back plate stress: {stress_back_plate} N/mm2\")\nprint(f\"Back plate bend: {bend_back_plate} mm\")\nprint(f\"Arm stress: {stress_arm} N/mm2\")\nprint(f\"Arm bend: {bend_arm} mm\")\n\n# check if the requirements are met\nif stress_back_plate <= max_stress and bend_back_plate <= max_bend and stress_arm <= max_stress and bend_arm <= max_bend:\n    print(\"The bracket meets the strength and stiffness requirements.\")\nelse:\n    print(\"The bracket does not meet the strength and stiffness requirements.\")\n```",
+ "code": "# back plate: 10 mm thick, so x from -5 to 5\nback_plate = block(-5, 5, -25, 25, 0, 60)\n# arm: 8 mm thick, so z from 60 to 68\narm = block(0, 90, -25, 25, 60, 68)\nresult = back_plate.union(arm)\n\n# screw hole: diameter 5, along the x axis, centre at y = -15, z = 36\nresult = result.cut(rod_x(5, -15, 36, -1, 26))\n# screw hole: diameter 5, along the x axis, centre at y = 15, z = 36\nresult = result.cut(rod_x(5, 15, 36, -1, 26))\n\n# load application: 6 kg pressing down on the top of the arm, on its last 20 mm (x from 70 to 90)\n# calculate the weight distribution\nweight_per_mm = 6000 / 20  # 6 kg / 20 mm = 300 N/mm\nmax_bend = 1.5  # maximum allowable bend\nmax_stress = 120 * 2  # safety factor of 2\n\n# check if the thicknesses meet the stress and stiffness requirements\n# for the back plate:\nstress_back_plate = weight_per_mm * 60 / (10 * 1000)  # stress = weight / (thickness * area)\nbend_back_plate = weight_per_mm * 60 / (10 * 1000 * 240)  # bend = weight / (thickness * area * yield stress)\n\n# for the arm:\nstress_arm = weight_per_mm * 20 / (8 * 1000)  # stress = weight / (thickness * area)\nbend_arm = weight_per_mm * 20 / (8 * 1000 * 240)  # bend = weight / (thickness * area * yield stress)\n\n# print the results for verification\nprint(f\"Back plate stress: {stress_back_plate} N/mm2\")\nprint(f\"Back plate bend: {bend_back_plate} mm\")\nprint(f\"Arm stress: {stress_arm} N/mm2\")\nprint(f\"Arm bend: {bend_arm} mm\")\n\n# check if the requirements are met\nif stress_back_plate <= max_stress and bend_back_plate <= max_bend and stress_arm <= max_stress and bend_arm <= max_bend:\n    print(\"The bracket meets the strength and stiffness requirements.\")\nelse:\n    print(\"The bracket does not meet the strength and stiffness requirements.\")\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along x the part covers -5.0 to 90.0, but it must cover 0 to 90",
+     "along z the part covers -0.0 to 68.0, but it must cover 0 to 60"
+    ]
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the screw hole (diameter 5, along x, at y = -15, z = 36) is missing or blocked",
+     "the screw hole (diameter 5, along x, at y = 15, z = 36) is missing or blocked"
+    ]
+   },
+   "shape": {
+    "ok": false,
+    "problems": [
+     "the back face against the wall must be a full flat face at x = 0 covering y from -25 to 25 and z from 0 to 60, but only 0% of it is there",
+     "the top face of the arm must be a full flat face at z = 60 covering x from 0 to 90 and y from -25 to 25, but only 0% of it is there"
+    ]
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 177.6 g, but may weigh 110 g at most"
+    ]
+   }
+  },
+  "weight": 177.56,
+  "volume": 65764.4,
+  "box": [
+   [
+    -5.0,
+    90.0
+   ],
+   [
+    -25.0,
+    25.0
+   ],
+   [
+    -0.0,
+    68.0
+   ]
+  ],
+  "seconds": 0.3
+ },
+ "next": [
+  "# back plate: 10 mm thick, so x from -5 to 5\nback_plate = block(-5, 5, -25, 25, 0, 60)\n# arm: 8 mm thick, so z from 60 to 68\narm = block(0, 90, -25, 25, 60, 68)\nresult = back_plate.union(arm)\n\n# screw hole: diameter 5, along the x axis, centre at y = -15, z = 36\nresult = result.cut(rod_x(5, -15, 36, -1, 26))\n# screw hole: diameter 5, along the x axis, centre at y = 15, z = 36\nresult = result.cut(rod_x(5, 15, 36, -1, 26))\n\n# load application: 6 kg pressing down on the top of the arm, on its last 20 mm (x from 70 to 90)\n# calculate the weight distribution\nweight_per_mm = 6000 / 20  # 6 kg / 20 mm = 300 N/mm\nmax_bend = 1.5  # maximum allowable bend\nmax_stress = 120 * 2  # safety factor of 2\n\n# check if the thicknesses meet the stress and stiffness requirements\n# for the back plate:\nstress_back_plate = weight_per_mm * 60 / (10 * 1000)  # stress = weight / (thickness * area)\nbend_back_plate = weight_per_mm * 60 / (10 * 1000 * 240)  # bend = weight / (thickness * area * yield stress)\n\n# for the arm:\nstress_arm = weight_per_mm * 20 / (8 * 1000)  # stress = weight / (thickness * area)\nbend_arm = weight_per_mm * 20 / (8 * 1000 * 240)  # bend = weight / (thickness * area * yield stress)\n\n# print the results for verification\nprint(f\"Back plate stress: {stress_back_plate} N/mm2\")\nprint(f\"Back plate bend: {bend_back_plate} mm\")\nprint(f\"Arm stress: {stress_arm} N/mm2\")\nprint(f\"Arm bend: {bend_arm} mm\")\n\n# check if the requirements are met\nif stress_back_plate <= max_stress and bend_back_plate <= max_bend and stress_arm <= max_stress and bend_arm <= max_bend:\n    print(\"The bracket meets the strength and stiffness requirements.\")\nelse:\n    print(\"The bracket does not meet the strength and stiffness requirements.\")\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along x the part covers -5.0 to 90.0, but it must cover 0 to 90",
+      "along z the part covers -0.0 to 68.0, but it must cover 0 to 60"
+     ]
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the screw hole (diameter 5, along x, at y = -15, z = 36) is missing or blocked",
+      "the screw hole (diameter 5, along x, at y = 15, z = 36) is missing or blocked"
+     ]
+    },
+    "shape": {
+     "ok": false,
+     "problems": [
+      "the back face against the wall must be a full flat face at x = 0 covering y from -25 to 25 and z from 0 to 60, but only 0% of it is there",
+      "the top face of the arm must be a full flat face at z = 60 covering x from 0 to 90 and y from -25 to 25, but only 0% of it is there"
+     ]
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 177.6 g, but may weigh 110 g at most"
+     ]
+    }
+   },
+   "weight": 177.56,
+   "volume": 65764.4,
+   "box": [
+    [
+     -5.0,
+     90.0
+    ],
+    [
+     -25.0,
+     25.0
+    ],
+    [
+     -0.0,
+     68.0
+    ]
+   ],
+   "seconds": 0.3
+  }
+ ],
+ "seconds": 32.8
+}

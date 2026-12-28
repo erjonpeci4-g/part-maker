@@ -1,0 +1,170 @@
+{
+ "sentences": 12,
+ "kind_right": 12,
+ "all_right": 11,
+ "rows": [
+  {
+   "sentence": "wall bracket for a microwave, 18 kilos, 35 cm deep",
+   "want": {
+    "kind": "wall_bracket",
+    "kg": 18,
+    "length": 350
+   },
+   "got": {
+    "kind": "wall_bracket",
+    "kg": 18,
+    "length": 350
+   },
+   "wrong": []
+  },
+  {
+   "sentence": "plastic hook for keys, half a kilo is enough, 4 cm peg",
+   "want": {
+    "kind": "peg_hook",
+    "length": 40,
+    "material": "pla"
+   },
+   "got": {
+    "kind": "peg_hook",
+    "length": 40.0,
+    "material": "pla"
+   },
+   "wrong": []
+  },
+  {
+   "sentence": "metal strip, holes 90 mm apart, pulled with 450 kg",
+   "want": {
+    "kind": "strap",
+    "kg": 450,
+    "length": 90
+   },
+   "got": {
+    "kind": "strap",
+    "kg": 450,
+    "hole": 90
+   },
+   "wrong": [
+    "length",
+    "hole"
+   ]
+  },
+  {
+   "sentence": "steel bar over a gap of 60 cm for a 70 kg person",
+   "want": {
+    "kind": "bar",
+    "kg": 70,
+    "length": 600,
+    "material": "steel"
+   },
+   "got": {
+    "kind": "bar",
+    "kg": 70,
+    "length": 600,
+    "material": "steel"
+   },
+   "wrong": []
+  },
+  {
+   "sentence": "aluminium ceiling plate for a swing chair, 110 kg",
+   "want": {
+    "kind": "ceiling_plate",
+    "kg": 110,
+    "material": "aluminium"
+   },
+   "got": {
+    "kind": "ceiling_plate",
+    "kg": 110,
+    "material": "aluminium"
+   },
+   "wrong": []
+  },
+  {
+   "sentence": "something to lift an engine of 250 kg with a crane hook",
+   "want": {
+    "kind": "lifting_eye",
+    "kg": 250
+   },
+   "got": {
+    "kind": "lifting_eye",
+    "kg": 250
+   },
+   "wrong": []
+  },
+  {
+   "sentence": "pedal crank 17 cm, 60 kg at the end",
+   "want": {
+    "kind": "lever",
+    "kg": 60,
+    "length": 170
+   },
+   "got": {
+    "kind": "lever",
+    "kg": 60,
+    "length": 170
+   },
+   "wrong": []
+  },
+  {
+   "sentence": "short round pole on the ground 200 mm tall, pushed with 15 kg",
+   "want": {
+    "kind": "post",
+    "kg": 15,
+    "height": 200
+   },
+   "got": {
+    "kind": "post",
+    "kg": 15,
+    "height": 200
+   },
+   "wrong": []
+  },
+  {
+   "sentence": "saddle over a cable that a 90 kg person can step on",
+   "want": {
+    "kind": "pipe_bridge",
+    "kg": 90
+   },
+   "got": {
+    "kind": "pipe_bridge",
+    "kg": 90
+   },
+   "wrong": []
+  },
+  {
+   "sentence": "Z bracket for a raised floor, 35 kg, stainless",
+   "want": {
+    "kind": "step_bracket",
+    "kg": 35,
+    "material": "stainless"
+   },
+   "got": {
+    "kind": "step_bracket",
+    "kg": 35,
+    "material": "stainless"
+   },
+   "wrong": []
+  },
+  {
+   "sentence": "two cheeks with a pin to pull 120 kg upwards",
+   "want": {
+    "kind": "fork",
+    "kg": 120
+   },
+   "got": {
+    "kind": "fork",
+    "kg": 120
+   },
+   "wrong": []
+  },
+  {
+   "sentence": "a wooden chair",
+   "want": {
+    "kind": "none"
+   },
+   "got": {
+    "kind": "none"
+   },
+   "wrong": []
+  }
+ ]
+}

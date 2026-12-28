@@ -1,0 +1,153 @@
+{
+ "number": 1,
+ "answer": "Reduce the thickness to 24 mm.\n\n```python\n# bar: 24 mm thick, so x from -150 to 150, y from -25 to 25\nbar = block(-150, 150, -25, 25, 0, 24)\nresult = bar\n```",
+ "code": "# bar: 24 mm thick, so x from -150 to 150, y from -25 to 25\nbar = block(-150, 150, -25, 25, 0, 24)\nresult = bar\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 2826.0 g, but may weigh 1480 g at most"
+    ]
+   },
+   "strength": {
+    "ok": true,
+    "problems": []
+   },
+   "stiffness": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 2826.0,
+  "volume": 360000.0,
+  "box": [
+   [
+    -150.0,
+    150.0
+   ],
+   [
+    -25.0,
+    25.0
+   ],
+   [
+    -0.0,
+    24.0
+   ]
+  ],
+  "sim": {
+   "stress": 14.219679399739507,
+   "at": [
+    2.5,
+    -20.7,
+    0.0
+   ],
+   "raw_peak": 14.219679399739507,
+   "bend": 0.04666841600764391,
+   "nodes": 3927,
+   "elements": 2000,
+   "size": 10.0,
+   "force_error": 6.821210263296962e-13,
+   "allowed": 117.5,
+   "factor": 16.52639229013173
+  },
+  "seconds": 3.6
+ },
+ "next": [
+  "# bar: 24 mm thick, so x from -150 to 150, y from -25 to 25\nbar = block(-150, 150, -25, 25, 0, 24)\nresult = bar\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 2826.0 g, but may weigh 1480 g at most"
+     ]
+    },
+    "strength": {
+     "ok": true,
+     "problems": []
+    },
+    "stiffness": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 2826.0,
+   "volume": 360000.0,
+   "box": [
+    [
+     -150.0,
+     150.0
+    ],
+    [
+     -25.0,
+     25.0
+    ],
+    [
+     -0.0,
+     24.0
+    ]
+   ],
+   "sim": {
+    "stress": 14.219679399739507,
+    "at": [
+     2.5,
+     -20.7,
+     0.0
+    ],
+    "raw_peak": 14.219679399739507,
+    "bend": 0.04666841600764391,
+    "nodes": 3927,
+    "elements": 2000,
+    "size": 10.0,
+    "force_error": 6.821210263296962e-13,
+    "allowed": 117.5,
+    "factor": 16.52639229013173
+   },
+   "seconds": 3.6
+  }
+ ],
+ "seconds": 25.6
+}

@@ -1,0 +1,119 @@
+{
+ "number": 2,
+ "answer": "Change the thicknesses to 8.4 mm for the back plate and 12.6 mm for the arm, and cut the holes with rods that start before the part and end behind it. \n\n```python\n# back plate: 8.4 mm thick, so z from 0 to 8.4\nback_plate = block(-20, 20, 0, 20, 0, 8.4)\n# arm: 12.6 mm thick, so z from 8.4 to 21\narm = block(0, 70, -20, 20, 8.4, 21)\nresult = back_plate.union(arm)\n# screw holes along the x axis through both the back plate and the arm\nresult = result.cut(rod_x(5, -22, 36, -28, 22))\nresult = result.cut(rod_x(5, 22, 36, -28, 22))\n```",
+ "code": "# back plate: 8.4 mm thick, so z from 0 to 8.4\nback_plate = block(-20, 20, 0, 20, 0, 8.4)\n# arm: 12.6 mm thick, so z from 8.4 to 21\narm = block(0, 70, -20, 20, 8.4, 21)\nresult = back_plate.union(arm)\n# screw holes along the x axis through both the back plate and the arm\nresult = result.cut(rod_x(5, -22, 36, -28, 22))\nresult = result.cut(rod_x(5, 22, 36, -28, 22))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along x the part covers -20.0 to 70.0, but it must cover 0 to 70",
+     "along z the part covers -0.0 to 21.0, but it must cover 0 to 60"
+    ]
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the screw hole (diameter 5, along x, at y = -12, z = 36) is too large, open at the side or in the wrong place",
+     "the screw hole (diameter 5, along x, at y = 12, z = 36) is too large, open at the side or in the wrong place"
+    ]
+   },
+   "shape": {
+    "ok": false,
+    "problems": [
+     "the back face against the wall must be a full flat face at x = 0 covering y from -20 to 20 and z from 0 to 60, but only 22% of it is there",
+     "the top face of the arm must be a full flat face at z = 60 covering x from 0 to 70 and y from -20 to 20, but only 0% of it is there"
+    ]
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 52.08,
+  "volume": 42000.0,
+  "box": [
+   [
+    -20.0,
+    70.0
+   ],
+   [
+    -20.0,
+    20.0
+   ],
+   [
+    -0.0,
+    21.0
+   ]
+  ],
+  "seconds": 0.2
+ },
+ "next": [
+  "# back plate: 8.4 mm thick, so z from 0 to 8.4\nback_plate = block(-20, 20, 0, 20, 0, 8.4)\n# arm: 12.6 mm thick, so z from 8.4 to 21\narm = block(0, 70, -20, 20, 8.4, 21)\nresult = back_plate.union(arm)\n# screw holes along the x axis through both the back plate and the arm\nresult = result.cut(rod_x(5, -22, 36, -28, 22))\nresult = result.cut(rod_x(5, 22, 36, -28, 22))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along x the part covers -20.0 to 70.0, but it must cover 0 to 70",
+      "along z the part covers -0.0 to 21.0, but it must cover 0 to 60"
+     ]
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the screw hole (diameter 5, along x, at y = -12, z = 36) is too large, open at the side or in the wrong place",
+      "the screw hole (diameter 5, along x, at y = 12, z = 36) is too large, open at the side or in the wrong place"
+     ]
+    },
+    "shape": {
+     "ok": false,
+     "problems": [
+      "the back face against the wall must be a full flat face at x = 0 covering y from -20 to 20 and z from 0 to 60, but only 22% of it is there",
+      "the top face of the arm must be a full flat face at z = 60 covering x from 0 to 70 and y from -20 to 20, but only 0% of it is there"
+     ]
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 52.08,
+   "volume": 42000.0,
+   "box": [
+    [
+     -20.0,
+     70.0
+    ],
+    [
+     -20.0,
+     20.0
+    ],
+    [
+     -0.0,
+     21.0
+    ]
+   ],
+   "seconds": 0.2
+  }
+ ],
+ "seconds": 11.8
+}

@@ -1,0 +1,153 @@
+{
+ "number": 0,
+ "answer": "A plate thickness of 10 mm.\n\n```openscad\ndifference() {\n  union() {\n    // plate: 10 mm thick, so z from 0 to 10\n    block(-50, 50, -50, 50, 0, 10);\n  }\n  // screw holes: 6 mm diameter, along the z axis\n  rod_z(6, -40, -40, -1, 51);\n  rod_z(6, -40, 40, -1, 51);\n  rod_z(6, 40, -40, -1, 51);\n  rod_z(6, 40, 40, -1, 51);\n  // middle hole: 10 mm diameter, along the z axis\n  rod_z(10, 0, 0, -1, 51);\n}\n```",
+ "code": "difference() {\n  union() {\n    // plate: 10 mm thick, so z from 0 to 10\n    block(-50, 50, -50, 50, 0, 10);\n  }\n  // screw holes: 6 mm diameter, along the z axis\n  rod_z(6, -40, -40, -1, 51);\n  rod_z(6, -40, 40, -1, 51);\n  rod_z(6, 40, -40, -1, 51);\n  rod_z(6, 40, 40, -1, 51);\n  // middle hole: 10 mm diameter, along the z axis\n  rod_z(10, 0, 0, -1, 51);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 770.2 g, but may weigh 380 g at most"
+    ]
+   },
+   "strength": {
+    "ok": true,
+    "problems": []
+   },
+   "stiffness": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 770.16,
+  "volume": 98109.2,
+  "box": [
+   [
+    -50.0,
+    50.0
+   ],
+   [
+    -50.0,
+    50.0
+   ],
+   [
+    -0.0,
+    10.0
+   ]
+  ],
+  "sim": {
+   "stress": 12.487020502904272,
+   "at": [
+    1.4,
+    4.8,
+    0.0
+   ],
+   "raw_peak": 18.36050792407988,
+   "bend": 0.0031415298934547304,
+   "nodes": 17949,
+   "elements": 10051,
+   "size": 7.948554655551337,
+   "force_error": 3.410605131648481e-13,
+   "allowed": 117.5,
+   "factor": 18.819541454692327
+  },
+  "seconds": 20.0
+ },
+ "next": [
+  "difference() {\n  union() {\n    // plate: 10 mm thick, so z from 0 to 10\n    block(-50, 50, -50, 50, 0, 10);\n  }\n  // screw holes: 6 mm diameter, along the z axis\n  rod_z(6, -40, -40, -1, 51);\n  rod_z(6, -40, 40, -1, 51);\n  rod_z(6, 40, -40, -1, 51);\n  rod_z(6, 40, 40, -1, 51);\n  // middle hole: 10 mm diameter, along the z axis\n  rod_z(10, 0, 0, -1, 51);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 770.2 g, but may weigh 380 g at most"
+     ]
+    },
+    "strength": {
+     "ok": true,
+     "problems": []
+    },
+    "stiffness": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 770.16,
+   "volume": 98109.2,
+   "box": [
+    [
+     -50.0,
+     50.0
+    ],
+    [
+     -50.0,
+     50.0
+    ],
+    [
+     -0.0,
+     10.0
+    ]
+   ],
+   "sim": {
+    "stress": 12.487020502904272,
+    "at": [
+     1.4,
+     4.8,
+     0.0
+    ],
+    "raw_peak": 18.36050792407988,
+    "bend": 0.0031415298934547304,
+    "nodes": 17949,
+    "elements": 10051,
+    "size": 7.948554655551337,
+    "force_error": 3.410605131648481e-13,
+    "allowed": 117.5,
+    "factor": 18.819541454692327
+   },
+   "seconds": 20.0
+  }
+ ],
+ "seconds": 31.1
+}

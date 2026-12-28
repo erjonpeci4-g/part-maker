@@ -50,9 +50,7 @@ EXAMPLE = {
 wall = block(26, 30, 0, 40, 0, 25)
 # floor: 5 mm thick, so z from 0 to 5
 floor = block(-30, 30, 0, 40, 0, 5)
-# ledge: its top face lies on z = 25 and it is 3 mm thick, so z from 22 to 25
-ledge = block(12, 30, 0, 40, 22, 25)
-result = wall.union(floor).union(ledge)
+result = wall.union(floor)
 # hole along z through the floor, cut from below to above
 result = result.cut(rod_z(6, -10, 20, -1, 26))
 # hole along x through the wall, cut through the whole part
@@ -65,8 +63,6 @@ difference() {
     block(26, 30, 0, 40, 0, 25);
     // floor: 5 mm thick, so z from 0 to 5
     block(-30, 30, 0, 40, 0, 5);
-    // ledge: its top face lies on z = 25 and it is 3 mm thick, so z from 22 to 25
-    block(12, 30, 0, 40, 22, 25);
   }
   // hole along z through the floor, cut from below to above
   rod_z(6, -10, 20, -1, 26);
@@ -82,18 +78,17 @@ rod_x(d, y, z, x0, x1)   a round bar of diameter d along x, its centre at y, z, 
 rod_y(d, x, z, y0, y1)   a round bar of diameter d along y, its centre at x, z, from y0 to y1
 rod_z(d, x, y, z0, z1)   a round bar of diameter d along z, its centre at x, y, from z0 to z1
 
-Example. Request: a tray corner. A floor lying on z = 0 that covers x from -30 to 30 and y from 0 to 40. A side wall whose outer face lies on x = 30, from z = 0 to z = 25, y from 0 to 40. A ledge whose top face lies on z = 25, from x = 12 to the wall. A hole of diameter 6 along z at x = -10, y = 20 and a hole of diameter 8 along x at y = 20, z = 15.
+Example. Request: a tray corner. A floor lying on z = 0 that covers x from -30 to 30 and y from 0 to 40. A side wall whose outer face lies on x = 30, from z = 0 to z = 25, y from 0 to 40. A hole of diameter 6 along z at x = -10, y = 20 and a hole of diameter 8 along x at y = 20, z = 15.
 {EXAMPLE[k]}
 
 Rules:
 - First write one sentence: which thicknesses you choose. Do not calculate stress or weight, the part will be measured afterwards.
 - Then write the program in one code block. Only plain numbers in the helper calls, worked out from the request. No formulas, no checks, no prints.
 - One comment line per piece with where it starts and ends.
-- A request names only one face of a piece ("lies on x = 0"). Add the thickness on the inside, so the part never gets larger than the request says: a back face on x = 0 gives x from 0 to 6, a top face on z = 50 gives z from 44 to 50, both for 6 mm. The start and end must never be the same number.
-- Only the pieces and holes in the request. Never draw the load, screws or supports.
+- A request names only one face of a piece ("lies on x = 0"). Add the thickness on the inside, so x from 0 to 6 for 6 mm. The start and end must never be the same number.
 - Pieces must touch or overlap so that the part is one connected body. Cut the holes last, longer than the whole part.
 - {end}''' for k, name, end in (('cadquery', 'CadQuery (Python)', 'The finished part must be in a variable called result.'),
-                               ('openscad', 'OpenSCAD', 'The program is one difference(). Its first child is a union() with every piece in it, and after that come the holes: everything after the union() is cut away.'))}
+                               ('openscad', 'OpenSCAD', 'The program is one difference() with a union() in it, or a union() alone.'))}
 
 
 def chat(messages, seed, model=None, form=None, **options):
@@ -142,18 +137,6 @@ def findings(report):
         out += [f'- {name}: FAILED. {p.rstrip(".")}.' for p in c['problems']] or [f'- {name}: ok.']
     sim, weight = report.get('sim'), checks.get('weight')
     tips = []
-    for a, lo, hi, c, d in re.findall(r'along (\w) the part covers (-?[\d.]+) to (-?[\d.]+), but it must (?:cover|start at) (-?[\d.]+) (?:to|and end at) (-?[\d.]+)',
-                                      ' '.join(checks.get('size', {}).get('problems', []))):
-        lo, hi, c, d = map(float, (lo, hi, c, d))
-        most = 'at most' in ' '.join(p for p in checks['size']['problems'] if p.startswith(f'along {a}'))
-        if hi > d + .5:
-            tips.append(f'No piece may go above {a} = {d:g}. The piece that now ends at {a} = {hi:g} must end at {a} = {d:g} and start at {d:g} minus its thickness.')
-        if lo < c - .5:
-            tips.append(f'No piece may go below {a} = {c:g}. The piece that now starts at {a} = {lo:g} must start at {a} = {c:g}.')
-        if hi < d - .5 and not most:
-            tips.append(f'One piece must reach {a} = {d:g}, but now nothing goes further than {a} = {hi:g}.')
-        if lo > c + .5:
-            tips.append(f'One piece must start at {a} = {c:g}, but now nothing starts before {a} = {lo:g}.')
     if 'holes' in bad:
         tips.append('Cut every hole out of the part, with a rod that starts before the part and ends behind it.')
     if 'weight' in bad:
@@ -184,4 +167,4 @@ def repair_question(request, language, code, report):
     lang = 'python' if language == 'cadquery' else 'openscad'
     return first_question(f'{request}\n\nThis program was tried:\n```{lang}\n{code.strip()}\n```\n'
                           f'The part was built, measured and put under its load in a simulation:\n{findings(report)}\n\n'
-                          'Say in one sentence which numbers you change, then always give the whole corrected program in a code block. Keep what is ok.', language)
+                          'Say in one sentence which numbers you change, then give the whole corrected program. Keep what is ok.', language)

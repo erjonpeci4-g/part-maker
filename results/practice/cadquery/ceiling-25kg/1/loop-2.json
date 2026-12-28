@@ -1,0 +1,149 @@
+{
+ "number": 2,
+ "answer": "Change the thicknesses to 3.3 mm (0.50 times the original 6.6 mm). \n\n```python\n# flat plate: 3.3 mm thick, so z from 0 to 3.3\nplate = block(-60, 60, -35, 35, 0, 3.3)\n# screw holes: diameter 5, along the z axis, centre at x = -50, y = -25\nscrew_hole1 = rod_z(5, -50, -25, -1, 3.3)\nscrew_hole2 = rod_z(5, -50, 25, -1, 3.3)\nscrew_hole3 = rod_z(5, 50, -25, -1, 3.3)\nscrew_hole4 = rod_z(5, 50, 25, -1, 3.3)\n# middle hole: diameter 8, along the z axis, centre at x = 0, y = 0\nmiddle_hole = rod_z(8, 0, 0, -1, 3.3)\n# cut the holes last\nresult = plate.cut(screw_hole1).cut(screw_hole2).cut(screw_hole3).cut(screw_hole4).cut(middle_hole)\n```",
+ "code": "# flat plate: 3.3 mm thick, so z from 0 to 3.3\nplate = block(-60, 60, -35, 35, 0, 3.3)\n# screw holes: diameter 5, along the z axis, centre at x = -50, y = -25\nscrew_hole1 = rod_z(5, -50, -25, -1, 3.3)\nscrew_hole2 = rod_z(5, -50, 25, -1, 3.3)\nscrew_hole3 = rod_z(5, 50, -25, -1, 3.3)\nscrew_hole4 = rod_z(5, 50, 25, -1, 3.3)\n# middle hole: diameter 8, along the z axis, centre at x = 0, y = 0\nmiddle_hole = rod_z(8, 0, 0, -1, 3.3)\n# cut the holes last\nresult = plate.cut(screw_hole1).cut(screw_hole2).cut(screw_hole3).cut(screw_hole4).cut(middle_hole)\n",
+ "report": {
+  "passed": true,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   },
+   "strength": {
+    "ok": true,
+    "problems": []
+   },
+   "stiffness": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 73.7,
+  "volume": 27294.9,
+  "box": [
+   [
+    -60.0,
+    60.0
+   ],
+   [
+    -35.0,
+    35.0
+   ],
+   [
+    -0.0,
+    3.3
+   ]
+  ],
+  "sim": {
+   "stress": 55.83632311171703,
+   "at": [
+    0.9,
+    3.9,
+    0.0
+   ],
+   "raw_peak": 72.48519610793151,
+   "bend": 0.10259200026444867,
+   "nodes": 32603,
+   "elements": 16818,
+   "size": 3.0182381439143513,
+   "force_error": 5.684341886080802e-14,
+   "allowed": 120.0,
+   "factor": 4.2982772973752095
+  },
+  "seconds": 22.3
+ },
+ "next": [
+  "# flat plate: 3.3 mm thick, so z from 0 to 3.3\nplate = block(-60, 60, -35, 35, 0, 3.3)\n# screw holes: diameter 5, along the z axis, centre at x = -50, y = -25\nscrew_hole1 = rod_z(5, -50, -25, -1, 3.3)\nscrew_hole2 = rod_z(5, -50, 25, -1, 3.3)\nscrew_hole3 = rod_z(5, 50, -25, -1, 3.3)\nscrew_hole4 = rod_z(5, 50, 25, -1, 3.3)\n# middle hole: diameter 8, along the z axis, centre at x = 0, y = 0\nmiddle_hole = rod_z(8, 0, 0, -1, 3.3)\n# cut the holes last\nresult = plate.cut(screw_hole1).cut(screw_hole2).cut(screw_hole3).cut(screw_hole4).cut(middle_hole)\n",
+  {
+   "passed": true,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    },
+    "strength": {
+     "ok": true,
+     "problems": []
+    },
+    "stiffness": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 73.7,
+   "volume": 27294.9,
+   "box": [
+    [
+     -60.0,
+     60.0
+    ],
+    [
+     -35.0,
+     35.0
+    ],
+    [
+     -0.0,
+     3.3
+    ]
+   ],
+   "sim": {
+    "stress": 55.83632311171703,
+    "at": [
+     0.9,
+     3.9,
+     0.0
+    ],
+    "raw_peak": 72.48519610793151,
+    "bend": 0.10259200026444867,
+    "nodes": 32603,
+    "elements": 16818,
+    "size": 3.0182381439143513,
+    "force_error": 5.684341886080802e-14,
+    "allowed": 120.0,
+    "factor": 4.2982772973752095
+   },
+   "seconds": 22.3
+  }
+ ],
+ "seconds": 42.4
+}

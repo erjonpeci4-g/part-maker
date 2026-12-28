@@ -1,0 +1,109 @@
+{
+ "number": 1,
+ "answer": "Change the thicknesses to 5.5 mm for the back plate and 8.25 mm for the arm.\n\n```python\n# back plate: 5.5 mm thick, so x from 0 to 5.5\nback_plate = block(0, 5.5, -30, 30, 0, 80)\n# arm: 8.25 mm thick, so y from 0 to 8.25\narm = block(0, 120, -30, 30, 80, 88.25)\nresult = back_plate.union(arm)\n\n# screw holes\nresult = result.cut(rod_x(6, -18, 50, -1, 121))\nresult = result.cut(rod_x(6, 18, 50, -1, 121))\n```\n\nThis should address the size and weight issues.",
+ "code": "# back plate: 5.5 mm thick, so x from 0 to 5.5\nback_plate = block(0, 5.5, -30, 30, 0, 80)\n# arm: 8.25 mm thick, so y from 0 to 8.25\narm = block(0, 120, -30, 30, 80, 88.25)\nresult = back_plate.union(arm)\n\n# screw holes\nresult = result.cut(rod_x(6, -18, 50, -1, 121))\nresult = result.cut(rod_x(6, 18, 50, -1, 121))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along z the part covers -0.0 to 88.3, but it must cover 0 to 80"
+    ]
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": false,
+    "problems": [
+     "the top face of the arm must be a full flat face at z = 80 covering x from 0 to 120 and y from -30 to 30, but only 0% of it is there"
+    ]
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 671.09,
+  "volume": 85489.0,
+  "box": [
+   [
+    -0.0,
+    120.0
+   ],
+   [
+    -30.0,
+    30.0
+   ],
+   [
+    -0.0,
+    88.25
+   ]
+  ],
+  "seconds": 0.3
+ },
+ "next": [
+  "# back plate: 5.5 mm thick, so x from 0 to 5.5\nback_plate = block(0, 5.5, -30, 30, 0, 80)\n# arm: 8.25 mm thick, so y from 0 to 8.25\narm = block(0, 120, -30, 30, 80, 88.25)\nresult = back_plate.union(arm)\n\n# screw holes\nresult = result.cut(rod_x(6, -18, 50, -1, 121))\nresult = result.cut(rod_x(6, 18, 50, -1, 121))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along z the part covers -0.0 to 88.3, but it must cover 0 to 80"
+     ]
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": false,
+     "problems": [
+      "the top face of the arm must be a full flat face at z = 80 covering x from 0 to 120 and y from -30 to 30, but only 0% of it is there"
+     ]
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 671.09,
+   "volume": 85489.0,
+   "box": [
+    [
+     -0.0,
+     120.0
+    ],
+    [
+     -30.0,
+     30.0
+    ],
+    [
+     -0.0,
+     88.25
+    ]
+   ],
+   "seconds": 0.3
+  }
+ ],
+ "seconds": 15.8
+}

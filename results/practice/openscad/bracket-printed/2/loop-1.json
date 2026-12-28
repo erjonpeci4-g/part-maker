@@ -1,0 +1,39 @@
+{
+ "number": 1,
+ "answer": "Change the back plate thickness to 8 mm to ensure it connects with the arm. The program is one difference() with a union() inside.\n\n```openscad\ndifference() {\n  union() {\n    // back plate: 8 mm thick, so z from 0 to 8\n    block(0, 70, -20, 20, 0, 8);\n    // arm: 4 mm thick, so z from 60 to 64\n    block(0, 70, -20, 20, 60, 64);\n  }\n  // screw hole: diameter 5, along the x axis, centre at y = -12, z = 36\n  rod_x(5, -12, 36, -1, 71);\n  // screw hole: diameter 5, along the x axis, centre at y = 12, z = 36\n  rod_x(5, 12, 36, -1, 71);\n}\n```",
+ "code": "difference() {\n  union() {\n    // back plate: 8 mm thick, so z from 0 to 8\n    block(0, 70, -20, 20, 0, 8);\n    // arm: 4 mm thick, so z from 60 to 64\n    block(0, 70, -20, 20, 60, 64);\n  }\n  // screw hole: diameter 5, along the x axis, centre at y = -12, z = 36\n  rod_x(5, -12, 36, -1, 71);\n  // screw hole: diameter 5, along the x axis, centre at y = 12, z = 36\n  rod_x(5, 12, 36, -1, 71);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "difference() {\n  union() {\n    // back plate: 8 mm thick, so z from 0 to 8\n    block(0, 70, -20, 20, 0, 8);\n    // arm: 4 mm thick, so z from 60 to 64\n    block(0, 70, -20, 20, 60, 64);\n  }\n  // screw hole: diameter 5, along the x axis, centre at y = -12, z = 36\n  rod_x(5, -12, 36, -1, 71);\n  // screw hole: diameter 5, along the x axis, centre at y = 12, z = 36\n  rod_x(5, 12, 36, -1, 71);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 22.8
+}

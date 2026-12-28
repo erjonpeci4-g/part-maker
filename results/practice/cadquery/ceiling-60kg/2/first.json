@@ -1,0 +1,153 @@
+{
+ "number": 0,
+ "answer": "I choose a plate thickness of 10 mm.\n\n```python\n# plate: 10 mm thick, so z from 0 to 10\nplate = block(-50, 50, -50, 50, 0, 10)\n\n# screw holes: 6 mm diameter, along the z axis, centre at each corner\nscrew_hole = rod_z(6, -40, -40, -1, 50)\nplate = plate.cut(screw_hole)\nplate = plate.cut(rod_z(6, -40, 40, -1, 50))\nplate = plate.cut(rod_z(6, 40, -40, -1, 50))\nplate = plate.cut(rod_z(6, 40, 40, -1, 50))\n\n# middle hole: 10 mm diameter, along the z axis, centre at the origin\nmiddle_hole = rod_z(10, 0, 0, -1, 50)\nplate = plate.cut(middle_hole)\n\n# hole for the 60 kg load: 5 mm wide ring around the middle hole, along the z axis\nload_hole = rod_z(5, 0, 0, -1, 50)\nplate = plate.cut(load_hole)\n\nresult = plate\n```",
+ "code": "# plate: 10 mm thick, so z from 0 to 10\nplate = block(-50, 50, -50, 50, 0, 10)\n\n# screw holes: 6 mm diameter, along the z axis, centre at each corner\nscrew_hole = rod_z(6, -40, -40, -1, 50)\nplate = plate.cut(screw_hole)\nplate = plate.cut(rod_z(6, -40, 40, -1, 50))\nplate = plate.cut(rod_z(6, 40, -40, -1, 50))\nplate = plate.cut(rod_z(6, 40, 40, -1, 50))\n\n# middle hole: 10 mm diameter, along the z axis, centre at the origin\nmiddle_hole = rod_z(10, 0, 0, -1, 50)\nplate = plate.cut(middle_hole)\n\n# hole for the 60 kg load: 5 mm wide ring around the middle hole, along the z axis\nload_hole = rod_z(5, 0, 0, -1, 50)\nplate = plate.cut(load_hole)\n\nresult = plate\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 770.0 g, but may weigh 380 g at most"
+    ]
+   },
+   "strength": {
+    "ok": true,
+    "problems": []
+   },
+   "stiffness": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 769.96,
+  "volume": 98083.6,
+  "box": [
+   [
+    -50.0,
+    50.0
+   ],
+   [
+    -50.0,
+    50.0
+   ],
+   [
+    -0.0,
+    10.0
+   ]
+  ],
+  "sim": {
+   "stress": 12.57182770605531,
+   "at": [
+    1.1,
+    -4.9,
+    0.0
+   ],
+   "raw_peak": 18.691841966649513,
+   "bend": 0.0031754993748137786,
+   "nodes": 17179,
+   "elements": 9638,
+   "size": 7.946862966096053,
+   "force_error": 1.1368683772161603e-13,
+   "allowed": 117.5,
+   "factor": 18.692588340739874
+  },
+  "seconds": 16.6
+ },
+ "next": [
+  "# plate: 10 mm thick, so z from 0 to 10\nplate = block(-50, 50, -50, 50, 0, 10)\n\n# screw holes: 6 mm diameter, along the z axis, centre at each corner\nscrew_hole = rod_z(6, -40, -40, -1, 50)\nplate = plate.cut(screw_hole)\nplate = plate.cut(rod_z(6, -40, 40, -1, 50))\nplate = plate.cut(rod_z(6, 40, -40, -1, 50))\nplate = plate.cut(rod_z(6, 40, 40, -1, 50))\n\n# middle hole: 10 mm diameter, along the z axis, centre at the origin\nmiddle_hole = rod_z(10, 0, 0, -1, 50)\nplate = plate.cut(middle_hole)\n\n# hole for the 60 kg load: 5 mm wide ring around the middle hole, along the z axis\nload_hole = rod_z(5, 0, 0, -1, 50)\nplate = plate.cut(load_hole)\n\nresult = plate\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 770.0 g, but may weigh 380 g at most"
+     ]
+    },
+    "strength": {
+     "ok": true,
+     "problems": []
+    },
+    "stiffness": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 769.96,
+   "volume": 98083.6,
+   "box": [
+    [
+     -50.0,
+     50.0
+    ],
+    [
+     -50.0,
+     50.0
+    ],
+    [
+     -0.0,
+     10.0
+    ]
+   ],
+   "sim": {
+    "stress": 12.57182770605531,
+    "at": [
+     1.1,
+     -4.9,
+     0.0
+    ],
+    "raw_peak": 18.691841966649513,
+    "bend": 0.0031754993748137786,
+    "nodes": 17179,
+    "elements": 9638,
+    "size": 7.946862966096053,
+    "force_error": 1.1368683772161603e-13,
+    "allowed": 117.5,
+    "factor": 18.692588340739874
+   },
+   "seconds": 16.6
+  }
+ ],
+ "seconds": 44.4
+}

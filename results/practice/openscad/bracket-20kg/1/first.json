@@ -1,0 +1,39 @@
+{
+ "number": 0,
+ "answer": "The back plate is 10 mm thick, and the arm is 12 mm thick.\n\n```openscad\ndifference() {\n  union() {\n    // back plate: 10 mm thick, so x from -5 to 0\n    block(-5, 0, -30, 30, 0, 80);\n    // arm: 12 mm thick, so x from 0 to 12\n    block(0, 12, -30, 30, 80, 100);\n  }\n  // screw holes\n  rod_x(6, -18, 50, -1, 12);\n  rod_x(6, 18, 50, -1, 12);\n}\n```",
+ "code": "difference() {\n  union() {\n    // back plate: 10 mm thick, so x from -5 to 0\n    block(-5, 0, -30, 30, 0, 80);\n    // arm: 12 mm thick, so x from 0 to 12\n    block(0, 12, -30, 30, 80, 100);\n  }\n  // screw holes\n  rod_x(6, -18, 50, -1, 12);\n  rod_x(6, 18, 50, -1, 12);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "difference() {\n  union() {\n    // back plate: 10 mm thick, so x from -5 to 0\n    block(-5, 0, -30, 30, 0, 80);\n    // arm: 12 mm thick, so x from 0 to 12\n    block(0, 12, -30, 30, 80, 100);\n  }\n  // screw holes\n  rod_x(6, -18, 50, -1, 12);\n  rod_x(6, 18, 50, -1, 12);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 10.2
+}

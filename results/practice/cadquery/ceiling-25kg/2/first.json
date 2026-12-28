@@ -1,0 +1,153 @@
+{
+ "number": 0,
+ "answer": "A plate thickness of 10 mm is chosen.\n\n```python\n# plate: 10 mm thick, so z from 0 to 10\nplate = block(-60, 60, -35, 35, 0, 10)\n\n# screw holes: 5 mm diameter, along the z axis, centre at x = -50, y = -25, x = -50, y = 25, x = 50, y = -25, x = 50, y = 25\nscrew_hole1 = rod_z(5, -50, -25, -1, 60)\nscrew_hole2 = rod_z(5, -50, 25, -1, 60)\nscrew_hole3 = rod_z(5, 50, -25, -1, 60)\nscrew_hole4 = rod_z(5, 50, 25, -1, 60)\n\n# middle hole: 8 mm diameter, along the z axis, centre at x = 0, y = 0\nmiddle_hole = rod_z(8, 0, 0, -1, 60)\n\n# result is the union of the plate and the holes\nresult = plate - screw_hole1 - screw_hole2 - screw_hole3 - screw_hole4 - middle_hole\n```",
+ "code": "# plate: 10 mm thick, so z from 0 to 10\nplate = block(-60, 60, -35, 35, 0, 10)\n\n# screw holes: 5 mm diameter, along the z axis, centre at x = -50, y = -25, x = -50, y = 25, x = 50, y = -25, x = 50, y = 25\nscrew_hole1 = rod_z(5, -50, -25, -1, 60)\nscrew_hole2 = rod_z(5, -50, 25, -1, 60)\nscrew_hole3 = rod_z(5, 50, -25, -1, 60)\nscrew_hole4 = rod_z(5, 50, 25, -1, 60)\n\n# middle hole: 8 mm diameter, along the z axis, centre at x = 0, y = 0\nmiddle_hole = rod_z(8, 0, 0, -1, 60)\n\n# result is the union of the plate and the holes\nresult = plate - screw_hole1 - screw_hole2 - screw_hole3 - screw_hole4 - middle_hole\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 223.3 g, but may weigh 78 g at most"
+    ]
+   },
+   "strength": {
+    "ok": true,
+    "problems": []
+   },
+   "stiffness": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 223.32,
+  "volume": 82711.9,
+  "box": [
+   [
+    -60.0,
+    60.0
+   ],
+   [
+    -35.0,
+    35.0
+   ],
+   [
+    -0.0,
+    10.0
+   ]
+  ],
+  "sim": {
+   "stress": 6.643024839816324,
+   "at": [
+    0.9,
+    3.9,
+    0.0
+   ],
+   "raw_peak": 8.802771147411478,
+   "bend": 0.004674326998896456,
+   "nodes": 19525,
+   "elements": 11223,
+   "size": 7.794911813669608,
+   "force_error": 1.7053025658242404e-13,
+   "allowed": 120.0,
+   "factor": 36.128120214380516
+  },
+  "seconds": 19.8
+ },
+ "next": [
+  "# plate: 10 mm thick, so z from 0 to 10\nplate = block(-60, 60, -35, 35, 0, 10)\n\n# screw holes: 5 mm diameter, along the z axis, centre at x = -50, y = -25, x = -50, y = 25, x = 50, y = -25, x = 50, y = 25\nscrew_hole1 = rod_z(5, -50, -25, -1, 60)\nscrew_hole2 = rod_z(5, -50, 25, -1, 60)\nscrew_hole3 = rod_z(5, 50, -25, -1, 60)\nscrew_hole4 = rod_z(5, 50, 25, -1, 60)\n\n# middle hole: 8 mm diameter, along the z axis, centre at x = 0, y = 0\nmiddle_hole = rod_z(8, 0, 0, -1, 60)\n\n# result is the union of the plate and the holes\nresult = plate - screw_hole1 - screw_hole2 - screw_hole3 - screw_hole4 - middle_hole\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 223.3 g, but may weigh 78 g at most"
+     ]
+    },
+    "strength": {
+     "ok": true,
+     "problems": []
+    },
+    "stiffness": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 223.32,
+   "volume": 82711.9,
+   "box": [
+    [
+     -60.0,
+     60.0
+    ],
+    [
+     -35.0,
+     35.0
+    ],
+    [
+     -0.0,
+     10.0
+    ]
+   ],
+   "sim": {
+    "stress": 6.643024839816324,
+    "at": [
+     0.9,
+     3.9,
+     0.0
+    ],
+    "raw_peak": 8.802771147411478,
+    "bend": 0.004674326998896456,
+    "nodes": 19525,
+    "elements": 11223,
+    "size": 7.794911813669608,
+    "force_error": 1.7053025658242404e-13,
+    "allowed": 120.0,
+    "factor": 36.128120214380516
+   },
+   "seconds": 19.8
+  }
+ ],
+ "seconds": 50.5
+}

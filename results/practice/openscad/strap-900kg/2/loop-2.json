@@ -1,0 +1,153 @@
+{
+ "number": 2,
+ "answer": "Thickened the strap to 13 mm, so z from 0 to 13.  \n\n```openscad\ndifference() {\n  // strap: 13 mm thick, so z from 0 to 13\n  block(-20, 160, -20, 20, 0, 13);\n  // bolt hole along z through the strap, cut from below to above\n  rod_z(12, 0, 0, -1, 161);\n  // bolt hole along z through the strap, cut from below to above\n  rod_z(12, 140, 0, -1, 161);\n}\n```",
+ "code": "difference() {\n  // strap: 13 mm thick, so z from 0 to 13\n  block(-20, 160, -20, 20, 0, 13);\n  // bolt hole along z through the strap, cut from below to above\n  rod_z(12, 0, 0, -1, 161);\n  // bolt hole along z through the strap, cut from below to above\n  rod_z(12, 140, 0, -1, 161);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   },
+   "strength": {
+    "ok": false,
+    "problems": [
+     "the highest stress is 119 N/mm2 (at x = 141.5, y = 5.8, z = 3.2), but only 118 is allowed, so it is 1.01 times too high"
+    ]
+   },
+   "stiffness": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 711.78,
+  "volume": 90672.8,
+  "box": [
+   [
+    -20.0,
+    160.0
+   ],
+   [
+    -20.0,
+    20.0
+   ],
+   [
+    -0.0,
+    13.0
+   ]
+  ],
+  "sim": {
+   "stress": 118.84465497619993,
+   "at": [
+    141.5,
+    5.8,
+    3.2
+   ],
+   "raw_peak": 118.84465497619993,
+   "bend": 0.01671821334693225,
+   "nodes": 6790,
+   "elements": 3427,
+   "size": 8.782411721860788,
+   "force_error": 3.637978807091713e-12,
+   "allowed": 117.5,
+   "factor": 1.9773712166278035
+  },
+  "seconds": 8.4
+ },
+ "next": [
+  "difference() {\n  // strap: 13 mm thick, so z from 0 to 13\n  block(-20, 160, -20, 20, 0, 13);\n  // bolt hole along z through the strap, cut from below to above\n  rod_z(12, 0, 0, -1, 161);\n  // bolt hole along z through the strap, cut from below to above\n  rod_z(12, 140, 0, -1, 161);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    },
+    "strength": {
+     "ok": false,
+     "problems": [
+      "the highest stress is 119 N/mm2 (at x = 141.5, y = 5.8, z = 3.2), but only 118 is allowed, so it is 1.01 times too high"
+     ]
+    },
+    "stiffness": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 711.78,
+   "volume": 90672.8,
+   "box": [
+    [
+     -20.0,
+     160.0
+    ],
+    [
+     -20.0,
+     20.0
+    ],
+    [
+     -0.0,
+     13.0
+    ]
+   ],
+   "sim": {
+    "stress": 118.84465497619993,
+    "at": [
+     141.5,
+     5.8,
+     3.2
+    ],
+    "raw_peak": 118.84465497619993,
+    "bend": 0.01671821334693225,
+    "nodes": 6790,
+    "elements": 3427,
+    "size": 8.782411721860788,
+    "force_error": 3.637978807091713e-12,
+    "allowed": 117.5,
+    "factor": 1.9773712166278035
+   },
+   "seconds": 8.4
+  }
+ ],
+ "seconds": 21.5
+}

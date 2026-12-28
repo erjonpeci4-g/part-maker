@@ -1,7 +1,7 @@
 {
  "sentences": 24,
  "kind_right": 24,
- "all_right": 18,
+ "all_right": 23,
  "rows": [
   {
    "sentence": "I need a bracket on the wall for a bookshelf, 20 cm deep, it has to carry 15 kilos",
@@ -12,12 +12,10 @@
    },
    "got": {
     "kind": "wall_bracket",
-    "kg": 15000,
+    "kg": 15.0,
     "length": 200
    },
-   "wrong": [
-    "kg"
-   ]
+   "wrong": []
   },
   {
    "sentence": "L bracket in aluminium, sticks out 90 mm, holds 6 kg",
@@ -58,11 +56,10 @@
    "got": {
     "kind": "peg_hook",
     "kg": 1,
+    "length": 60.0,
     "material": "pla"
    },
-   "wrong": [
-    "length"
-   ]
+   "wrong": []
   },
   {
    "sentence": "steel hook for a 12 kg tool bag",
@@ -89,11 +86,10 @@
    "got": {
     "kind": "strap",
     "kg": 800,
+    "length": 150.0,
     "material": "steel"
    },
-   "wrong": [
-    "length"
-   ]
+   "wrong": []
   },
   {
    "sentence": "a strap to tie two beams together, 1 tonne of pull",
@@ -236,12 +232,9 @@
    "got": {
     "kind": "post",
     "kg": 25,
-    "length": 300
+    "height": 300
    },
-   "wrong": [
-    "height",
-    "length"
-   ]
+   "wrong": []
   },
   {
    "sentence": "round pole on a round foot, aluminium, 15 cm tall, 5 kg from the side",
@@ -254,13 +247,10 @@
    "got": {
     "kind": "post",
     "kg": 5,
-    "length": 150,
+    "height": 150,
     "material": "aluminium"
    },
-   "wrong": [
-    "height",
-    "length"
-   ]
+   "wrong": []
   },
   {
    "sentence": "a cover bridge over a water pipe so I can put a 60 kg box on it",

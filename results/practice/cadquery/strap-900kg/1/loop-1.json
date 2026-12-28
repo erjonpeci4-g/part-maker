@@ -1,0 +1,153 @@
+{
+ "number": 1,
+ "answer": "The strap must be 11.6 mm thick. The program is:\n\n```python\n# strap: 11.6 mm thick, so x from -20 to 160, y from -20 to 20, z from 0 to 11.6\nstrap = block(-20, 160, -20, 20, 0, 11.6)\n# bolt hole: diameter 12, along the z axis, centre at x = 0, y = 0, z from 0 to 11.6\nbolt_hole1 = rod_z(12, 0, 0, 0, 11.6)\n# bolt hole: diameter 12, along the z axis, centre at x = 140, y = 0, z from 0 to 11.6\nbolt_hole2 = rod_z(12, 140, 0, 0, 11.6)\nresult = strap.cut(bolt_hole1).cut(bolt_hole2)\n```",
+ "code": "# strap: 11.6 mm thick, so x from -20 to 160, y from -20 to 20, z from 0 to 11.6\nstrap = block(-20, 160, -20, 20, 0, 11.6)\n# bolt hole: diameter 12, along the z axis, centre at x = 0, y = 0, z from 0 to 11.6\nbolt_hole1 = rod_z(12, 0, 0, 0, 11.6)\n# bolt hole: diameter 12, along the z axis, centre at x = 140, y = 0, z from 0 to 11.6\nbolt_hole2 = rod_z(12, 140, 0, 0, 11.6)\nresult = strap.cut(bolt_hole1).cut(bolt_hole2)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   },
+   "strength": {
+    "ok": false,
+    "problems": [
+     "the highest stress is 126 N/mm2 (at x = 142, y = -5.7, z = 8.2), but only 118 is allowed, so it is 1.07 times too high"
+    ]
+   },
+   "stiffness": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 635.03,
+  "volume": 80896.1,
+  "box": [
+   [
+    -20.0,
+    160.0
+   ],
+   [
+    -20.0,
+    20.0
+   ],
+   [
+    -0.0,
+    11.6
+   ]
+  ],
+  "sim": {
+   "stress": 126.29302708753283,
+   "at": [
+    142.0,
+    -5.7,
+    8.2
+   ],
+   "raw_peak": 126.29302708753283,
+   "bend": 0.018780435557024588,
+   "nodes": 5067,
+   "elements": 2618,
+   "size": 8.119563168949156,
+   "force_error": 1.8189894035458565e-12,
+   "allowed": 117.5,
+   "factor": 1.8607519783109094
+  },
+  "seconds": 4.5
+ },
+ "next": [
+  "# strap: 11.6 mm thick, so x from -20 to 160, y from -20 to 20, z from 0 to 11.6\nstrap = block(-20, 160, -20, 20, 0, 11.6)\n# bolt hole: diameter 12, along the z axis, centre at x = 0, y = 0, z from 0 to 11.6\nbolt_hole1 = rod_z(12, 0, 0, 0, 11.6)\n# bolt hole: diameter 12, along the z axis, centre at x = 140, y = 0, z from 0 to 11.6\nbolt_hole2 = rod_z(12, 140, 0, 0, 11.6)\nresult = strap.cut(bolt_hole1).cut(bolt_hole2)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    },
+    "strength": {
+     "ok": false,
+     "problems": [
+      "the highest stress is 126 N/mm2 (at x = 142, y = -5.7, z = 8.2), but only 118 is allowed, so it is 1.07 times too high"
+     ]
+    },
+    "stiffness": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 635.03,
+   "volume": 80896.1,
+   "box": [
+    [
+     -20.0,
+     160.0
+    ],
+    [
+     -20.0,
+     20.0
+    ],
+    [
+     -0.0,
+     11.6
+    ]
+   ],
+   "sim": {
+    "stress": 126.29302708753283,
+    "at": [
+     142.0,
+     -5.7,
+     8.2
+    ],
+    "raw_peak": 126.29302708753283,
+    "bend": 0.018780435557024588,
+    "nodes": 5067,
+    "elements": 2618,
+    "size": 8.119563168949156,
+    "force_error": 1.8189894035458565e-12,
+    "allowed": 117.5,
+    "factor": 1.8607519783109094
+   },
+   "seconds": 4.5
+  }
+ ],
+ "seconds": 17.2
+}

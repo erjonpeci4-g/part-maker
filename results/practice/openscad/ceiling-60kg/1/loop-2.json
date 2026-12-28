@@ -1,0 +1,113 @@
+{
+ "number": 2,
+ "answer": "Change the thickness from 9 mm to 4.32 mm and cut the holes out of the part. Here is the corrected program:\n\n```openscad\ndifference() {\n  union() {\n    // flat plate: 4.32 mm thick, so z from 0 to 4.32\n    block(-50, 50, -50, 50, 0, 4.32);\n    // middle hole: diameter 10, along the z axis, centre at x = 0, y = 0\n    rod_z(10, 0, 0, -54.32, 50);\n  }\n  // screw holes: diameter 6, along the z axis, centre at each corner\n  rod_z(6, -40, -40, -54.32, 50);\n  rod_z(6, -40, 40, -54.32, 50);\n  rod_z(6, 40, -40, -54.32, 50);\n  rod_z(6, 40, 40, -54.32, 50);\n}\n```",
+ "code": "difference() {\n  union() {\n    // flat plate: 4.32 mm thick, so z from 0 to 4.32\n    block(-50, 50, -50, 50, 0, 4.32);\n    // middle hole: diameter 10, along the z axis, centre at x = 0, y = 0\n    rod_z(10, 0, 0, -54.32, 50);\n  }\n  // screw holes: diameter 6, along the z axis, centre at each corner\n  rod_z(6, -40, -40, -54.32, 50);\n  rod_z(6, -40, 40, -54.32, 50);\n  rod_z(6, 40, -40, -54.32, 50);\n  rod_z(6, 40, 40, -54.32, 50);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along z the part covers -54.3 to 50.0, but it must start at 0 and end at 20 at most"
+    ]
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the middle hole (diameter 10, along z, at x = 0, y = 0) is missing or blocked"
+    ]
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 396.6 g, but may weigh 380 g at most"
+    ]
+   }
+  },
+  "weight": 396.61,
+  "volume": 50523.9,
+  "box": [
+   [
+    -50.0,
+    50.0
+   ],
+   [
+    -50.0,
+    50.0
+   ],
+   [
+    -54.32,
+    50.0
+   ]
+  ],
+  "seconds": 2.1
+ },
+ "next": [
+  "difference() {\n  union() {\n    // flat plate: 4.32 mm thick, so z from 0 to 4.32\n    block(-50, 50, -50, 50, 0, 4.32);\n    // middle hole: diameter 10, along the z axis, centre at x = 0, y = 0\n    rod_z(10, 0, 0, -54.32, 50);\n  }\n  // screw holes: diameter 6, along the z axis, centre at each corner\n  rod_z(6, -40, -40, -54.32, 50);\n  rod_z(6, -40, 40, -54.32, 50);\n  rod_z(6, 40, -40, -54.32, 50);\n  rod_z(6, 40, 40, -54.32, 50);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along z the part covers -54.3 to 50.0, but it must start at 0 and end at 20 at most"
+     ]
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the middle hole (diameter 10, along z, at x = 0, y = 0) is missing or blocked"
+     ]
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 396.6 g, but may weigh 380 g at most"
+     ]
+    }
+   },
+   "weight": 396.61,
+   "volume": 50523.9,
+   "box": [
+    [
+     -50.0,
+     50.0
+    ],
+    [
+     -50.0,
+     50.0
+    ],
+    [
+     -54.32,
+     50.0
+    ]
+   ],
+   "seconds": 2.1
+  }
+ ],
+ "seconds": 16.8
+}

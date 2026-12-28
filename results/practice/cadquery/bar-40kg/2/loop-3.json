@@ -1,0 +1,39 @@
+{
+ "number": 3,
+ "answer": "Change the thickness to 20 mm. The program is:\n\n```python\n# solid bar lying on z = 0, covers x from -100 to 100 and y from -20 to 20\nbar = block(-100, 100, -20, 20, 0, 20)\n# load: 40 kg pressing down on the top, on the middle 40 mm (x from -20 to 20)\nload = block(-20, 20, -20, 20, 0, 1)\nresult = bar.union(load)\n# cut the load out to simulate the load being removed\nresult = result.cut(rod_y(40, 0, 0, -20, 20))\n# calculate the maximum moment\nM_max = (40 * 9.81 * 10) / 2\n# calculate the maximum stress\nsigma_max = M_max * 20 / (2 * 10**6 * 20 * 20)\n# check if the stress is under the limit\nassert sigma_max <= 120\n# calculate the weight\nweight = 2.7 * 20 * 20 * 20 / 1000\n# check if the weight is under the limit\nassert weight <= 181\n```",
+ "code": "# solid bar lying on z = 0, covers x from -100 to 100 and y from -20 to 20\nbar = block(-100, 100, -20, 20, 0, 20)\n# load: 40 kg pressing down on the top, on the middle 40 mm (x from -20 to 20)\nload = block(-20, 20, -20, 20, 0, 1)\nresult = bar.union(load)\n# cut the load out to simulate the load being removed\nresult = result.cut(rod_y(40, 0, 0, -20, 20))\n# calculate the maximum moment\nM_max = (40 * 9.81 * 10) / 2\n# calculate the maximum stress\nsigma_max = M_max * 20 / (2 * 10**6 * 20 * 20)\n# check if the stress is under the limit\nassert sigma_max <= 120\n# calculate the weight\nweight = 2.7 * 20 * 20 * 20 / 1000\n# check if the weight is under the limit\nassert weight <= 181\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# solid bar lying on z = 0, covers x from -100 to 100 and y from -20 to 20\nbar = block(-100, 100, -20, 20, 0, 20)\n# load: 40 kg pressing down on the top, on the middle 40 mm (x from -20 to 20)\nload = block(-20, 20, -20, 20, 0, 1)\nresult = bar.union(load)\n# cut the load out to simulate the load being removed\nresult = result.cut(rod_y(40, 0, 0, -20, 20))\n# calculate the maximum moment\nM_max = (40 * 9.81 * 10) / 2\n# calculate the maximum stress\nsigma_max = M_max * 20 / (2 * 10**6 * 20 * 20)\n# check if the stress is under the limit\nassert sigma_max <= 120\n# calculate the weight\nweight = 2.7 * 20 * 20 * 20 / 1000\n# check if the weight is under the limit\nassert weight <= 181\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 19.2
+}

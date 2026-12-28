@@ -1,0 +1,111 @@
+{
+ "number": 2,
+ "answer": "Change the thickness of the back plate to 10 mm and the arm to 15 mm. The corrected program is:\n\n```openscad\ndifference() {\n  union() {\n    // Back plate: 10 mm thick, so x from 0 to 10\n    block(0, 10, -20, 20, 0, 60);\n    // Arm: 15 mm thick, so x from 0 to 15\n    block(0, 15, -20, 20, 60, 75);\n  }\n  // Screw hole along the x axis, centre at y = -12, z = 36\n  rod_x(5, -12, 36, -1, 10);\n  // Screw hole along the x axis, centre at y = 12, z = 36\n  rod_x(5, 12, 36, -1, 10);\n}\n```",
+ "code": "difference() {\n  union() {\n    // Back plate: 10 mm thick, so x from 0 to 10\n    block(0, 10, -20, 20, 0, 60);\n    // Arm: 15 mm thick, so x from 0 to 15\n    block(0, 15, -20, 20, 60, 75);\n  }\n  // Screw hole along the x axis, centre at y = -12, z = 36\n  rod_x(5, -12, 36, -1, 10);\n  // Screw hole along the x axis, centre at y = 12, z = 36\n  rod_x(5, 12, 36, -1, 10);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along x the part covers -0.0 to 15.0, but it must cover 0 to 70",
+     "along z the part covers -0.0 to 75.0, but it must cover 0 to 60"
+    ]
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": false,
+    "problems": [
+     "the top face of the arm must be a full flat face at z = 60 covering x from 0 to 70 and y from -20 to 20, but only 0% of it is there"
+    ]
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 40.45,
+  "volume": 32617.3,
+  "box": [
+   [
+    -0.0,
+    15.0
+   ],
+   [
+    -20.0,
+    20.0
+   ],
+   [
+    -0.0,
+    75.0
+   ]
+  ],
+  "seconds": 0.4
+ },
+ "next": [
+  "difference() {\n  union() {\n    // Back plate: 10 mm thick, so x from 0 to 10\n    block(0, 10, -20, 20, 0, 60);\n    // Arm: 15 mm thick, so x from 0 to 15\n    block(0, 15, -20, 20, 60, 75);\n  }\n  // Screw hole along the x axis, centre at y = -12, z = 36\n  rod_x(5, -12, 36, -1, 10);\n  // Screw hole along the x axis, centre at y = 12, z = 36\n  rod_x(5, 12, 36, -1, 10);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along x the part covers -0.0 to 15.0, but it must cover 0 to 70",
+      "along z the part covers -0.0 to 75.0, but it must cover 0 to 60"
+     ]
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": false,
+     "problems": [
+      "the top face of the arm must be a full flat face at z = 60 covering x from 0 to 70 and y from -20 to 20, but only 0% of it is there"
+     ]
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 40.45,
+   "volume": 32617.3,
+   "box": [
+    [
+     -0.0,
+     15.0
+    ],
+    [
+     -20.0,
+     20.0
+    ],
+    [
+     -0.0,
+     75.0
+    ]
+   ],
+   "seconds": 0.4
+  }
+ ],
+ "seconds": 26.2
+}

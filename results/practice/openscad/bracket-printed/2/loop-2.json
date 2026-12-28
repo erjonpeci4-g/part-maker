@@ -1,0 +1,115 @@
+{
+ "number": 2,
+ "answer": "The back plate and arm must be connected so they form one connected body. Change the back plate's z range to cover the arm.\n\n```openscad\ndifference() {\n  union() {\n    // back plate: 8 mm thick, so z from 0 to 8\n    block(0, 70, -20, 20, 0, 8);\n    // arm: 4 mm thick, so z from 8 to 48\n    block(0, 70, -20, 20, 8, 48);\n  }\n  // screw hole: diameter 5, along the x axis, centre at y = -12, z = 36\n  rod_x(5, -12, 36, -1, 71);\n  // screw hole: diameter 5, along the x axis, centre at y = 12, z = 36\n  rod_x(5, 12, 36, -1, 71);\n}\n```",
+ "code": "difference() {\n  union() {\n    // back plate: 8 mm thick, so z from 0 to 8\n    block(0, 70, -20, 20, 0, 8);\n    // arm: 4 mm thick, so z from 8 to 48\n    block(0, 70, -20, 20, 8, 48);\n  }\n  // screw hole: diameter 5, along the x axis, centre at y = -12, z = 36\n  rod_x(5, -12, 36, -1, 71);\n  // screw hole: diameter 5, along the x axis, centre at y = 12, z = 36\n  rod_x(5, 12, 36, -1, 71);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along z the part covers -0.0 to 48.0, but it must cover 0 to 60"
+    ]
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": false,
+    "problems": [
+     "the back face against the wall must be a full flat face at x = 0 covering y from -20 to 20 and z from 0 to 60, but only 78% of it is there",
+     "the top face of the arm must be a full flat face at z = 60 covering x from 0 to 70 and y from -20 to 20, but only 0% of it is there"
+    ]
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 163.3 g, but may weigh 55 g at most"
+    ]
+   }
+  },
+  "weight": 163.33,
+  "volume": 131721.2,
+  "box": [
+   [
+    -0.0,
+    70.0
+   ],
+   [
+    -20.0,
+    20.0
+   ],
+   [
+    -0.0,
+    48.0
+   ]
+  ],
+  "seconds": 0.6
+ },
+ "next": [
+  "difference() {\n  union() {\n    // back plate: 8 mm thick, so z from 0 to 8\n    block(0, 70, -20, 20, 0, 8);\n    // arm: 4 mm thick, so z from 8 to 48\n    block(0, 70, -20, 20, 8, 48);\n  }\n  // screw hole: diameter 5, along the x axis, centre at y = -12, z = 36\n  rod_x(5, -12, 36, -1, 71);\n  // screw hole: diameter 5, along the x axis, centre at y = 12, z = 36\n  rod_x(5, 12, 36, -1, 71);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along z the part covers -0.0 to 48.0, but it must cover 0 to 60"
+     ]
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": false,
+     "problems": [
+      "the back face against the wall must be a full flat face at x = 0 covering y from -20 to 20 and z from 0 to 60, but only 78% of it is there",
+      "the top face of the arm must be a full flat face at z = 60 covering x from 0 to 70 and y from -20 to 20, but only 0% of it is there"
+     ]
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 163.3 g, but may weigh 55 g at most"
+     ]
+    }
+   },
+   "weight": 163.33,
+   "volume": 131721.2,
+   "box": [
+    [
+     -0.0,
+     70.0
+    ],
+    [
+     -20.0,
+     20.0
+    ],
+    [
+     -0.0,
+     48.0
+    ]
+   ],
+   "seconds": 0.6
+  }
+ ],
+ "seconds": 24.6
+}

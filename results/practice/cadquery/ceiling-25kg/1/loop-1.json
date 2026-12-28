@@ -1,0 +1,153 @@
+{
+ "number": 1,
+ "answer": "Change the thickness of the plate to 6.6 mm, so z from 0 to 6.6.\n\n```python\n# flat plate: 6.6 mm thick, so z from 0 to 6.6\nplate = block(-60, 60, -35, 35, 0, 6.6)\n# screw holes: diameter 5, along the z axis, centre at x = -50, y = -25\nscrew_hole1 = rod_z(5, -50, -25, -1, 6.6)\nscrew_hole2 = rod_z(5, -50, 25, -1, 6.6)\nscrew_hole3 = rod_z(5, 50, -25, -1, 6.6)\nscrew_hole4 = rod_z(5, 50, 25, -1, 6.6)\n# middle hole: diameter 8, along the z axis, centre at x = 0, y = 0\nmiddle_hole = rod_z(8, 0, 0, -1, 6.6)\n# cut the holes last\nresult = plate.cut(screw_hole1).cut(screw_hole2).cut(screw_hole3).cut(screw_hole4).cut(middle_hole)\n```",
+ "code": "# flat plate: 6.6 mm thick, so z from 0 to 6.6\nplate = block(-60, 60, -35, 35, 0, 6.6)\n# screw holes: diameter 5, along the z axis, centre at x = -50, y = -25\nscrew_hole1 = rod_z(5, -50, -25, -1, 6.6)\nscrew_hole2 = rod_z(5, -50, 25, -1, 6.6)\nscrew_hole3 = rod_z(5, 50, -25, -1, 6.6)\nscrew_hole4 = rod_z(5, 50, 25, -1, 6.6)\n# middle hole: diameter 8, along the z axis, centre at x = 0, y = 0\nmiddle_hole = rod_z(8, 0, 0, -1, 6.6)\n# cut the holes last\nresult = plate.cut(screw_hole1).cut(screw_hole2).cut(screw_hole3).cut(screw_hole4).cut(middle_hole)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 147.4 g, but may weigh 78 g at most"
+    ]
+   },
+   "strength": {
+    "ok": true,
+    "problems": []
+   },
+   "stiffness": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 147.39,
+  "volume": 54589.9,
+  "box": [
+   [
+    -60.0,
+    60.0
+   ],
+   [
+    -35.0,
+    35.0
+   ],
+   [
+    -0.0,
+    6.6
+   ]
+  ],
+  "sim": {
+   "stress": 14.831230168910459,
+   "at": [
+    0.9,
+    -3.9,
+    0.0
+   ],
+   "raw_peak": 22.212612748985652,
+   "bend": 0.014375353177534906,
+   "nodes": 22538,
+   "elements": 12520,
+   "size": 5.561612566728487,
+   "force_error": 1.1368683772161603e-13,
+   "allowed": 120.0,
+   "factor": 16.18206967774616
+  },
+  "seconds": 16.8
+ },
+ "next": [
+  "# flat plate: 6.6 mm thick, so z from 0 to 6.6\nplate = block(-60, 60, -35, 35, 0, 6.6)\n# screw holes: diameter 5, along the z axis, centre at x = -50, y = -25\nscrew_hole1 = rod_z(5, -50, -25, -1, 6.6)\nscrew_hole2 = rod_z(5, -50, 25, -1, 6.6)\nscrew_hole3 = rod_z(5, 50, -25, -1, 6.6)\nscrew_hole4 = rod_z(5, 50, 25, -1, 6.6)\n# middle hole: diameter 8, along the z axis, centre at x = 0, y = 0\nmiddle_hole = rod_z(8, 0, 0, -1, 6.6)\n# cut the holes last\nresult = plate.cut(screw_hole1).cut(screw_hole2).cut(screw_hole3).cut(screw_hole4).cut(middle_hole)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 147.4 g, but may weigh 78 g at most"
+     ]
+    },
+    "strength": {
+     "ok": true,
+     "problems": []
+    },
+    "stiffness": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 147.39,
+   "volume": 54589.9,
+   "box": [
+    [
+     -60.0,
+     60.0
+    ],
+    [
+     -35.0,
+     35.0
+    ],
+    [
+     -0.0,
+     6.6
+    ]
+   ],
+   "sim": {
+    "stress": 14.831230168910459,
+    "at": [
+     0.9,
+     -3.9,
+     0.0
+    ],
+    "raw_peak": 22.212612748985652,
+    "bend": 0.014375353177534906,
+    "nodes": 22538,
+    "elements": 12520,
+    "size": 5.561612566728487,
+    "force_error": 1.1368683772161603e-13,
+    "allowed": 120.0,
+    "factor": 16.18206967774616
+   },
+   "seconds": 16.8
+  }
+ ],
+ "seconds": 32.1
+}

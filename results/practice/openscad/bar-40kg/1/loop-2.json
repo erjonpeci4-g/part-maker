@@ -1,0 +1,109 @@
+{
+ "number": 2,
+ "answer": "Change the rod_y to rod_z for both ends to ensure the part is one connected body.\n\n```openscad\n// Solid bar lying on z = 0, from x = -100 to 100, y = -20 to 20, thickness 20 mm\nblock(-100, 100, -20, 20, 0, 20);\n// Holes for support at both ends\nrod_z(10, 0, 0, -100, -90);\nrod_z(10, 0, 0, 90, 100);\n// Holes for load distribution\nrod_x(10, 0, 10, -20, 20);\n// Rod connecting the ends to ensure the part is one connected body\nrod_z(20, 0, 0, -100, 100);\n```",
+ "code": "// Solid bar lying on z = 0, from x = -100 to 100, y = -20 to 20, thickness 20 mm\nblock(-100, 100, -20, 20, 0, 20);\n// Holes for support at both ends\nrod_z(10, 0, 0, -100, -90);\nrod_z(10, 0, 0, 90, 100);\n// Holes for load distribution\nrod_x(10, 0, 10, -20, 20);\n// Rod connecting the ends to ensure the part is one connected body\nrod_z(20, 0, 0, -100, 100);\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along z the part covers -100.0 to 100.0, but it must start at 0 and end at 40 at most"
+    ]
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 584.2 g, but may weigh 181 g at most"
+    ]
+   }
+  },
+  "weight": 584.19,
+  "volume": 216365.1,
+  "box": [
+   [
+    -100.0,
+    100.0
+   ],
+   [
+    -20.0,
+    20.0
+   ],
+   [
+    -100.0,
+    100.0
+   ]
+  ],
+  "seconds": 1.4
+ },
+ "next": [
+  "// Solid bar lying on z = 0, from x = -100 to 100, y = -20 to 20, thickness 20 mm\nblock(-100, 100, -20, 20, 0, 20);\n// Holes for support at both ends\nrod_z(10, 0, 0, -100, -90);\nrod_z(10, 0, 0, 90, 100);\n// Holes for load distribution\nrod_x(10, 0, 10, -20, 20);\n// Rod connecting the ends to ensure the part is one connected body\nrod_z(20, 0, 0, -100, 100);\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along z the part covers -100.0 to 100.0, but it must start at 0 and end at 40 at most"
+     ]
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 584.2 g, but may weigh 181 g at most"
+     ]
+    }
+   },
+   "weight": 584.19,
+   "volume": 216365.1,
+   "box": [
+    [
+     -100.0,
+     100.0
+    ],
+    [
+     -20.0,
+     20.0
+    ],
+    [
+     -100.0,
+     100.0
+    ]
+   ],
+   "seconds": 1.4
+  }
+ ],
+ "seconds": 19.7
+}

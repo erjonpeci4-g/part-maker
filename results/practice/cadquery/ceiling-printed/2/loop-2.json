@@ -1,0 +1,149 @@
+{
+ "number": 2,
+ "answer": "The thicknesses are reduced to approximately 0.51 times their original values. Here is the corrected program:\n\n```python\n# plate: 3.94 mm thick, so z from 0 to 3.94\nplate = block(-40, 40, -30, 30, 0, 3.94)\n# screw hole: diameter 5, along the z axis, centre at x = -32, y = -22\nscrew_hole_1 = rod_z(5, -32, -22, -8, 42)\n# screw hole: diameter 5, along the z axis, centre at x = -32, y = 22\nscrew_hole_2 = rod_z(5, -32, 22, -8, 42)\n# screw hole: diameter 5, along the z axis, centre at x = 32, y = -22\nscrew_hole_3 = rod_z(5, 32, -22, -8, 42)\n# screw hole: diameter 5, along the z axis, centre at x = 32, y = 22\nscrew_hole_4 = rod_z(5, 32, 22, -8, 42)\n# middle hole: diameter 10, along the z axis, centre at x = 0, y = 0\nmiddle_hole = rod_z(10, 0, 0, -8, 42)\nresult = plate.cut(screw_hole_1).cut(screw_hole_2).cut(screw_hole_3).cut(screw_hole_4).cut(middle_hole)\n```",
+ "code": "# plate: 3.94 mm thick, so z from 0 to 3.94\nplate = block(-40, 40, -30, 30, 0, 3.94)\n# screw hole: diameter 5, along the z axis, centre at x = -32, y = -22\nscrew_hole_1 = rod_z(5, -32, -22, -8, 42)\n# screw hole: diameter 5, along the z axis, centre at x = -32, y = 22\nscrew_hole_2 = rod_z(5, -32, 22, -8, 42)\n# screw hole: diameter 5, along the z axis, centre at x = 32, y = -22\nscrew_hole_3 = rod_z(5, 32, -22, -8, 42)\n# screw hole: diameter 5, along the z axis, centre at x = 32, y = 22\nscrew_hole_4 = rod_z(5, 32, 22, -8, 42)\n# middle hole: diameter 10, along the z axis, centre at x = 0, y = 0\nmiddle_hole = rod_z(10, 0, 0, -8, 42)\nresult = plate.cut(screw_hole_1).cut(screw_hole_2).cut(screw_hole_3).cut(screw_hole_4).cut(middle_hole)\n",
+ "report": {
+  "passed": true,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   },
+   "strength": {
+    "ok": true,
+    "problems": []
+   },
+   "stiffness": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 22.68,
+  "volume": 18293.1,
+  "box": [
+   [
+    -40.0,
+    40.0
+   ],
+   [
+    -30.0,
+    30.0
+   ],
+   [
+    -0.0,
+    3.94
+   ]
+  ],
+  "sim": {
+   "stress": 8.397111742636946,
+   "at": [
+    -0.0,
+    5.0,
+    0.0
+   ],
+   "raw_peak": 11.580923420202726,
+   "bend": 0.17648708006448333,
+   "nodes": 18732,
+   "elements": 9894,
+   "size": 3.4000864970700073,
+   "force_error": 4.263256414560601e-14,
+   "allowed": 17.5,
+   "factor": 4.16809982678746
+  },
+  "seconds": 19.9
+ },
+ "next": [
+  "# plate: 3.94 mm thick, so z from 0 to 3.94\nplate = block(-40, 40, -30, 30, 0, 3.94)\n# screw hole: diameter 5, along the z axis, centre at x = -32, y = -22\nscrew_hole_1 = rod_z(5, -32, -22, -8, 42)\n# screw hole: diameter 5, along the z axis, centre at x = -32, y = 22\nscrew_hole_2 = rod_z(5, -32, 22, -8, 42)\n# screw hole: diameter 5, along the z axis, centre at x = 32, y = -22\nscrew_hole_3 = rod_z(5, 32, -22, -8, 42)\n# screw hole: diameter 5, along the z axis, centre at x = 32, y = 22\nscrew_hole_4 = rod_z(5, 32, 22, -8, 42)\n# middle hole: diameter 10, along the z axis, centre at x = 0, y = 0\nmiddle_hole = rod_z(10, 0, 0, -8, 42)\nresult = plate.cut(screw_hole_1).cut(screw_hole_2).cut(screw_hole_3).cut(screw_hole_4).cut(middle_hole)\n",
+  {
+   "passed": true,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    },
+    "strength": {
+     "ok": true,
+     "problems": []
+    },
+    "stiffness": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 22.68,
+   "volume": 18293.1,
+   "box": [
+    [
+     -40.0,
+     40.0
+    ],
+    [
+     -30.0,
+     30.0
+    ],
+    [
+     -0.0,
+     3.94
+    ]
+   ],
+   "sim": {
+    "stress": 8.397111742636946,
+    "at": [
+     -0.0,
+     5.0,
+     0.0
+    ],
+    "raw_peak": 11.580923420202726,
+    "bend": 0.17648708006448333,
+    "nodes": 18732,
+    "elements": 9894,
+    "size": 3.4000864970700073,
+    "force_error": 4.263256414560601e-14,
+    "allowed": 17.5,
+    "factor": 4.16809982678746
+   },
+   "seconds": 19.9
+  }
+ ],
+ "seconds": 48.0
+}

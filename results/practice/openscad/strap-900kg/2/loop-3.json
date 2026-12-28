@@ -1,0 +1,149 @@
+{
+ "number": 3,
+ "answer": "To increase the thickness of the strap to 14 mm (so z from 0 to 14) to meet the strength requirement. \n\n```openscad\ndifference() {\n  // strap: 14 mm thick, so z from 0 to 14\n  block(-20, 160, -20, 20, 0, 14);\n  // bolt hole along z through the strap, cut from below to above\n  rod_z(12, 0, 0, -1, 161);\n  // bolt hole along z through the strap, cut from below to above\n  rod_z(12, 140, 0, -1, 161);\n}\n```",
+ "code": "difference() {\n  // strap: 14 mm thick, so z from 0 to 14\n  block(-20, 160, -20, 20, 0, 14);\n  // bolt hole along z through the strap, cut from below to above\n  rod_z(12, 0, 0, -1, 161);\n  // bolt hole along z through the strap, cut from below to above\n  rod_z(12, 140, 0, -1, 161);\n}\n",
+ "report": {
+  "passed": true,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   },
+   "strength": {
+    "ok": true,
+    "problems": []
+   },
+   "stiffness": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 766.53,
+  "volume": 97647.7,
+  "box": [
+   [
+    -20.0,
+    160.0
+   ],
+   [
+    -20.0,
+    20.0
+   ],
+   [
+    -0.0,
+    14.0
+   ]
+  ],
+  "sim": {
+   "stress": 116.1283217222586,
+   "at": [
+    142.4,
+    -5.5,
+    10.5
+   ],
+   "raw_peak": 116.1283217222586,
+   "bend": 0.015516866805263638,
+   "nodes": 6229,
+   "elements": 3080,
+   "size": 9.227694192416989,
+   "force_error": 1.8189894035458565e-12,
+   "allowed": 117.5,
+   "factor": 2.023623492657063
+  },
+  "seconds": 6.7
+ },
+ "next": [
+  "difference() {\n  // strap: 14 mm thick, so z from 0 to 14\n  block(-20, 160, -20, 20, 0, 14);\n  // bolt hole along z through the strap, cut from below to above\n  rod_z(12, 0, 0, -1, 161);\n  // bolt hole along z through the strap, cut from below to above\n  rod_z(12, 140, 0, -1, 161);\n}\n",
+  {
+   "passed": true,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    },
+    "strength": {
+     "ok": true,
+     "problems": []
+    },
+    "stiffness": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 766.53,
+   "volume": 97647.7,
+   "box": [
+    [
+     -20.0,
+     160.0
+    ],
+    [
+     -20.0,
+     20.0
+    ],
+    [
+     -0.0,
+     14.0
+    ]
+   ],
+   "sim": {
+    "stress": 116.1283217222586,
+    "at": [
+     142.4,
+     -5.5,
+     10.5
+    ],
+    "raw_peak": 116.1283217222586,
+    "bend": 0.015516866805263638,
+    "nodes": 6229,
+    "elements": 3080,
+    "size": 9.227694192416989,
+    "force_error": 1.8189894035458565e-12,
+    "allowed": 117.5,
+    "factor": 2.023623492657063
+   },
+   "seconds": 6.7
+  }
+ ],
+ "seconds": 23.2
+}

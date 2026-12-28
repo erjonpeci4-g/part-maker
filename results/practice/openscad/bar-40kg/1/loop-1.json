@@ -1,0 +1,39 @@
+{
+ "number": 1,
+ "answer": "Change the thickness to 20 mm and add a rod connecting the ends.  \n\n```openscad\n// Solid bar lying on z = 0, from x = -100 to 100, y = -20 to 20, thickness 20 mm\nblock(-100, 100, -20, 20, 0, 20);\n// Holes for support at both ends\nrod_y(10, 0, 0, -100, -90);\nrod_y(10, 0, 0, 90, 100);\n// Holes for load distribution\nrod_x(10, 0, 10, -20, 20);\n// Rod connecting the ends to ensure the part is one connected body\nrod_z(20, 0, 0, -100, 100);\n```",
+ "code": "// Solid bar lying on z = 0, from x = -100 to 100, y = -20 to 20, thickness 20 mm\nblock(-100, 100, -20, 20, 0, 20);\n// Holes for support at both ends\nrod_y(10, 0, 0, -100, -90);\nrod_y(10, 0, 0, 90, 100);\n// Holes for load distribution\nrod_x(10, 0, 10, -20, 20);\n// Rod connecting the ends to ensure the part is one connected body\nrod_z(20, 0, 0, -100, 100);\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 3 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "// Solid bar lying on z = 0, from x = -100 to 100, y = -20 to 20, thickness 20 mm\nblock(-100, 100, -20, 20, 0, 20);\n// Holes for support at both ends\nrod_y(10, 0, 0, -100, -90);\nrod_y(10, 0, 0, 90, 100);\n// Holes for load distribution\nrod_x(10, 0, 10, -20, 20);\n// Rod connecting the ends to ensure the part is one connected body\nrod_z(20, 0, 0, -100, 100);\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 3 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 18.7
+}

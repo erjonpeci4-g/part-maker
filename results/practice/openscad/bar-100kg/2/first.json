@@ -1,0 +1,109 @@
+{
+ "number": 0,
+ "answer": "A 20 mm thick bar will be used.\n\n```openscad\ndifference() {\n  union() {\n    // main bar: 20 mm thick, so x from -150 to 150\n    block(-150, 150, -25, 25, 0, 20);\n  }\n  // cut out the load area\n  block(-20, 20, -25, 25, 0, 10);\n}\n```\n\nThis design ensures the bar is thick enough to handle the load without bending too much and without exceeding the stress limit.",
+ "code": "difference() {\n  union() {\n    // main bar: 20 mm thick, so x from -150 to 150\n    block(-150, 150, -25, 25, 0, 20);\n  }\n  // cut out the load area\n  block(-20, 20, -25, 25, 0, 10);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": false,
+    "problems": [
+     "the flat underside must be a full flat face at z = 0 covering x from -150 to 150 and y from -25 to 25, but only 86% of it is there"
+    ]
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 2198.0 g, but may weigh 1480 g at most"
+    ]
+   }
+  },
+  "weight": 2198.0,
+  "volume": 280000.0,
+  "box": [
+   [
+    -150.0,
+    150.0
+   ],
+   [
+    -25.0,
+    25.0
+   ],
+   [
+    -0.0,
+    20.0
+   ]
+  ],
+  "seconds": 0.2
+ },
+ "next": [
+  "difference() {\n  union() {\n    // main bar: 20 mm thick, so x from -150 to 150\n    block(-150, 150, -25, 25, 0, 20);\n  }\n  // cut out the load area\n  block(-20, 20, -25, 25, 0, 10);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": false,
+     "problems": [
+      "the flat underside must be a full flat face at z = 0 covering x from -150 to 150 and y from -25 to 25, but only 86% of it is there"
+     ]
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 2198.0 g, but may weigh 1480 g at most"
+     ]
+    }
+   },
+   "weight": 2198.0,
+   "volume": 280000.0,
+   "box": [
+    [
+     -150.0,
+     150.0
+    ],
+    [
+     -25.0,
+     25.0
+    ],
+    [
+     -0.0,
+     20.0
+    ]
+   ],
+   "seconds": 0.2
+  }
+ ],
+ "seconds": 7.3
+}

@@ -1,0 +1,153 @@
+{
+ "number": 1,
+ "answer": "Strap thickness: 12 mm.\n\n```openscad\ndifference() {\n  union() {\n    // Strap: covers x from -20 to 160, y from -20 to 20, z from 0 to 12\n    block(-20, 160, -20, 20, 0, 12);\n    // Bolt hole at x = 0, y = 0, z = 0 to 12\n    rod_z(12, 0, 0, -1, 13);\n    // Bolt hole at x = 140, y = 0, z = 0 to 12\n    rod_z(12, 140, 0, -1, 13);\n  }\n  // Cut holes for bolts last, longer than the whole part\n  // Bolt hole at x = 0, y = 0, z = -1 to 13\n  rod_z(12, 0, 0, -1, 13);\n  // Bolt hole at x = 140, y = 0, z = -1 to 13\n  rod_z(12, 140, 0, -1, 13);\n}\n```",
+ "code": "difference() {\n  union() {\n    // Strap: covers x from -20 to 160, y from -20 to 20, z from 0 to 12\n    block(-20, 160, -20, 20, 0, 12);\n    // Bolt hole at x = 0, y = 0, z = 0 to 12\n    rod_z(12, 0, 0, -1, 13);\n    // Bolt hole at x = 140, y = 0, z = 0 to 12\n    rod_z(12, 140, 0, -1, 13);\n  }\n  // Cut holes for bolts last, longer than the whole part\n  // Bolt hole at x = 0, y = 0, z = -1 to 13\n  rod_z(12, 0, 0, -1, 13);\n  // Bolt hole at x = 140, y = 0, z = -1 to 13\n  rod_z(12, 140, 0, -1, 13);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   },
+   "strength": {
+    "ok": false,
+    "problems": [
+     "the highest stress is 127 N/mm2 (at x = 141.5, y = 5.8, z = 9), but only 118 is allowed, so it is 1.08 times too high"
+    ]
+   },
+   "stiffness": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 657.03,
+  "volume": 83698.0,
+  "box": [
+   [
+    -20.0,
+    160.0
+   ],
+   [
+    -20.0,
+    20.0
+   ],
+   [
+    -0.0,
+    12.0
+   ]
+  ],
+  "sim": {
+   "stress": 126.63241599455951,
+   "at": [
+    141.5,
+    5.8,
+    9.0
+   ],
+   "raw_peak": 126.63241599455951,
+   "bend": 0.018115535256121893,
+   "nodes": 6906,
+   "elements": 3472,
+   "size": 8.314335336484959,
+   "force_error": 3.637978807091713e-12,
+   "allowed": 117.5,
+   "factor": 1.855764956818768
+  },
+  "seconds": 8.6
+ },
+ "next": [
+  "difference() {\n  union() {\n    // Strap: covers x from -20 to 160, y from -20 to 20, z from 0 to 12\n    block(-20, 160, -20, 20, 0, 12);\n    // Bolt hole at x = 0, y = 0, z = 0 to 12\n    rod_z(12, 0, 0, -1, 13);\n    // Bolt hole at x = 140, y = 0, z = 0 to 12\n    rod_z(12, 140, 0, -1, 13);\n  }\n  // Cut holes for bolts last, longer than the whole part\n  // Bolt hole at x = 0, y = 0, z = -1 to 13\n  rod_z(12, 0, 0, -1, 13);\n  // Bolt hole at x = 140, y = 0, z = -1 to 13\n  rod_z(12, 140, 0, -1, 13);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    },
+    "strength": {
+     "ok": false,
+     "problems": [
+      "the highest stress is 127 N/mm2 (at x = 141.5, y = 5.8, z = 9), but only 118 is allowed, so it is 1.08 times too high"
+     ]
+    },
+    "stiffness": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 657.03,
+   "volume": 83698.0,
+   "box": [
+    [
+     -20.0,
+     160.0
+    ],
+    [
+     -20.0,
+     20.0
+    ],
+    [
+     -0.0,
+     12.0
+    ]
+   ],
+   "sim": {
+    "stress": 126.63241599455951,
+    "at": [
+     141.5,
+     5.8,
+     9.0
+    ],
+    "raw_peak": 126.63241599455951,
+    "bend": 0.018115535256121893,
+    "nodes": 6906,
+    "elements": 3472,
+    "size": 8.314335336484959,
+    "force_error": 3.637978807091713e-12,
+    "allowed": 117.5,
+    "factor": 1.855764956818768
+   },
+   "seconds": 8.6
+  }
+ ],
+ "seconds": 26.3
+}

@@ -1,0 +1,149 @@
+{
+ "number": 3,
+ "answer": "Increase the thickness from 13 mm to 14 mm. \n\n```openscad\ndifference() {\n  union() {\n    // Strap: covers x from -20 to 160, y from -20 to 20, z from 0 to 14\n    block(-20, 160, -20, 20, 0, 14);\n    // Bolt hole at x = 0, y = 0, z = 0 to 14\n    rod_z(12, 0, 0, -1, 15);\n    // Bolt hole at x = 140, y = 0, z = 0 to 14\n    rod_z(12, 140, 0, -1, 15);\n  }\n  // Cut holes for bolts last, longer than the whole part\n  // Bolt hole at x = 0, y = 0, z = -1 to 15\n  rod_z(12, 0, 0, -1, 15);\n  // Bolt hole at x = 140, y = 0, z = -1 to 15\n  rod_z(12, 140, 0, -1, 15);\n}\n```",
+ "code": "difference() {\n  union() {\n    // Strap: covers x from -20 to 160, y from -20 to 20, z from 0 to 14\n    block(-20, 160, -20, 20, 0, 14);\n    // Bolt hole at x = 0, y = 0, z = 0 to 14\n    rod_z(12, 0, 0, -1, 15);\n    // Bolt hole at x = 140, y = 0, z = 0 to 14\n    rod_z(12, 140, 0, -1, 15);\n  }\n  // Cut holes for bolts last, longer than the whole part\n  // Bolt hole at x = 0, y = 0, z = -1 to 15\n  rod_z(12, 0, 0, -1, 15);\n  // Bolt hole at x = 140, y = 0, z = -1 to 15\n  rod_z(12, 140, 0, -1, 15);\n}\n",
+ "report": {
+  "passed": true,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   },
+   "strength": {
+    "ok": true,
+    "problems": []
+   },
+   "stiffness": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 766.53,
+  "volume": 97647.7,
+  "box": [
+   [
+    -20.0,
+    160.0
+   ],
+   [
+    -20.0,
+    20.0
+   ],
+   [
+    -0.0,
+    14.0
+   ]
+  ],
+  "sim": {
+   "stress": 108.83543188281827,
+   "at": [
+    141.0,
+    5.9,
+    3.5
+   ],
+   "raw_peak": 108.83543188281827,
+   "bend": 0.015500894149741082,
+   "nodes": 6239,
+   "elements": 3096,
+   "size": 9.227694192416987,
+   "force_error": 0.0,
+   "allowed": 117.5,
+   "factor": 2.1592232964446865
+  },
+  "seconds": 7.6
+ },
+ "next": [
+  "difference() {\n  union() {\n    // Strap: covers x from -20 to 160, y from -20 to 20, z from 0 to 14\n    block(-20, 160, -20, 20, 0, 14);\n    // Bolt hole at x = 0, y = 0, z = 0 to 14\n    rod_z(12, 0, 0, -1, 15);\n    // Bolt hole at x = 140, y = 0, z = 0 to 14\n    rod_z(12, 140, 0, -1, 15);\n  }\n  // Cut holes for bolts last, longer than the whole part\n  // Bolt hole at x = 0, y = 0, z = -1 to 15\n  rod_z(12, 0, 0, -1, 15);\n  // Bolt hole at x = 140, y = 0, z = -1 to 15\n  rod_z(12, 140, 0, -1, 15);\n}\n",
+  {
+   "passed": true,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    },
+    "strength": {
+     "ok": true,
+     "problems": []
+    },
+    "stiffness": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 766.53,
+   "volume": 97647.7,
+   "box": [
+    [
+     -20.0,
+     160.0
+    ],
+    [
+     -20.0,
+     20.0
+    ],
+    [
+     -0.0,
+     14.0
+    ]
+   ],
+   "sim": {
+    "stress": 108.83543188281827,
+    "at": [
+     141.0,
+     5.9,
+     3.5
+    ],
+    "raw_peak": 108.83543188281827,
+    "bend": 0.015500894149741082,
+    "nodes": 6239,
+    "elements": 3096,
+    "size": 9.227694192416987,
+    "force_error": 0.0,
+    "allowed": 117.5,
+    "factor": 2.1592232964446865
+   },
+   "seconds": 7.6
+  }
+ ],
+ "seconds": 26.0
+}

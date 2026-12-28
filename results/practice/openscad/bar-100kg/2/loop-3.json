@@ -1,0 +1,39 @@
+{
+ "number": 3,
+ "answer": "The thicknesses are reduced to 13.2 mm (20 * 0.33), 13.2 mm (25 * 0.33), and 13.2 mm (40 * 0.33). The rest of the program remains unchanged.\n\n```openscad\ndifference() {\n  union() {\n    // main bar: 13.2 mm thick, so x from -150 to 150\n    block(-150, 150, -25, 25, 0, 13.2);\n  }\n  // cut out the load area\n  block(-20, 20, -25, 25, 0, 13.2);\n}\n```",
+ "code": "difference() {\n  union() {\n    // main bar: 13.2 mm thick, so x from -150 to 150\n    block(-150, 150, -25, 25, 0, 13.2);\n  }\n  // cut out the load area\n  block(-20, 20, -25, 25, 0, 13.2);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "difference() {\n  union() {\n    // main bar: 13.2 mm thick, so x from -150 to 150\n    block(-150, 150, -25, 25, 0, 13.2);\n  }\n  // cut out the load area\n  block(-20, 20, -25, 25, 0, 13.2);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 9.5
+}

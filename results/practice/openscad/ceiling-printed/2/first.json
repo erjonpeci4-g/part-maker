@@ -1,0 +1,153 @@
+{
+ "number": 0,
+ "answer": "A plate thickness of 10 mm.\n\n```openscad\ndifference() {\n  // flat plate: 10 mm thick, so z from 0 to 10\n  block(-40, 40, -30, 30, 0, 10);\n  // screw holes: diameter 5, along the z axis, centre at x = -32, y = -22\n  rod_z(5, -32, -22, -1, 40);\n  // screw hole: diameter 5, along the z axis, centre at x = -32, y = 22\n  rod_z(5, -32, 22, -1, 40);\n  // screw hole: diameter 5, along the z axis, centre at x = 32, y = -22\n  rod_z(5, 32, -22, -1, 40);\n  // screw hole: diameter 5, along the z axis, centre at x = 32, y = 22\n  rod_z(5, 32, 22, -1, 40);\n  // middle hole: diameter 10, along the z axis, centre at x = 0, y = 0\n  rod_z(10, 0, 0, -1, 40);\n}\n```\n\n- Flat plate: z from 0 to 10\n- Screw holes: z from 0 to 40\n- Middle hole: z from 0 to 40",
+ "code": "difference() {\n  // flat plate: 10 mm thick, so z from 0 to 10\n  block(-40, 40, -30, 30, 0, 10);\n  // screw holes: diameter 5, along the z axis, centre at x = -32, y = -22\n  rod_z(5, -32, -22, -1, 40);\n  // screw hole: diameter 5, along the z axis, centre at x = -32, y = 22\n  rod_z(5, -32, 22, -1, 40);\n  // screw hole: diameter 5, along the z axis, centre at x = 32, y = -22\n  rod_z(5, 32, -22, -1, 40);\n  // screw hole: diameter 5, along the z axis, centre at x = 32, y = 22\n  rod_z(5, 32, 22, -1, 40);\n  // middle hole: diameter 10, along the z axis, centre at x = 0, y = 0\n  rod_z(10, 0, 0, -1, 40);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 57.6 g, but may weigh 24 g at most"
+    ]
+   },
+   "strength": {
+    "ok": true,
+    "problems": []
+   },
+   "stiffness": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 57.6,
+  "volume": 46454.3,
+  "box": [
+   [
+    -40.0,
+    40.0
+   ],
+   [
+    -30.0,
+    30.0
+   ],
+   [
+    -0.0,
+    10.0
+   ]
+  ],
+  "sim": {
+   "stress": 1.4512753045390467,
+   "at": [
+    -1.0,
+    4.9,
+    0.0
+   ],
+   "raw_peak": 2.137168704154167,
+   "bend": 0.01475419838095886,
+   "nodes": 13400,
+   "elements": 7514,
+   "size": 7.131012284803898,
+   "force_error": 0.0,
+   "allowed": 17.5,
+   "factor": 24.116719888041285
+  },
+  "seconds": 8.7
+ },
+ "next": [
+  "difference() {\n  // flat plate: 10 mm thick, so z from 0 to 10\n  block(-40, 40, -30, 30, 0, 10);\n  // screw holes: diameter 5, along the z axis, centre at x = -32, y = -22\n  rod_z(5, -32, -22, -1, 40);\n  // screw hole: diameter 5, along the z axis, centre at x = -32, y = 22\n  rod_z(5, -32, 22, -1, 40);\n  // screw hole: diameter 5, along the z axis, centre at x = 32, y = -22\n  rod_z(5, 32, -22, -1, 40);\n  // screw hole: diameter 5, along the z axis, centre at x = 32, y = 22\n  rod_z(5, 32, 22, -1, 40);\n  // middle hole: diameter 10, along the z axis, centre at x = 0, y = 0\n  rod_z(10, 0, 0, -1, 40);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 57.6 g, but may weigh 24 g at most"
+     ]
+    },
+    "strength": {
+     "ok": true,
+     "problems": []
+    },
+    "stiffness": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 57.6,
+   "volume": 46454.3,
+   "box": [
+    [
+     -40.0,
+     40.0
+    ],
+    [
+     -30.0,
+     30.0
+    ],
+    [
+     -0.0,
+     10.0
+    ]
+   ],
+   "sim": {
+    "stress": 1.4512753045390467,
+    "at": [
+     -1.0,
+     4.9,
+     0.0
+    ],
+    "raw_peak": 2.137168704154167,
+    "bend": 0.01475419838095886,
+    "nodes": 13400,
+    "elements": 7514,
+    "size": 7.131012284803898,
+    "force_error": 0.0,
+    "allowed": 17.5,
+    "factor": 24.116719888041285
+   },
+   "seconds": 8.7
+  }
+ ],
+ "seconds": 27.1
+}
