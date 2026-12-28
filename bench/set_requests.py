@@ -40,7 +40,7 @@ REQUESTS = {
     'pipe-150kg': R('pipe_bridge', dict(foot=5, wall=5, top=5), length=120, width=40, height=45, gap=50, gap_height=36, hole=7, hole_x=48, kg=150, material='steel', bend=1),
     'pipe-40kg': R('pipe_bridge', dict(foot=4, wall=4, top=4), length=90, width=30, height=34, gap=34, gap_height=26, hole=5, hole_x=37, kg=40, material='aluminium', bend=1),
     'pipe-printed': R('pipe_bridge', dict(foot=5, wall=5, top=5), length=84, width=30, height=34, gap=28, gap_height=22, hole=5, hole_x=34, kg=15, material='pla', bend=1),
-    'step-25kg': R('step_bracket', dict(foot=5, wall=5, shelf=5), foot=50, length=110, width=60, height=50, hole=6, hole_x=20, hole_y=18, kg=25, material='steel', bend=2),
+    'step-25kg': R('step_bracket', dict(foot=5.5, wall=5, shelf=5), foot=50, length=110, width=60, height=50, hole=6, hole_x=20, hole_y=18, kg=25, material='steel', bend=2),
     'step-8kg': R('step_bracket', dict(foot=5, wall=5, shelf=5), foot=40, length=90, width=50, height=40, hole=5, hole_x=16, hole_y=15, kg=8, material='aluminium', bend=2),
     'step-60kg': R('step_bracket', dict(foot=8, wall=8, shelf=8), foot=60, length=120, width=80, height=70, hole=8, hole_x=24, hole_y=26, kg=60, material='stainless', bend=2),
     'fork-200kg': R('fork', dict(base=7, wide=26), length=110, width=40, height=60, gap=20, hole=9, hole_x=42, pin=10, pin_z=45, kg=200, material='steel', max_base=16, safety=2.5),
