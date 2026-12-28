@@ -57,14 +57,14 @@ def about(spec):
 
 
 def worker():
-    grader = sandbox.Grader(JOBS, cpus='2')
+    shop = sandbox.Workshop(JOBS, cpus='2')
     while True:
         job = jobs[waiting.get()]
         try:
             before = None
             for n in range(TRIES):
                 job['doing'] = 'The model is writing the part' if n == 0 else 'The model is fixing it'
-                r = one_try(job['spec'], 'cadquery', job['seed'], n, 'loop', before, grader, JOBS / job['id'] / str(n + 1))
+                r = one_try(job['spec'], 'cadquery', job['seed'], n, 'loop', before, shop, JOBS / job['id'] / str(n + 1))
                 job['tries'].append(dict(summary(r['report']), code=r['code'], files=f'/made/{job["id"]}/{n + 1}/'))
                 before = (r['code'], r['report'])
                 if r['report']['passed']:
@@ -107,7 +107,9 @@ class Page(BaseHTTPRequestHandler):
         if path == '/api/state':
             examples = json.loads((HERE / 'app/examples/list.json').read_text('utf8')) if (HERE / 'app/examples/list.json').exists() else []
             kinds = {k: dict(title=FAMILIES[k]['title'], length=v[1], sizes=v[2], kg=v[3]) for k, v in understand.KINDS.items()}
-            return self.reply(dict(examples=examples, missing=missing(), kinds=kinds, materials={k: m['name'] for k, m in MATERIALS.items()}, tries=TRIES))
+            return self.reply(dict(examples=examples, kinds=kinds, materials={k: m['name'] for k, m in MATERIALS.items()}, tries=TRIES))
+        if path == '/api/tools':
+            return self.reply(dict(missing=missing()))
         if path.startswith('/api/job/'):
             job = jobs.get(path.split('/')[-1])
             return self.reply({k: v for k, v in job.items() if k != 'spec'} if job else dict(error='This part is gone.'), 200 if job else 404)

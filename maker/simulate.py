@@ -36,7 +36,7 @@ def mesh(brep, size, order=2):
         gmsh.finalize()
 
 
-def solve(folder, xyz, tets, material, fixed, forces, threads=1, timeout=240):
+def solve(folder, xyz, tets, material, fixed, forces, threads=1, timeout=500):
     """fixed: {direction 1-3: node numbers}; forces: (n, 3) newtons per node. Returns movement (n, 3) and stress (n, 6)."""
     folder = Path(folder)
     with open(folder / 'part.inp', 'w') as f:

@@ -1,11 +1,13 @@
 """A grader that stays open, so the slow imports happen once. Reads folder names, one per line; answers "done" after each."""
-import json, sys, traceback
+import json, os, sys, traceback
 from pathlib import Path
 
 from maker import geometry, simulate  # noqa: F401  (loaded early on purpose)
 from maker.grade import grade
 
-print('ready', flush=True)
+say = os.fdopen(os.dup(1), 'w')  # the tools may print too; only our own answers go out
+os.dup2(os.open(os.devnull, os.O_WRONLY), 1)
+print('ready', file=say, flush=True)
 for line in sys.stdin:
     folder = Path(line.strip())
     try:
@@ -19,4 +21,4 @@ for line in sys.stdin:
             junk.unlink()
     for junk in ('spooles.out',):
         (folder / junk).unlink(missing_ok=True)
-    print('done', flush=True)
+    print('done', file=say, flush=True)

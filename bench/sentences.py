@@ -1,0 +1,49 @@
+"""How well does the model fill in the form from a normal sentence?  python -m bench.sentences   (through the GPU queue)
+
+24 sentences written by us, in the way people talk: other words, centimetres, missing numbers, and four things the app cannot make.
+"""
+import json
+from pathlib import Path
+
+from maker import ask
+from maker.understand import form_from
+
+S = [
+    ('I need a bracket on the wall for a bookshelf, 20 cm deep, it has to carry 15 kilos', dict(kind='wall_bracket', kg=15, length=200)),
+    ('L bracket in aluminium, sticks out 90 mm, holds 6 kg', dict(kind='wall_bracket', kg=6, length=90, material='aluminium')),
+    ('something on the wall to hang my heavy winter coat, about 5 kg', dict(kind='peg_hook', kg=5)),
+    ('a printed hook for headphones, peg 6 cm long, 1 kg', dict(kind='peg_hook', kg=1, length=60, material='pla')),
+    ('steel hook for a 12 kg tool bag', dict(kind='peg_hook', kg=12, material='steel')),
+    ('flat steel strap with two bolt holes 15 cm apart that can take a pull of 800 kg', dict(kind='strap', kg=800, length=150, material='steel')),
+    ('a strap to tie two beams together, 1 tonne of pull', dict(kind='strap', kg=1000)),
+    ('a bar across a 40 cm gap that I can step on, I weigh 95 kg', dict(kind='bar', kg=95, length=400)),
+    ('small plank of aluminium resting on two supports, 25 cm long, 30 kg in the middle', dict(kind='bar', kg=30, length=250, material='aluminium')),
+    ('plate on the ceiling to hang a 30 kg punching bag from', dict(kind='ceiling_plate', kg=30)),
+    ('ceiling mount for a lamp of 4 kg, 10 cm by 10 cm, 3d printed', dict(kind='ceiling_plate', kg=4, length=100, width=100, material='pla')),
+    ('a lifting eye to bolt on a machine that weighs 400 kg', dict(kind='lifting_eye', kg=400)),
+    ('steel eye with a base plate for hoisting 150 kg', dict(kind='lifting_eye', kg=150, material='steel')),
+    ('crank arm 14 cm long, pulled with 20 kg at the end', dict(kind='lever', kg=20, length=140)),
+    ('a stainless lever that sits on a shaft, 10 cm to the end hole, 15 kg', dict(kind='lever', kg=15, length=100, material='stainless')),
+    ('a post on the floor 30 cm high that does not bend when someone leans on it with 25 kg', dict(kind='post', kg=25, height=300)),
+    ('round pole on a round foot, aluminium, 15 cm tall, 5 kg from the side', dict(kind='post', kg=5, height=150, material='aluminium')),
+    ('a cover bridge over a water pipe so I can put a 60 kg box on it', dict(kind='pipe_bridge', kg=60)),
+    ('raised shelf bracket screwed to the floor, Z shape, 20 kg', dict(kind='step_bracket', kg=20)),
+    ('a fork with a pin through two cheeks, pulled up with 90 kg, stainless steel', dict(kind='fork', kg=90, material='stainless')),
+    ('a gear with 24 teeth', dict(kind='none')),
+    ('a coffee mug for 300 ml', dict(kind='none')),
+    ('a spring for my door', dict(kind='none')),
+    ('what is the weather today', dict(kind='none')),
+]
+
+if __name__ == '__main__':
+    rows = []
+    for s, want in S:
+        got = form_from(s)
+        said = {k: v for k, v in got.items() if v is not None}
+        wrong = [k for k in want if got.get(k) != want[k]] + ([k for k in said if k not in want] if want['kind'] != 'none' else [])
+        rows.append(dict(sentence=s, want=want, got=said, wrong=wrong))
+        print('ok ' if not wrong else 'BAD', s, '' if not wrong else (wrong, said), flush=True)
+    out = dict(sentences=len(rows), kind_right=sum('kind' not in r['wrong'] for r in rows), all_right=sum(not r['wrong'] for r in rows), rows=rows)
+    Path(__file__).parent.parent.joinpath('results/sentences.json').write_text(json.dumps(out, indent=1))
+    print({k: v for k, v in out.items() if k != 'rows'})
+    ask.unload()

@@ -7,10 +7,10 @@ Every try lands in results/<set>/<language>/<request>/<seed>/<mode>-<number>.jso
 import argparse, json, queue, threading, time
 from pathlib import Path
 
-from maker import ask
+from maker import ask  # noqa
 from maker.families import FAMILIES, make
 from maker.loop import TRIES, content, one_try
-from maker.sandbox import Grader
+from maker.sandbox import Workshop
 
 HERE = Path(__file__).resolve().parent.parent
 
@@ -37,7 +37,7 @@ def main():
                 todo.put((language, name, seed, spec))
 
     def work(k):
-        grader = Grader(HERE / 'work/jobs', cpus='1')
+        shop = Workshop(HERE / 'work/jobs')
         while time.time() < end:
             try:
                 language, name, seed, spec = todo.get_nowait()
@@ -52,7 +52,7 @@ def main():
                 if saved.exists():
                     return json.loads(saved.read_text('utf8'))
                 t = time.time()
-                r = one_try(spec, language, seed, number, mode, before, grader, HERE / 'work/jobs' / a.out / a.set / language / name / str(seed) / label)
+                r = one_try(spec, language, seed, number, mode, before, shop, HERE / 'work/jobs' / a.out / a.set / language / name / str(seed) / label)
                 r['seconds'] = round(time.time() - t, 1)
                 if r['report'].get('broken'):
                     print('GRADER BROKEN', saved, r['report'], flush=True)
@@ -68,7 +68,7 @@ def main():
                     if content(last['report'], mode) or time.time() > end + 300:
                         break
                     last = attempt(mode, number, (last['code'], last['report']))
-        grader.close()
+        shop.close()
 
     threads = [threading.Thread(target=work, args=(k,)) for k in range(a.threads)]
     [t.start() for t in threads]

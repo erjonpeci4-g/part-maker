@@ -1,0 +1,52 @@
+# Part Maker: plan, decisions and results
+
+**Goal.** Describe a simple mechanical part in a sentence. A small open model on the laptop writes it as code, a simulation puts the load on it, and the findings go back to the model until the part holds or four tries are used up.
+
+**Niche.** Small brackets, hooks, levers and mounts for people with a 3D printer or a workshop and no engineering training.
+
+**The question measured.** On kinds of part never used while tuning: how often is a request fully met on the first try, and how often with the loop? And is that because of the simulation, or just because of more tries?
+
+## What already exists (searched 28 Dec 2026)
+Checking strength and not only shape is **not** new. The closest work:
+- *Self-Improving CAD Generation Agents with Finite Element Analysis as Feedback* ([arXiv 2605.17448](https://arxiv.org/abs/2605.17448)): CadQuery and CalculiX in a repair loop, 50 cases, large hosted models.
+- *CADAgentBench* ([arXiv 2612.06015](https://arxiv.org/abs/2612.06015)): 200 tasks, 11 large agents, a solver in the loop and hidden load cases.
+- *CADEngBench* ([arXiv 2608.09296](https://arxiv.org/abs/2608.09296)): shape and matching structural response, eight models.
+- *P3D-Bench* ([arXiv 2606.11152](https://arxiv.org/abs/2606.11152)): several part languages, shape only.
+- [OpenMechanical](https://github.com/harshavarthan6767/openmechanical) and [Engineering Agent Lab](https://github.com/CptGrumpus/engineering-agent-lab): agent tools on the same open programs.
+
+What is different here (I read abstracts and summaries, not every paper in full, so this is "I did not find it", not "nobody did it"):
+1. Two controls next to the loop: the same number of tries with no feedback, and a loop with a checker that cannot simulate. I did not find either in the pages I read.
+2. One small model that fits a 6 GB laptop card, everything local and free.
+3. The same requests written in CadQuery and in OpenSCAD, judged by the same grader and the same simulation.
+4. The grader is itself tested with parts that are wrong on purpose.
+5. A page someone without an engineering background can read.
+
+## Steps
+1. Tools in one container, checked against two textbook answers.
+2. 30 requests with known-good answers, grader, and a test of the grader.
+3. Loop and prompts, tuned on the 10 practice requests only.
+4. Settings fixed, then the 20 sealed requests scored once.
+5. App, zip, documents, handoff.
+
+## Decisions
+- **Split by kind of part.** Practice: wall bracket, strap, bar, ceiling plate. Sealed: coat hook, lifting eye, lever, post, pipe bridge, step bracket, fork. No kind is in both, and the prompts name none of them (`tests/test_laptop.py`). I wrote both halves myself, so I knew what kinds were in the sealed half; no model answer to a sealed request was seen before the settings were fixed.
+- **Weight limit.** 1.4 times the weight of a known-good answer that is about 10-60% stronger than needed. Without a limit, "make it thick" always wins.
+- **Same road for both languages.** OpenSCAD only gives triangles. They are sewn back into flat faces, so both languages get the same checks and the same mesh. The roundness setting of OpenSCAD is fixed for everyone.
+- **Where stress is read.** At a perfectly sharp inner corner the calculated stress grows for ever as the mesh gets finer. It is read 2 mm away from such corners and from clamps.
+- **How it is held.** At the screw holes and a ring the size of the screw head. The wall behind it gives no support, which is on the cautious side.
+- **Untrusted code.** Each program runs in its own container: no network, read-only, no rights, 1.2 GB, 128 processes, 60 seconds. A second container, which never ran it, does the grading.
+- **Model.** Qwen2.5-Coder 7B, 4-bit (Ollama), the largest coding model that fits the card.
+- Debian 12 instead of 13 for the container, because Debian 13 has no CalculiX package.
+
+## Tools and licences
+| | Version | Licence |
+|---|---|---|
+| CadQuery | 2.8.0 | Apache 2.0 |
+| OpenSCAD | 2021.01 | GPL 2 or later |
+| Gmsh | 5.0.0 | GPL 2 or later |
+| CalculiX | 2.20 | GPL 2 or later |
+| Qwen2.5-Coder 7B Instruct | Q4_K_M, 4.7 GB | Apache 2.0 |
+| three.js | 0.188.0 | MIT |
+| Barlow Semi Condensed | | SIL OFL 1.1 |
+
+The requests and known-good answers are my own work with help from Claude; no dataset was used.
