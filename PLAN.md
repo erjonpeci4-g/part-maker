@@ -34,8 +34,11 @@ What is different here (I read abstracts and summaries, not every paper in full,
 - **Same road for both languages.** OpenSCAD only gives triangles. They are sewn back into flat faces, so both languages get the same checks and the same mesh. The roundness setting of OpenSCAD is fixed for everyone.
 - **Where stress is read.** At a perfectly sharp inner corner the calculated stress grows for ever as the mesh gets finer. It is read 2 mm away from such corners and from clamps.
 - **How it is held.** At the screw holes and a ring the size of the screw head. The wall behind it gives no support, which is on the cautious side.
-- **Untrusted code.** Each program runs in its own container: no network, read-only, no rights, 1.2 GB, 128 processes, 60 seconds. A second container, which never ran it, does the grading.
+- **Untrusted code.** Programs run in a container with no network, a read-only disk, no rights, and limits on memory, processes and processor time. It keeps CadQuery loaded and starts a fresh process for each program, then kills everything that process left behind. A second container, which never runs a model's program, does the grading. `tests/test_escape.py` tries to break out in eight ways.
 - **Model.** Qwen2.5-Coder 7B, 4-bit (Ollama), the largest coding model that fits the card.
+- **A busy laptop is not a failed part.** Limits count processor time, and an overloaded try is repeated, not scored as a miss.
+- **One known-good answer was changed later.** `step-25kg` passed in CadQuery but came out 6% over the limit in OpenSCAD, because the mesh near a screw differs a little. Its foot went from 5 to 5.5 mm. The request and its limits stayed the same.
+- **Look of the app.** The blue that machinists paint on metal so that scratched lines shine. Claimed in `Projects/DESIGNS.md`.
 - Debian 12 instead of 13 for the container, because Debian 13 has no CalculiX package.
 
 ## Tools and licences
@@ -47,11 +50,16 @@ What is different here (I read abstracts and summaries, not every paper in full,
 | CalculiX | 2.20 | GPL 2 or later |
 | Qwen2.5-Coder 7B Instruct | Q4_K_M, 4.7 GB | Apache 2.0 |
 | three.js | 0.188.0 | MIT |
-| Barlow Semi Condensed | | SIL OFL 1.1 |
+| National Park (font) | | SIL OFL 1.1 |
 
 The requests and known-good answers are my own work with help from Claude; no dataset was used.
 
-## Status, 28 Dec 2026, 17:35 (stopped by a usage limit, not finished)
+## Prompt versions (tuned on the 10 practice requests only)
+- **v0** Plain CadQuery or OpenSCAD. Both first tries failed on shape or on a made-up command. Dropped.
+- **v1** Helper commands `block`, `rod_x`, `rod_y`, `rod_z`. Practice, one seed: 1 of 10 right on the first try in each language; with the loop 2 of 10 (CadQuery) and 1 of 10 (OpenSCAD). Reading the 57 misses showed three faults of mine: the feedback always advised "1.4 times thicker", even for a part that was too heavy; a piece with no thickness gave an error message that explains nothing; and the model repeated its own program word for word.
+- **v2** Error messages say which side has no thickness; the advice follows from what was measured (how many times lighter or thicker); the old program is quoted in the question; no stress sums asked for.
+
+## Status
 **Done and checked:** container with all four tools; textbook checks (cantilever within 0.1%, plate with a hole within 0.4% on the finest mesh); 30 requests with fitted known-good answers, frozen before any model saw the sealed ones; builder and grader containers with 8 escape tests passing; page looked at on desktop and phone width.
 
 **Not done, in this order:**

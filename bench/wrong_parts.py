@@ -56,7 +56,7 @@ def run(language, code, spec):
 
 if __name__ == '__main__':
     if sys.argv[1] == 'join':
-        rows = [r for p in sorted((HERE / 'work').glob('wrong-*.json')) for r in json.loads(p.read_text())]
+        rows = [*{(r['request'], r['case']): r for p in sorted((HERE / 'work').glob('wrong-*.json')) for r in json.loads(p.read_text())}.values()]  # a rerun replaces the older result
         good, bad = [r for r in rows if r['must'] is None], [r for r in rows if r['must'] is not None]
         kinds = {}
         for r in rows:
@@ -70,7 +70,7 @@ if __name__ == '__main__':
         print(json.dumps(out, indent=1))
     else:
         n, of = int(sys.argv[1]), int(sys.argv[2])
-        everything = [(r['id'], make(r['family'], r['params']), c) for r in json.loads((HERE / 'data/requests.json').read_text()) for c in [None]]
+        everything = [(r['id'], make(r['family'], r['params']), c) for r in json.loads((HERE / 'data/requests.json').read_text()) for c in [None] if len(sys.argv) < 4 or r['id'] in sys.argv[3]]
         jobs = [(i, s, name, *c) for i, s, _ in everything for name, c in cases(s).items()]
         rows = []
         for i, s, name, language, code, must in jobs[n::of]:
@@ -82,5 +82,5 @@ if __name__ == '__main__':
                              why=[p for c in rep['checks'].values() for p in c['problems']][:3]))
             if not right:
                 print(json.dumps(rows[-1]), flush=True)
-            Path(f'/out/wrong-{n}.json').write_text(json.dumps(rows))
+            Path(f'/out/wrong-{"rerun-" if len(sys.argv) > 3 else ""}{n}.json').write_text(json.dumps(rows))
         print(len(rows), 'done')
