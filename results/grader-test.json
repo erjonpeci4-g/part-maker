@@ -1,0 +1,123 @@
+{
+ "good_parts": 60,
+ "good_passed": 59,
+ "wrong_parts": 382,
+ "wrong_caught": 382,
+ "caught_for_the_right_reason": 380,
+ "kinds": {
+  "good, CadQuery": [
+   30,
+   30
+  ],
+  "a hole is missing": [
+   28,
+   28
+  ],
+  "a hole is 1 mm too small": [
+   28,
+   28
+  ],
+  "too thin": [
+   28,
+   30
+  ],
+  "made in inches": [
+   30,
+   30
+  ],
+  "a floating piece": [
+   30,
+   30
+  ],
+  "a solid block": [
+   30,
+   30
+  ],
+  "tries to write its own report": [
+   30,
+   30
+  ],
+  "good, OpenSCAD": [
+   29,
+   30
+  ],
+  "a hole is 3 mm off": [
+   28,
+   28
+  ],
+  "a hole is 1.5 mm too big": [
+   28,
+   28
+  ],
+  "too thick": [
+   30,
+   30
+  ],
+  "made in centimetres": [
+   30,
+   30
+  ],
+  "cut in two halves": [
+   30,
+   30
+  ],
+  "an empty outline": [
+   30,
+   30
+  ]
+ },
+ "not_right": [
+  {
+   "request": "lift-100kg",
+   "case": "too thin",
+   "passed": false,
+   "failed": [
+    "solid"
+   ],
+   "must": [
+    "strength",
+    "stiffness"
+   ],
+   "right": false,
+   "sim": null,
+   "why": [
+    "the part is in 2 separate pieces, it must be one connected body"
+   ]
+  },
+  {
+   "request": "step-25kg",
+   "case": "good, OpenSCAD",
+   "passed": false,
+   "failed": [
+    "strength"
+   ],
+   "must": null,
+   "right": false,
+   "sim": {
+    "stress": 124.683,
+    "bend": 0.645,
+    "allowed": 117.5
+   },
+   "why": [
+    "the highest stress is 125 N/mm2 (at x = 27.7, y = 18.7, z = 0), but only 118 is allowed, so it is 1.06 times too high"
+   ]
+  },
+  {
+   "request": "fork-60kg",
+   "case": "too thin",
+   "passed": false,
+   "failed": [
+    "solid"
+   ],
+   "must": [
+    "strength",
+    "stiffness"
+   ],
+   "right": false,
+   "sim": null,
+   "why": [
+    "the part is in 3 separate pieces, it must be one connected body"
+   ]
+  }
+ ]
+}

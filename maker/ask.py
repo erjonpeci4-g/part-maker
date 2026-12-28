@@ -1,5 +1,5 @@
 """Talks to the local model (Ollama) and holds the prompts. The same wording is used for CadQuery and OpenSCAD."""
-import json, re, threading, urllib.request
+import json, math, re, threading, urllib.request
 
 MODEL = 'qwen2.5-coder:7b'
 URL = 'http://127.0.0.1:11434'
@@ -10,23 +10,37 @@ OPTIONS = dict(temperature=0.6, top_p=0.95, num_ctx=4096, num_predict=800)
 TOOLBOX = {
     'cadquery': '''import cadquery as cq
 
+def spans(what, **ends):
+    for a in "xyz":
+        if a + "0" in ends and ends[a + "1"] <= ends[a + "0"]:
+            raise ValueError(f"{what} has no thickness along {a}: {a}0 = {ends[a + '0']:g} and {a}1 = {ends[a + '1']:g}, but {a}1 must be larger than {a}0")
+
 def block(x0, x1, y0, y1, z0, z1):
+    spans(f"block({x0:g}, {x1:g}, {y0:g}, {y1:g}, {z0:g}, {z1:g})", x0=x0, x1=x1, y0=y0, y1=y1, z0=z0, z1=z1)
     return cq.Workplane("XY").box(x1 - x0, y1 - y0, z1 - z0, centered=False).translate((x0, y0, z0))
 
 def rod_x(d, y, z, x0, x1):
+    spans("rod_x", x0=x0, x1=x1)
     return cq.Workplane("XY").add(cq.Solid.makeCylinder(d / 2, x1 - x0, cq.Vector(x0, y, z), cq.Vector(1, 0, 0)))
 
 def rod_y(d, x, z, y0, y1):
+    spans("rod_y", y0=y0, y1=y1)
     return cq.Workplane("XY").add(cq.Solid.makeCylinder(d / 2, y1 - y0, cq.Vector(x, y0, z), cq.Vector(0, 1, 0)))
 
 def rod_z(d, x, y, z0, z1):
+    spans("rod_z", z0=z0, z1=z1)
     return cq.Workplane("XY").add(cq.Solid.makeCylinder(d / 2, z1 - z0, cq.Vector(x, y, z0), cq.Vector(0, 0, 1)))
 
 ''',
-    'openscad': '''module block(x0, x1, y0, y1, z0, z1) translate([x0, y0, z0]) cube([x1 - x0, y1 - y0, z1 - z0]);
-module rod_x(d, y, z, x0, x1) translate([x0, y, z]) rotate([0, 90, 0]) cylinder(d = d, h = x1 - x0);
-module rod_y(d, x, z, y0, y1) translate([x, y0, z]) rotate([-90, 0, 0]) cylinder(d = d, h = y1 - y0);
-module rod_z(d, x, y, z0, z1) translate([x, y, z0]) cylinder(d = d, h = z1 - z0);
+    'openscad': '''module spans(what, a, a0, a1) assert(a1 > a0, str(what, " has no thickness along ", a, ": ", a, "0 = ", a0, " and ", a, "1 = ", a1, ", but ", a, "1 must be larger than ", a, "0"));
+module block(x0, x1, y0, y1, z0, z1) {
+  w = str("block(", x0, ", ", x1, ", ", y0, ", ", y1, ", ", z0, ", ", z1, ")");
+  spans(w, "x", x0, x1); spans(w, "y", y0, y1); spans(w, "z", z0, z1);
+  translate([x0, y0, z0]) cube([x1 - x0, y1 - y0, z1 - z0]);
+}
+module rod_x(d, y, z, x0, x1) { spans("rod_x", "x", x0, x1); translate([x0, y, z]) rotate([0, 90, 0]) cylinder(d = d, h = x1 - x0); }
+module rod_y(d, x, z, y0, y1) { spans("rod_y", "y", y0, y1); translate([x, y0, z]) rotate([-90, 0, 0]) cylinder(d = d, h = y1 - y0); }
+module rod_z(d, x, y, z0, z1) { spans("rod_z", "z", z0, z1); translate([x, y, z0]) cylinder(d = d, h = z1 - z0); }
 
 ''',
 }
@@ -68,9 +82,10 @@ Example. Request: a tray corner. A floor lying on z = 0 that covers x from -30 t
 {EXAMPLE[k]}
 
 Rules:
-- First write one or two sentences: which thicknesses you choose, so that it is strong enough for the load and under the weight limit.
+- First write one sentence: which thicknesses you choose. Do not calculate stress or weight, the part will be measured afterwards.
 - Then write the program in one code block. Only plain numbers in the helper calls, worked out from the request. No formulas, no checks, no prints.
 - One comment line per piece with where it starts and ends.
+- A request names only one face of a piece ("lies on x = 0"). Add the thickness on the inside, so x from 0 to 6 for 6 mm. The start and end must never be the same number.
 - Pieces must touch or overlap so that the part is one connected body. Cut the holes last, longer than the whole part.
 - {end}''' for k, name, end in (('cadquery', 'CadQuery (Python)', 'The finished part must be in a variable called result.'),
                                ('openscad', 'OpenSCAD', 'The program is one difference() with a union() in it, or a union() alone.'))}
@@ -112,25 +127,42 @@ def first_question(request, language):
 
 
 def findings(report):
-    """What the checks found, in words, for the model. Only facts the checks measured."""
-    out = []
-    for name, c in report['checks'].items():
-        out += [f'- {name}: FAILED. {p}.' for p in c['problems']] if not c['ok'] else [f'- {name}: ok.']
-    sim = report.get('sim')
-    if sim and report['checks']['strength']['ok']:
+    """What the checks found, in words, for the model. Only facts the checks measured, and simple rules worked out from them:
+    nothing here knows the good answer."""
+    out, checks = [], report['checks']
+    bad = {name for name, c in checks.items() if not c['ok']}
+    for name, c in checks.items():
+        out += [f'- {name}: FAILED. {p.rstrip(".")}.' for p in c['problems']] or [f'- {name}: ok.']
+    sim, weight = report.get('sim'), checks.get('weight')
+    tips = []
+    if 'holes' in bad:
+        tips.append('Cut every hole out of the part, with a rod that starts before the part and ends behind it.')
+    if 'weight' in bad:
+        have, limit = (float(x) for x in re.findall(r'([\d.]+) g', weight['problems'][0]))
+        tips.append(f'Too heavy: only {limit / have:.2f} of the material may stay. Make the thicknesses about {limit / have * .95:.2f} times what they are now.')
+    if sim and bad & {'strength', 'stiffness'}:
+        need = math.sqrt(max(1, sim['stress'] / sim['allowed']))
+        if 'stiffness' in bad:
+            has, may = (float(x) for x in re.findall(r'([\d.]+) mm', checks['stiffness']['problems'][0]))
+            need = max(need, (has / may) ** (1 / 3))
+        tips.append(f'Too weak: the piece that is overloaded must be about {need * 1.05:.2f} times as thick as now.')
+        if 'weight' in bad:
+            tips.append('Make only the overloaded piece thicker, and the other pieces thinner.')
+    if sim and 'strength' not in bad:
         out.append(f'- For information: the highest stress is {sim["stress"]:.0f} N/mm2 of {sim["allowed"]:.0f} allowed.')
-    if 'weight' in report and report['checks']['weight']['ok']:
+    if 'weight' in report and 'weight' not in bad:
         out.append(f'- For information: it weighs {report["weight"]:.1f} g.')
-    if not sim and 'size' in report['checks'] and not all(c['ok'] for c in report['checks'].values()):
+    if not sim and 'size' in checks and bad:
         out.append('- The strength was not calculated yet, because the shape is not right.')
+    if tips:
+        out += ['', 'What to change:'] + ['- ' + t for t in tips]
     return '\n'.join(out)
 
 
 def repair_question(request, language, code, report):
-    """The request, the last program and what was wrong with it. Older tries are left out, to keep the question short."""
+    """The request, the last program and what was wrong with it. Older tries are left out, to keep the question short.
+    The program is quoted in the question and not given as the model's own answer: it then changes it more readily."""
     lang = 'python' if language == 'cadquery' else 'openscad'
-    return first_question(request, language) + [
-        dict(role='assistant', content=f'```{lang}\n{code.strip()}\n```'),
-        dict(role='user', content='The part was built, measured and put under its load in a simulation:\n' + findings(report)
-             + '\n\nFix what failed and keep what is ok. In bending, stress falls with the square of the thickness, so 1.4 times thicker means half the stress. '
-               'If it is too heavy, make thinner the places that carry little load. Give the whole corrected program.')]
+    return first_question(f'{request}\n\nThis program was tried:\n```{lang}\n{code.strip()}\n```\n'
+                          f'The part was built, measured and put under its load in a simulation:\n{findings(report)}\n\n'
+                          'Say in one sentence which numbers you change, then give the whole corrected program. Keep what is ok.', language)
