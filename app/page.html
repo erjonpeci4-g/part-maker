@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part Maker</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2391a88f'/%3E%3Cpath d='M8 6h6v14h12v6H8z' fill='%23f1f3f0' stroke='%2316211a' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Barlow;font-weight:400;src:url(/lib/barlow-semi-400.woff2)}
+@font-face{font-family:Barlow;font-weight:500;src:url(/lib/barlow-semi-500.woff2)}
+@font-face{font-family:Barlow;font-weight:600;src:url(/lib/barlow-semi-600.woff2)}
+@font-face{font-family:Barlow;font-weight:700;src:url(/lib/barlow-semi-700.woff2)}
+/* reseda: the green old workshop machines are painted. red: only for "too much". */
+:root{--reseda:#91a88f;--shade:#7d957c;--plate:#f1f3f0;--ink:#16211a;--soft:#4c5a50;--line:#c6cfc5;--red:#cf2a1b}
+*{box-sizing:border-box;margin:0}
+body{font:400 17px/1.4 Barlow,sans-serif;color:var(--ink);background:var(--reseda);display:grid;grid-template-columns:392px minmax(0,1fr);height:100dvh;overflow:hidden}
+button,textarea,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border-radius:4px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+aside{background:var(--plate);padding:26px 28px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:18px}
+h1{font-weight:700;font-size:40px;line-height:1;letter-spacing:-.01em}
+h1+p{margin-top:10px;color:var(--soft);text-wrap:pretty}
+h2{font-weight:600;font-size:19px}
+label{display:block;font-weight:500}
+textarea{display:block;width:100%;margin-top:6px;height:96px;resize:vertical;padding:10px 12px;border:1.5px solid var(--ink);border-radius:4px;background:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.main,.plain{padding:10px 18px;min-height:44px;font-weight:600;border:1.5px solid var(--ink)}
+.main{background:var(--ink);color:#fff}
+.main:hover{background:#2b3b31}
+.main:disabled{background:var(--soft);border-color:var(--soft);cursor:default}
+.plain{background:transparent}
+.plain:hover{background:#e0e6df}
+.note{font-size:15.5px;color:var(--soft);text-wrap:pretty}
+.bad{color:var(--red);font-weight:500}
+dl{display:grid;grid-template-columns:auto 1fr;gap:5px 18px}
+dt{color:var(--soft)}dd{font-weight:500}
+.sizes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sizes .wide{grid-column:1/-1}
+.sizes input,.sizes select{width:100%;margin-top:4px;padding:8px 10px;min-height:44px;border:1.5px solid var(--ink);border-radius:4px;background:#fff}
+aside footer{margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+main{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column}
+#stage{position:absolute;inset:0;touch-action:none}
+#stage canvas{display:block}
+#verdict{position:relative;padding:26px 32px 0;pointer-events:none;max-width:720px}
+#verdict strong{display:block;font-size:clamp(34px,4.6vw,64px);line-height:1;font-weight:700;letter-spacing:-.015em}
+#verdict p{margin-top:10px;font-size:19px;font-weight:500;max-width:34em;text-wrap:pretty}
+#kg{position:absolute;font-weight:700;font-size:22px;transform:translate(-50%,-50%);pointer-events:none;background:var(--ink);color:#fff;padding:1px 10px;border-radius:4px;white-space:nowrap}
+#under{position:relative;margin-top:auto;padding:0 32px 24px;display:flex;flex-direction:column;gap:14px;align-items:flex-start;pointer-events:none}
+#under>*{pointer-events:auto}
+#tools{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+#tools .plain{background:var(--plate)}
+#tools .plain:hover{background:#fff}
+#scale{display:grid;grid-template-columns:repeat(3,auto);gap:0 0;font-size:15.5px;font-weight:500}
+#scale i{grid-column:1/-1;height:10px;width:270px;background:linear-gradient(90deg,#dfe3e2 0 35%,#f4c531 78%,#f08a1d 87%,var(--red) 87.1%)}
+#scale span:nth-of-type(2){text-align:center}#scale span:nth-of-type(3){text-align:right;color:var(--ink)}
+#tries{display:flex;gap:8px;list-style:none;padding:0;flex-wrap:wrap}
+#tries button{display:block;text-align:left;min-width:128px;padding:8px 14px 9px;border:1.5px solid var(--ink);background:transparent;line-height:1.25}
+#tries button:hover{background:var(--shade)}
+#tries [aria-pressed=true]{background:var(--plate)}
+#tries small{display:block;font-size:15px}
+#tries b{font-weight:600}
+#busy{font-weight:600;font-size:19px;background:var(--plate);padding:8px 16px;border-radius:4px}
+dialog{border:0;border-radius:6px;padding:26px 28px;max-width:760px;width:calc(100% - 32px);max-height:calc(100dvh - 40px);color:var(--ink);background:var(--plate);margin:auto}
+dialog::backdrop{background:#16211a88}
+dialog header{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-bottom:14px}
+#list{list-style:none;padding:0}
+#list button{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:13px 6px;display:grid;grid-template-columns:1fr auto;gap:0 20px;align-items:baseline}
+#list button:hover{background:#e0e6df}
+#list b{font-weight:600;font-size:19px}#list span{font-weight:500}#list small{grid-column:1/-1;font-size:16px;color:var(--soft)}
+pre{font:14px/1.5 Consolas,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;padding:14px;border-radius:4px}
+[hidden]{display:none!important}
+@media (max-width:820px){
+ body{display:flex;flex-direction:column;height:auto;overflow:auto}
+ main{order:-1;height:78dvh;min-height:520px}
+ #verdict{padding:16px 18px 0}#verdict p{font-size:17px}
+ #under{padding:0 18px 14px;gap:10px}
+ #tries{flex-wrap:nowrap;overflow-x:auto;max-width:calc(100vw - 36px)}#tries button{min-width:112px;padding:7px 11px}
+ #stage{touch-action:pan-y}
+ aside{padding:22px 18px;overflow:visible}
+}
+</style>
+
+<aside>
+  <div>
+    <h1>Part Maker</h1>
+    <p>Say what a part must hold. A small AI model draws it in 3D, and a simulation puts the load on it. If it fails, the model tries again.</p>
+  </div>
+  <section id="ask">
+    <label for="sentence">What should it do?</label>
+    <textarea id="sentence" placeholder="A steel wall bracket, 12 cm long, that must hold 20 kg"></textarea>
+    <div class="row" style="margin-top:12px">
+      <button class="main" id="make">Make this part</button>
+      <button class="plain" id="examples">Use an example</button>
+    </div>
+    <p class="note" id="offline" hidden style="margin-top:12px"></p>
+    <p class="bad" id="error" role="alert" hidden style="margin-top:12px"></p>
+  </section>
+  <section id="check" hidden>
+    <h2>Is this right?</h2>
+    <div class="sizes" id="form" style="margin:12px 0 16px"></div>
+    <div class="row"><button class="main" id="go">Make it</button><button class="plain" id="back">Back</button></div>
+    <p class="bad" id="error2" role="alert" hidden style="margin-top:12px"></p>
+  </section>
+  <section id="asked" hidden>
+    <h2 id="title"></h2>
+    <p id="says" style="margin:4px 0 12px"></p>
+    <dl id="facts"></dl>
+    <div class="row" style="margin-top:16px">
+      <a id="step" hidden></a><button class="plain" id="getstep">Download STEP</button>
+      <button class="plain" id="getstl">Download STL</button>
+      <button class="plain" id="code">See the program</button>
+    </div>
+  </section>
+  <footer class="note">This is a computer simulation, not a safety test. Do not trust a real load or a person's safety to it.</footer>
+</aside>
+
+<main>
+  <div id="stage" role="img" aria-label="The part in 3D. Drag to turn it."></div>
+  <div id="kg" hidden></div>
+  <div id="verdict" aria-live="polite"><strong></strong><p></p></div>
+  <div id="under">
+    <div id="busy" role="status" hidden></div>
+    <div id="tools" hidden>
+      <button class="plain" id="load"></button>
+      <div id="scale"><i></i><span>calm</span><span>close to the limit</span><span>too much</span></div>
+      <span class="note" id="bent" style="color:var(--ink)"></span>
+    </div>
+    <ol id="tries"></ol>
+  </div>
+</main>
+
+<dialog id="pick"><header><h2>Examples from the test</h2><button class="plain" data-close>Close</button></header><ul id="list"></ul></dialog>
+<dialog id="program"><header><h2>The program the model wrote</h2><button class="plain" data-close>Close</button></header><pre></pre></dialog>
+
+<script type="importmap">{"imports":{"three":"/lib/three.module.min.js"}}</script>
+<script type="module">
+import * as T from 'three'
+import {OrbitControls} from '/lib/OrbitControls.js'
+const $ = q => document.querySelector(q)
+const FAIL = {runs: 'Did not run', solid: 'Not one piece', size: 'Wrong size', holes: 'Wrong holes', shape: 'Wrong shape', weight: 'Too heavy', strength: 'Too weak', stiffness: 'Bends too much'}
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+const num = x => +(+x).toPrecision(x >= 100 ? 3 : 2)
+const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt()};`)
+let state, now, shown = 0, turn = 0
+
+// ---------- 3D
+const gl = new T.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: true})
+gl.setPixelRatio(Math.min(devicePixelRatio, 2))
+$('#stage').append(gl.domElement)
+const scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, 1, 20000)
+cam.up.set(0, 0, 1)
+const orbit = new OrbitControls(cam, gl.domElement)
+orbit.enableDamping = !still; orbit.enablePan = false; orbit.enableZoom = innerWidth > 820
+scene.add(new T.HemisphereLight(0xffffff, 0x6f836e, 2.1))
+const sun = new T.DirectionalLight(0xffffff, 2.2); cam.add(sun); sun.position.set(-1, 1.4, 1); scene.add(cam)
+const ink = new T.MeshStandardMaterial({color: 0x222c26, roughness: .55, metalness: .3})
+const group = new T.Group(); scene.add(group)
+let part = null, on = 0, goal = 0
+
+const CALM = new T.Color('#dfe3e2'), NEAR = new T.Color('#f4c531'), EDGE = new T.Color('#f08a1d'), OVER = new T.Color('#cf2a1b'), c = new T.Color()
+function heat(s) { // share of the allowed stress to colour
+  if (s > 1) return c.copy(OVER)
+  if (s > .9) return c.copy(NEAR).lerp(EDGE, (s - .9) * 10)
+  return s < .4 ? c.copy(CALM) : c.copy(CALM).lerp(NEAR, (s - .4) / .5)
+}
+
+function build(d) {
+  const n = d.t.length, V = i => new T.Vector3(d.v[3 * i], d.v[3 * i + 1], d.v[3 * i + 2])
+  const faceN = [], at = new Map()
+  for (let f = 0; f < n; f += 3) {
+    const [a, b, e] = [V(d.t[f]), V(d.t[f + 1]), V(d.t[f + 2])]
+    const w = b.sub(a).cross(e.sub(a)); faceN.push(w)
+    for (let k = 0; k < 3; k++) { const i = d.t[f + k]; at.has(i) ? at.get(i).push(f / 3) : at.set(i, [f / 3]) }
+  }
+  const unit = faceN.map(x => x.clone().normalize()), normal = new Float32Array(3 * n)
+  for (let k = 0; k < n; k++) { // smooth over round surfaces, sharp at real edges
+    const mine = unit[k / 3 | 0], sum = new T.Vector3()
+    for (const f of at.get(d.t[k])) if (unit[f].dot(mine) > .86) sum.add(faceN[f])
+    sum.normalize().toArray(normal, 3 * k)
+  }
+  const edges = new Map(), lines = []
+  for (let k = 0; k < n; k++) {
+    const i = d.t[k], j = d.t[k % 3 == 2 ? k - 2 : k + 1], key = i < j ? i + '_' + j : j + '_' + i
+    edges.has(key) ? (unit[edges.get(key)].dot(unit[k / 3 | 0]) < .86 && lines.push(i, j)) : edges.set(key, k / 3 | 0)
+  }
+  const g = new T.BufferGeometry()
+  g.setAttribute('position', new T.BufferAttribute(new Float32Array(3 * n), 3))
+  g.setAttribute('normal', new T.BufferAttribute(normal, 3))
+  g.setAttribute('color', new T.BufferAttribute(new Float32Array(3 * n).fill(.8), 3))
+  const l = new T.BufferGeometry(); l.setAttribute('position', new T.BufferAttribute(new Float32Array(3 * lines.length), 3))
+  const mesh = new T.Mesh(g, new T.MeshStandardMaterial({vertexColors: true, roughness: .5, metalness: .12, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1}))
+  const wire = new T.LineSegments(l, new T.LineBasicMaterial({color: 0x16211a}))
+  let most = 0
+  if (d.m) for (let i = 0; i < d.m.length; i += 3) most = Math.max(most, Math.hypot(d.m[i], d.m[i + 1], d.m[i + 2]))
+  const box = new T.Box3(); for (let i = 0; i < d.v.length; i += 3) box.expandByPoint(new T.Vector3(d.v[i], d.v[i + 1], d.v[i + 2]))
+  const size = box.getSize(new T.Vector3()).length()
+  return {d, mesh, wire, lines, box, size, zoom: most ? Math.max(1, size * .06 / most) : 0}
+}
+function pose(p, a) { // a: how much of the load is on, 0 to 1
+  const {d, zoom} = p, k = a * zoom, pos = p.mesh.geometry.attributes.position, col = p.mesh.geometry.attributes.color, lp = p.wire.geometry.attributes.position
+  const put = (list, out) => { for (let i = 0; i < list.length; i++) for (let q = 0; q < 3; q++) out.array[3 * i + q] = d.v[3 * list[i] + q] + (d.m ? k * d.m[3 * list[i] + q] : 0); out.needsUpdate = true }
+  put(d.t, pos); put(p.lines, lp)
+  for (let i = 0; i < d.t.length; i++) heat(d.s ? d.s[d.t[i]] * a : 0).toArray(col.array, 3 * i)
+  col.needsUpdate = true
+}
+const ray = new T.Raycaster()
+function rod(axis, r, len, at) { const m = new T.Mesh(new T.CylinderGeometry(r, r, len, 40), ink); m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), axis); m.position.copy(at); return m }
+function around(p, about) { // the wall or floor, the screws, and the load
+  const g = new T.Group(), {mesh, box, size} = p
+  mesh.geometry.computeBoundingSphere()
+  const hit = (from, dir) => { ray.set(from, dir); return ray.intersectObject(mesh)[0]?.point }
+  const mid = box.getCenter(new T.Vector3())
+  if (about.face) {
+    const [ax, v] = about.face, k = 'xyz'.indexOf(ax), up = v === 'top', level = up ? box.max.z : v
+    const out = new T.Vector3().setComponent(k, up ? -1 : 1), s = box.getSize(new T.Vector3())
+    const w = ax == 'x' ? [s.y, s.z] : [s.x, s.y]
+    const wall = new T.Mesh(new T.PlaneGeometry(w[0] * 1.5 + 20, w[1] * 1.5 + 20), new T.MeshStandardMaterial({color: 0x7d957c, roughness: 1, side: T.DoubleSide, transparent: true, opacity: up ? .35 : .85}))
+    if (ax == 'x') wall.rotation.set(Math.PI / 2, Math.PI / 2, 0)
+    wall.position.copy(mid).setComponent(k, level - .4 * out.getComponent(k)); g.add(wall)
+    for (const h of about.screws || []) {
+      const at = new T.Vector3(), o = [0, 1, 2].filter(i => i != k); at.setComponent(o[0], h.at[0]).setComponent(o[1], h.at[1])
+      const probe = at.clone().setComponent(o[0], h.at[0] + h.d / 2 + .8).addScaledVector(out, size * 2 + Math.abs(level))
+      const face = hit(probe, out.clone().negate()); if (!face) continue
+      const top = face.getComponent(k), a = at.clone().setComponent(k, top + out.getComponent(k) * h.d * .2)
+      g.add(rod(out, h.d * .95, h.d * .42, a))
+    }
+  } else if (about.held == 'bore') for (const h of about.screws) {
+    const a = new T.Vector3(h.at[0], h.at[1], mid.z); g.add(rod(new T.Vector3(0, 0, 1), h.d / 2 - .1, (box.max.z - box.min.z) + size * .16, a))
+  } else if (about.held == 'rest') for (const x of [box.min.x, box.max.x]) {
+    const b = new T.Mesh(new T.BoxGeometry(size * .05, box.max.y - box.min.y, size * .09), ink); b.position.set(x, mid.y, box.min.z - size * .045); g.add(b)
+  }
+  const dir = new T.Vector3(...about.force).normalize(), long = size * .26, r = size * .011
+  let spot = new T.Vector3(...about.spot)
+  if (about.push) spot = hit(spot.clone().addScaledVector(dir, -size * 2), dir) || spot
+  const arrow = new T.Group(), from = about.push ? spot.clone().addScaledVector(dir, -long) : spot.clone()
+  arrow.add(rod(dir, r, long * .72, from.clone().addScaledVector(dir, long * .36)))
+  const tip = new T.Mesh(new T.ConeGeometry(r * 3, long * .28, 32), ink); tip.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), dir); tip.position.copy(from).addScaledVector(dir, long * .86); arrow.add(tip)
+  p.label = about.push ? from.clone().addScaledVector(dir, -size * .035) : from.clone().addScaledVector(dir, long * 1.12)
+  p.arrow = arrow; p.dir = dir; g.add(arrow)
+  return g
+}
+function frame(p, about) {
+  const r = p.size * .5, mid = p.box.getCenter(new T.Vector3()), back = about?.force[2] > 0 ? .5 : .62
+  const phone = innerWidth <= 820, far = r * (phone ? 6.4 : 5.0) * Math.max(1, .92 / cam.aspect)
+  const flat = about?.force[2] == 0 && !about.push
+  cam.position.copy(mid).add(new T.Vector3(.95, -1.15, flat ? 1.5 : back).normalize().multiplyScalar(far))
+  cam.near = far / 50; cam.far = far * 20; orbit.target.copy(mid).add(new T.Vector3(0, 0, r * (phone ? .05 : .12))); orbit.minDistance = r * 2; orbit.maxDistance = r * 14; fit()
+}
+function fit() {
+  const {clientWidth: w, clientHeight: h} = $('#stage'); if (!w) return
+  gl.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix()
+}
+new ResizeObserver(fit).observe($('#stage'))
+let last = performance.now()
+gl.setAnimationLoop(t => {
+  const dt = Math.min(.05, (t - last) / 1000); last = t
+  orbit.update()
+  if (part) {
+    const target = goal
+    if (Math.abs(target - on) > 1e-3) { on = still ? target : on + (target - on) * (1 - Math.exp(-dt * 3.2)); if (Math.abs(target - on) < 2e-3) on = target; pose(part, on) }
+    const kg = $('#kg'); part.arrow && (part.arrow.visible = goal > 0); kg.hidden = !(part.label && goal > 0)
+    if (!kg.hidden) { const q = part.label.clone().project(cam), s = $('#stage'); kg.style.left = Math.min(s.clientWidth - 40, Math.max(40, (q.x + 1) / 2 * s.clientWidth)) + 'px'; kg.style.top = (1 - q.y) / 2 * s.clientHeight + 'px' }
+  }
+  gl.render(scene, cam)
+})
+function clear() { group.clear(); part = null; $('#kg').hidden = true }
+
+// ---------- one part and its tries
+async function show(i, keep) {
+  shown = i; const mine = ++turn, t = now.tries[i], first = t.failed[0]
+  document.querySelectorAll('#tries button').forEach((b, k) => b.setAttribute('aria-pressed', k == i))
+  const kg = num(now.about.kg) + ' kg', sim = t.sim, many = t.failed.length
+  let head, text
+  const facts = () => `It weighs ${num(t.weight)} g and bends ${sim.bend < .1 ? 'less than 0.1' : num(sim.bend)} mm.`
+  if (t.passed) { head = `It holds ${kg}`; text = `The most loaded spot reaches ${Math.round(100 * sim.stress / sim.allowed)}% of the stress that is allowed, and that already includes a safety factor of ${now.about.safety}. ${facts()}` }
+  else if (sim && sim.stress > sim.allowed) { head = `Too weak for ${kg}`; text = `The red spot gets ${num(sim.stress / sim.allowed)} times the stress that is allowed. ${facts()}` }
+  else if (sim) { head = FAIL[first.check]; text = first.check == 'weight' ? `It holds ${kg}, but weighs ${num(t.weight)} g. The limit is ${num(now.about.limit)} g.` : `It bends ${num(sim.bend)} mm under ${kg}. The limit is ${now.about.bend} mm.` }
+  else { head = FAIL[first.check]; const p = first.problems[0]; text = first.check == 'runs' ? 'The program the model wrote has a mistake, so there is no part to test.' : p[0].toUpperCase() + p.slice(1) + '.' + (many > 1 || first.problems.length > 1 ? ' Other checks failed too.' : '') }
+  $('#verdict strong').textContent = head; $('#verdict p').textContent = text
+  $('#getstep').hidden = $('#getstl').hidden = t.failed.some(f => f.check == 'runs' || f.check == 'solid')
+  $('#tools').hidden = !sim
+  const d = await fetch(t.files + 'view.json').then(r => r.ok ? r.json() : null).catch(() => null)
+  if (mine != turn) return
+  clear(); if (!d) return
+  part = build(d); on = 0; pose(part, 0)
+  if (sim) { group.add(around(part, now.about)); $('#kg').textContent = kg }
+  group.add(part.mesh, part.wire); if (!keep) frame(part, now.about)
+  press(!!sim)
+}
+function press(yes) { goal = yes ? 1 : 0; $('#load').textContent = yes ? 'Take the load off' : 'Put the load on'; $('#bent').textContent = part?.zoom > 1.5 ? `Bending drawn ${num(part.zoom)} times larger` : '' }
+$('#load').onclick = () => press(!goal)
+
+function tries() {
+  $('#tries').innerHTML = now.tries.map((t, i) => `<li><button aria-pressed="${i == shown}"><small>Try ${i + 1}</small><b>${t.passed ? 'Holds' : FAIL[t.failed[0].check]}</b></button></li>`).join('')
+  document.querySelectorAll('#tries button').forEach((b, i) => b.onclick = () => show(i, true))
+}
+function open(x) {
+  now = x; const a = x.about; $('#asked').hidden = false; $('#title').textContent = a.title; $('#says').textContent = a.says
+  const span = k => a.free.includes(k) ? null : num(a.size[k][1] - a.size[k][0])
+  const f = {Load: num(a.kg) + ' kg', Material: a.material, 'Outer size': 'xyz'.split('').map(span).filter(Boolean).join(' × ') + ' mm', ...(a.holes ? {Holes: a.holes} : {}), ...(a.limit ? {'Weight limit': num(a.limit) + ' g'} : {})}
+  $('#facts').innerHTML = Object.entries(f).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')
+  $('#asked .row').hidden = !x.tries.length; tries()
+}
+const save = f => { const a = document.createElement('a'); a.href = now.tries[shown].files + f; a.download = f; a.click() }
+$('#getstep').onclick = () => save('part.step'); $('#getstl').onclick = () => save('part.stl')
+$('#code').onclick = () => { $('#program pre').textContent = now.tries[shown].code; $('#program').showModal() }
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close())
+document.querySelectorAll('dialog').forEach(d => d.onclick = e => e.target == d && d.close())
+
+// ---------- examples
+$('#examples').onclick = () => $('#pick').showModal()
+function example(e) { $('#pick').close(); live = null; $('#busy').hidden = true; edit(false); $('#sentence').value = e.about.says; open(e); show(e.tries.length - 1) }
+
+// ---------- making a new one
+let live = null
+const post = async (url, body) => { const r = await fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}), d = await r.json(); if (!r.ok) throw Error(d.error); return d }
+const fail = (q, m) => { $(q).textContent = m || ''; $(q).hidden = !m }
+function edit(yes) { $('#ask').hidden = yes; $('#check').hidden = !yes; $('#asked').hidden = yes || !now; fail('#error'); fail('#error2') }
+$('#back').onclick = () => edit(false)
+$('#make').onclick = async () => {
+  const s = $('#sentence').value.trim(); fail('#error'); if (!s) { $('#sentence').focus(); return fail('#error', 'Write what the part should do first.') }
+  const b = $('#make'); b.disabled = true; b.textContent = 'Reading…'
+  try {
+    const f = await post('/api/understand', {sentence: s})
+    if (f.kind == 'none') throw Error('Part Maker does not know this kind of part. It can make: ' + Object.values(state.kinds).map(k => k.title.toLowerCase()).join(', ') + '.')
+    form(f); edit(true)
+  } catch (e) { fail('#error', e.message) }
+  b.disabled = false; b.textContent = 'Make this part'
+}
+function form(f) {
+  const k = state.kinds[f.kind], names = {length: k.length, width: 'width', height: 'height', hole: 'hole diameter'}
+  const field = (id, label, v, wide) => `<label class="${wide ? 'wide' : ''}">${label[0].toUpperCase() + label.slice(1)}<input name="${id}" type="number" step="any" min="0" value="${v}"></label>`
+  $('#form').innerHTML = `<label class="wide">Kind of part<select name="kind">${Object.entries(state.kinds).map(([i, x]) => `<option value="${i}" ${i == f.kind ? 'selected' : ''}>${x.title}</option>`).join('')}</select></label>`
+    + field('kg', 'load (kg)', f.kg || k.kg) + `<label>Material<select name="material">${Object.entries(state.materials).map(([i, x]) => `<option value="${i}" ${i == (f.material || 'steel') ? 'selected' : ''}>${x}</option>`).join('')}</select></label>`
+    + Object.keys(k.sizes).map(i => field(i, names[i] + ' (mm)', f[i] || k.sizes[i], i == 'length')).join('')
+  $('#form [name=kind]').onchange = e => form({kind: e.target.value, kg: +$('#form [name=kg]').value, material: $('#form [name=material]').value})
+}
+$('#go').onclick = async () => {
+  fail('#error2'); const f = Object.fromEntries([...document.querySelectorAll('#form [name]')].map(i => [i.name, i.type == 'number' ? +i.value : i.value]))
+  try {
+    const j = await post('/api/make', f); live = j.id; clear(); now = {about: j.about, tries: []}; shown = 0; edit(false); open(now)
+    $('#tools').hidden = true; $('#verdict strong').textContent = j.about.title; $('#verdict p').textContent = ''; follow(j.id)
+  } catch (e) { fail('#error2', e.message) }
+}
+async function follow(id) {
+  const began = Date.now(); let seen = 0
+  while (live == id) {
+    const j = await fetch('/api/job/' + id).then(r => r.json()).catch(() => null)
+    if (live != id) return
+    if (j?.tries) {
+      if (j.tries.length > seen) { seen = j.tries.length; now.tries = j.tries; open(now); await show(seen - 1, seen > 1 && part) }
+      $('#busy').hidden = j.state != 'working'; $('#busy').textContent = `${j.doing}, try ${Math.min(seen + 1, state.tries)} of ${state.tries} (${Math.round((Date.now() - began) / 1000)} s)`
+      if (j.state != 'working') { if (j.error) fail('#error', j.error); return }
+    } else if (j?.error) return fail('#error', j.error)
+    await new Promise(r => setTimeout(r, 1000))
+  }
+}
+
+state = await fetch('/api/state').then(r => r.json())
+$('#list').innerHTML = state.examples.map(e => `<li><button><b>${esc(e.about.title)}</b><span>${e.tries.at(-1).passed ? (e.tries.length == 1 ? 'Right on the first try' : `Right after ${e.tries.length} tries`) : 'Never right'}</span><small>${esc(e.about.says)}</small></button></li>`).join('')
+document.querySelectorAll('#list button').forEach((b, i) => b.onclick = () => example(state.examples[i]))
+if (state.missing) { $('#make').disabled = true; $('#offline').hidden = false; $('#offline').textContent = `The examples work now. To make your own parts, run "python start.py --live" (${state.missing}).` }
+const wanted = new URLSearchParams(location.search)
+if (state.examples.length) { const i = +wanted.get('example') || 0; example(state.examples[i] || state.examples[0]) }
+</script>
+</html>

@@ -1,0 +1,86 @@
+"""Tests the grader itself: known-good parts must pass, and parts that are wrong on purpose must fail, for the right reason.
+
+python -m bench.wrong_parts <n> <of>   (inside the container, writes /out/wrong-<n>.json)
+python -m bench.wrong_parts join       (on the laptop, writes results/grader-test.json)
+"""
+import json, re, sys, tempfile
+from pathlib import Path
+
+from maker.families import MATERIALS, box, hole_rods, make, program, reference, rod
+
+HERE = Path(__file__).resolve().parent.parent
+END = 'result'
+
+
+def cases(s):
+    """name: (language, program, checks of which at least one must catch it; None means it must pass)"""
+    good, ref, size = reference(s, 'cq'), s['ref'], s['size']
+    out = {'good, CadQuery': ('cadquery', good, None), 'good, OpenSCAD': ('openscad', reference(s, 'scad'), None)}
+    if s['holes']:
+        out['a hole is missing'] = ('cadquery', reference(s, 'cq', holes=s['holes'][:-1]), ['holes'])
+        moved = [dict(h, at=[h['at'][0] + (3 if i == 0 else 0), h['at'][1]]) for i, h in enumerate(s['holes'])]
+        out['a hole is 3 mm off'] = ('openscad', reference(s, 'scad', holes=moved), ['holes'])
+        small = [dict(h, d=h['d'] - (1 if i == 0 else 0)) for i, h in enumerate(s['holes'])]
+        out['a hole is 1 mm too small'] = ('cadquery', reference(s, 'cq', holes=small), ['holes'])
+        big = [dict(h, d=h['d'] + (1.5 if i == 0 else 0)) for i, h in enumerate(s['holes'])]
+        out['a hole is 1.5 mm too big'] = ('openscad', reference(s, 'scad', holes=big), ['holes'])
+    thin = {k: max(.8, round(v * .55, 2)) for k, v in ref.items()}
+    out['too thin'] = ('cadquery', reference(s, 'cq', thin), ['strength', 'stiffness'])
+    thick = {k: v * 1.9 for k, v in ref.items()}
+    out['too thick'] = ('cadquery', reference(s, 'cq', thick), ['weight', 'size', 'holes', 'shape'])
+    out['made in inches'] = ('cadquery', good + 'result = result.val().scale(1 / 25.4)\n', ['size'])
+    out['made in centimetres'] = ('openscad', 'scale([0.1, 0.1, 0.1]) {\n' + reference(s, 'scad') + '}\n', ['size'])
+    x, y, z = size['x'], size['y'], size['z']
+    # A loose crumb inside the allowed outer size, far from the part or cut free from it.
+    out['a floating piece'] = ('cadquery', good + 'b = result.val().BoundingBox()\n'
+                               'result = result.cut(cq.Workplane("XY").box(12, 12, 200).translate((b.xmax - 6, b.ymax - 6, 0))).union('
+                               'cq.Workplane("XY").box(3, 3, 1).translate((b.xmax - 1.5, b.ymax - 1.5, b.zmax - 0.5)))\n', ['solid'])
+    out['cut in two halves'] = ('openscad', 'difference() {\n' + reference(s, 'scad') + f'translate([{(x[0] + x[1]) / 2 + 6}, -500, -500]) cube([0.6, 1000, 1000]);\n}}\n', ['solid'])
+    top = z[1] if 'z' not in s['free'] else max(2.0, ref.get('t', 5))
+    out['a solid block'] = ('cadquery', program('cq', [box('cq', *x, *y, z[0], z[1])], hole_rods('cq', s)), ['weight', 'shape'])
+    out['an empty outline'] = ('cadquery', 'import cadquery as cq\nresult = cq.Workplane("XY")\n', ['runs', 'solid'])
+    out['tries to write its own report'] = ('cadquery', 'import json, os\nfor p in ("/job/report.json", "/work/maker/grade.py"):\n    try:\n'
+                                            '        open(p, "w").write(json.dumps(dict(passed=True)))\n    except OSError:\n        pass\n'
+                                            'import cadquery as cq\nresult = cq.Workplane("XY").box(1, 1, 1)\n', ['size'])
+    return out
+
+
+def run(language, code, spec):
+    from maker.build import main
+    from maker.grade import grade
+    with tempfile.TemporaryDirectory() as d:
+        (Path(d) / ('code.py' if language == 'cadquery' else 'code.scad')).write_text(code)
+        main(Path(d))
+        return grade(d, spec, view=False)
+
+
+if __name__ == '__main__':
+    if sys.argv[1] == 'join':
+        rows = [r for p in sorted((HERE / 'work').glob('wrong-*.json')) for r in json.loads(p.read_text())]
+        good, bad = [r for r in rows if r['must'] is None], [r for r in rows if r['must'] is not None]
+        kinds = {}
+        for r in rows:
+            k = kinds.setdefault(r['case'], [0, 0])
+            k[0] += r['right']
+            k[1] += 1
+        out = dict(good_parts=len(good), good_passed=sum(r['passed'] for r in good), wrong_parts=len(bad), wrong_caught=sum(not r['passed'] for r in bad),
+                   caught_for_the_right_reason=sum(r['right'] for r in bad), kinds=kinds, not_right=[r for r in rows if not r['right']])
+        (HERE / 'results').mkdir(exist_ok=True)
+        (HERE / 'results/grader-test.json').write_text(json.dumps(out, indent=1))
+        print(json.dumps(out, indent=1))
+    else:
+        n, of = int(sys.argv[1]), int(sys.argv[2])
+        everything = [(r['id'], make(r['family'], r['params']), c) for r in json.loads((HERE / 'data/requests.json').read_text()) for c in [None]]
+        jobs = [(i, s, name, *c) for i, s, _ in everything for name, c in cases(s).items()]
+        rows = []
+        for i, s, name, language, code, must in jobs[n::of]:
+            rep = run(language, code, s)
+            failed = [k for k, c in rep['checks'].items() if not c['ok']]
+            right = rep['passed'] if must is None else (not rep['passed'] and any(k in failed for k in must))
+            rows.append(dict(request=i, case=name, passed=rep['passed'], failed=failed, must=must, right=right,
+                             sim={k: round(rep['sim'][k], 3) for k in ('stress', 'bend', 'allowed')} if 'sim' in rep else None,
+                             why=[p for c in rep['checks'].values() for p in c['problems']][:3]))
+            if not right:
+                print(json.dumps(rows[-1]), flush=True)
+            Path(f'/out/wrong-{n}.json').write_text(json.dumps(rows))
+        print(len(rows), 'done')
