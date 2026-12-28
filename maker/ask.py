@@ -67,7 +67,7 @@ def unload(model=None):
 
 def models():
     try:
-        return [m['name'] for m in json.loads(urllib.request.urlopen(URL + '/api/tags', timeout=3).read())['models']]
+        return [m['name'] for m in json.loads(urllib.request.urlopen(URL + '/api/tags', timeout=10).read())['models']]
     except OSError:
         return None
 

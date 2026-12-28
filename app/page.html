@@ -50,7 +50,7 @@ main{position:relative;min-width:0;min-height:0;display:flex;flex-direction:colu
 #tools .plain{background:var(--plate)}
 #tools .plain:hover{background:#fff}
 #scale{display:grid;grid-template-columns:repeat(3,auto);gap:0 0;font-size:15.5px;font-weight:500}
-#scale i{grid-column:1/-1;height:10px;width:270px;background:linear-gradient(90deg,#dfe3e2 0 35%,#f4c531 78%,#f08a1d 87%,var(--red) 87.1%)}
+#scale i{grid-column:1/-1;height:10px;width:270px;background:linear-gradient(90deg,#dfe3e2 0 13%,#f4c531 78%,#f08a1d 87%,var(--red) 87.1%)}
 #scale span:nth-of-type(2){text-align:center}#scale span:nth-of-type(3){text-align:right;color:var(--ink)}
 #tries{display:flex;gap:8px;list-style:none;padding:0;flex-wrap:wrap}
 #tries button{display:block;text-align:left;min-width:128px;padding:8px 14px 9px;border:1.5px solid var(--ink);background:transparent;line-height:1.25}
@@ -101,8 +101,7 @@ pre{font:14px/1.5 Consolas,Menlo,monospace;white-space:pre-wrap;overflow-wrap:an
     <p class="bad" id="error2" role="alert" hidden style="margin-top:12px"></p>
   </section>
   <section id="asked" hidden>
-    <h2 id="title"></h2>
-    <p id="says" style="margin:4px 0 12px"></p>
+    <h2 id="title" style="margin-bottom:8px"></h2>
     <dl id="facts"></dl>
     <div class="row" style="margin-top:16px">
       <a id="step" hidden></a><button class="plain" id="getstep">Download STEP</button>
@@ -160,7 +159,7 @@ const CALM = new T.Color('#dfe3e2'), NEAR = new T.Color('#f4c531'), EDGE = new T
 function heat(s) { // share of the allowed stress to colour
   if (s > 1) return c.copy(OVER)
   if (s > .9) return c.copy(NEAR).lerp(EDGE, (s - .9) * 10)
-  return s < .4 ? c.copy(CALM) : c.copy(CALM).lerp(NEAR, (s - .4) / .5)
+  return s < .15 ? c.copy(CALM) : c.copy(CALM).lerp(NEAR, (s - .15) / .75)
 }
 
 function build(d) {
@@ -294,7 +293,7 @@ function tries() {
   document.querySelectorAll('#tries button').forEach((b, i) => b.onclick = () => show(i, true))
 }
 function open(x) {
-  now = x; const a = x.about; $('#asked').hidden = false; $('#title').textContent = a.title; $('#says').textContent = a.says
+  now = x; const a = x.about; $('#asked').hidden = false; $('#title').textContent = a.title
   const span = k => a.free.includes(k) ? null : num(a.size[k][1] - a.size[k][0])
   const f = {Load: num(a.kg) + ' kg', Material: a.material, 'Outer size': 'xyz'.split('').map(span).filter(Boolean).join(' × ') + ' mm', ...(a.holes ? {Holes: a.holes} : {}), ...(a.limit ? {'Weight limit': num(a.limit) + ' g'} : {})}
   $('#facts').innerHTML = Object.entries(f).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')
