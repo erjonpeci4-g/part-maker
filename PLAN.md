@@ -50,3 +50,16 @@ What is different here (I read abstracts and summaries, not every paper in full,
 | Barlow Semi Condensed | | SIL OFL 1.1 |
 
 The requests and known-good answers are my own work with help from Claude; no dataset was used.
+
+## Status, 28 Dec 2026, 17:35 (stopped by a usage limit, not finished)
+**Done and checked:** container with all four tools; textbook checks (cantilever within 0.1%, plate with a hole within 0.4% on the finest mesh); 30 requests with fitted known-good answers, frozen before any model saw the sealed ones; builder and grader containers with 8 escape tests passing; page looked at on desktop and phone width.
+
+**Not done, in this order:**
+1. Grader test: running in containers part-maker-wrong0 and part-maker-wrong1 (323 so far, not as expected: [('lift-100kg', 'too thin', ['solid'])]). When both are finished: `python -m bench.wrong_parts join`. The one odd case is a tab that became narrower than its hole, so it was caught as "not one piece" instead of "too weak".
+2. Practice run with the new prompts (helpers block, rod_x, rod_y, rod_z): waiting in the GPU queue, log in work/turn1.log, then `python -m bench.score practice`. The first prompts were dropped after two tries: both failed on shape or on a made-up command. Kept in work/old.
+3. Tune on practice only, write the settings down, then run `bench.run sealed --seeds 3` once, in turns under 80 minutes (it resumes). Score with `bench.score sealed`.
+4. `bench.finer` (mesh check) and `bench.sentences` (through the GPU queue).
+5. Real examples with `bench.make_examples`. The ones in app/examples now are test parts made by hand, NOT model results: replace them before showing the app.
+6. README, EXPLAIN, SKILLS, handoff with screenshots, zip tested from an empty folder, tests/test_tools.py.
+
+No score exists yet. bench/turn.py keeps the card for one turn and runs the lines of work/todo.txt.

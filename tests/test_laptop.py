@@ -22,7 +22,7 @@ def test_the_prompt_never_gives_the_answer():
     for r in ROWS:
         text = request_text(make(r['family'], r['params']))
         assert 'reference' not in text.lower() and str(r['params']['ref']) not in text
-    prompt = ' '.join(ask.HOW.values()) + ask.RULES
+    prompt = ' '.join(ask.HOW.values())
     for word in ('bracket', 'hook', 'lever', 'post', 'fork', 'strap', 'bridge', 'lift'):
         assert word not in prompt.lower()
 

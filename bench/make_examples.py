@@ -1,6 +1,7 @@
 """Copies real tries out of the saved runs into the app.  python -m bench.make_examples sealed cadquery hook-15kg/1 lift-300kg/2 ..."""
 import json, shutil, sys
 
+from maker import ask
 from app import about, summary
 from bench.run import HERE, requests
 
@@ -20,7 +21,7 @@ for w in wanted:
             made = HERE / 'work/jobs/results' / which / language / name / seed / label / f
             if made.exists():
                 shutil.copy(made, mine / f)
-        tries.append(dict(summary(r['report']), code=r['code'], files=f'/examples/{name}-{seed}/{len(tries) + 1}/'))
+        tries.append(dict(summary(r['report']), code=ask.program(r['code'], language), files=f'/examples/{name}-{seed}/{len(tries) + 1}/'))
         if r['report']['passed']:
             break
     out.append(dict(id=name, about=about(specs[name]), tries=tries))

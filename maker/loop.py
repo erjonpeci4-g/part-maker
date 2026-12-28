@@ -40,4 +40,4 @@ def one_try(spec, language, seed, number, mode, before, shop, folder):
         messages = ask.repair_question(text, language, code, without_strength(report) if mode == 'shape' else report)
     answer = ask.chat(messages, seed * 1000 + number)
     code = ask.code_in(answer)
-    return dict(number=number, answer=answer, code=code, report=shop.make_and_grade(folder, code, language, spec))
+    return dict(number=number, answer=answer, code=code, report=shop.make_and_grade(folder, ask.program(code, language), language, spec))
