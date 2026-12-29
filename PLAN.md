@@ -92,7 +92,7 @@ What was decided before looking at corrected scores:
 - As an extra, not the main number: the three round kinds run again in CadQuery with the corrected grader, because the loop could never tell the model that its foot was square.
 
 ## More gaps, found by an outside check (29 Dec 2026)
-Another session built 32 wrong parts of its own. 26 passed: square or hollow posts and pegs, a tab off centre or split in two, a wall 6 or 15 mm from its place, cheeks 3 mm short. My "391 of 391" was true only for the mistakes I had thought of. It also found that on a computer screen the 3D view lay over the top controls, so no click reached them.
+A separate check built 32 wrong parts of its own. 26 passed: square or hollow posts and pegs, a tab off centre or split in two, a wall 6 or 15 mm from its place, cheeks 3 mm short. My "391 of 391" was true only for the mistakes I had thought of. It also found that on a computer screen the 3D view lay over the top controls, so no click reached them.
 
 - **New check, `maker/pieces.py`.** Adding one more detail each time would leave the next gap. Instead the free thicknesses and widths are read off the part, the exact shape of the request is built from them, and the whole volume is compared: nothing may be missing, nothing extra.
 - **Rule for the scores, same as before:** every saved part is measured again (practice, sealed, controls, repeat, extra), no model runs again, a false pass becomes a miss.

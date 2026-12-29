@@ -3,7 +3,7 @@ import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).parent
-KEEP = ['start.py', 'app.py', 'README.md', 'EXPLAIN.md', 'PLAN.md', 'SKILLS.md', 'data/requests.json', *(p for d in ('app', 'maker', 'docker', 'bench', 'tests') for p in sorted((HERE / d).rglob('*')))]
+KEEP = ['start.py', 'app.py', 'README.md', 'PLAN.md', 'SKILLS.md', 'data/requests.json', *(p for d in ('app', 'maker', 'docker', 'bench', 'tests') for p in sorted((HERE / d).rglob('*')))]
 
 out = HERE / 'dist/part-maker.zip'
 out.parent.mkdir(exist_ok=True)
