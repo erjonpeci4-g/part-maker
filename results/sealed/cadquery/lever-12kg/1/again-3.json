@@ -1,0 +1,111 @@
+{
+ "number": 3,
+ "answer": "The lever will be 25 mm thick. The arm width will be 15 mm.\n\n```python\n# hub: 30 mm diameter, 25 mm thick, centre at x = 0, y = 0, z = 0\nhub = block(-15, 15, -12.5, 12.5, 0, 25)\n# end: 18 mm diameter, 25 mm thick, centre at x = 90, y = 0, z = 0\nend = block(75, 105, -12.5, 12.5, 0, 25)\n# arm: 15 mm width, 25 mm thick, from x = 0 to x = 90, y = 0, z = 0\narm = block(0, 90, -12.5, 12.5, 0, 25)\nresult = hub.union(end).union(arm)\n# shaft hole: diameter 12, along z, centre at x = 0, y = 0\nresult = result.cut(rod_z(12, 0, 0, -1, 26))\n# end hole: diameter 6, along z, centre at x = 90, y = 0\nresult = result.cut(rod_z(6, 90, 0, -1, 26))\n```",
+ "code": "# hub: 30 mm diameter, 25 mm thick, centre at x = 0, y = 0, z = 0\nhub = block(-15, 15, -12.5, 12.5, 0, 25)\n# end: 18 mm diameter, 25 mm thick, centre at x = 90, y = 0, z = 0\nend = block(75, 105, -12.5, 12.5, 0, 25)\n# arm: 15 mm width, 25 mm thick, from x = 0 to x = 90, y = 0, z = 0\narm = block(0, 90, -12.5, 12.5, 0, 25)\nresult = hub.union(end).union(arm)\n# shaft hole: diameter 12, along z, centre at x = 0, y = 0\nresult = result.cut(rod_z(12, 0, 0, -1, 26))\n# end hole: diameter 6, along z, centre at x = 90, y = 0\nresult = result.cut(rod_z(6, 90, 0, -1, 26))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along x the part covers -15.0 to 105.0, but it must cover -15 to 99",
+     "along y the part covers -12.5 to 12.5, but it must cover -15 to 15"
+    ]
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 193.0 g, but may weigh 29 g at most"
+    ]
+   }
+  },
+  "weight": 192.96,
+  "volume": 71465.7,
+  "box": [
+   [
+    -15.0,
+    105.0
+   ],
+   [
+    -12.5,
+    12.5
+   ],
+   [
+    -0.0,
+    25.0
+   ]
+  ],
+  "seconds": 0.2
+ },
+ "next": [
+  "# hub: 30 mm diameter, 25 mm thick, centre at x = 0, y = 0, z = 0\nhub = block(-15, 15, -12.5, 12.5, 0, 25)\n# end: 18 mm diameter, 25 mm thick, centre at x = 90, y = 0, z = 0\nend = block(75, 105, -12.5, 12.5, 0, 25)\n# arm: 15 mm width, 25 mm thick, from x = 0 to x = 90, y = 0, z = 0\narm = block(0, 90, -12.5, 12.5, 0, 25)\nresult = hub.union(end).union(arm)\n# shaft hole: diameter 12, along z, centre at x = 0, y = 0\nresult = result.cut(rod_z(12, 0, 0, -1, 26))\n# end hole: diameter 6, along z, centre at x = 90, y = 0\nresult = result.cut(rod_z(6, 90, 0, -1, 26))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along x the part covers -15.0 to 105.0, but it must cover -15 to 99",
+      "along y the part covers -12.5 to 12.5, but it must cover -15 to 15"
+     ]
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 193.0 g, but may weigh 29 g at most"
+     ]
+    }
+   },
+   "weight": 192.96,
+   "volume": 71465.7,
+   "box": [
+    [
+     -15.0,
+     105.0
+    ],
+    [
+     -12.5,
+     12.5
+    ],
+    [
+     -0.0,
+     25.0
+    ]
+   ],
+   "seconds": 0.2
+  }
+ ],
+ "seconds": 27.8
+}

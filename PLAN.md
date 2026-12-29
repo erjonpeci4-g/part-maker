@@ -82,6 +82,15 @@ The requests and known-good answers are my own work with help from Claude; no da
 - Second question: loop minus *start over*, and loop minus *no simulation*.
 - Afterwards: passing parts are solved again on a finer mesh, and seed 1 in CadQuery runs a second time to see how far a repeat agrees.
 
+## A fault in the grader, found after the sealed test (29 Dec 2026)
+Looking at a passing post in the app showed a **square** foot, although the request says round. Nothing in the grader measured roundness, and my test with wrong parts had no "square instead of round" case. Hooks, levers and posts ask for round pieces (9 of the 20 sealed requests); no practice kind does, so practice scores are not touched.
+
+What was decided before looking at corrected scores:
+- `maker/roundness.py` measures it. All 18 known-good round parts pass; the wrong case is added to the grader test.
+- Every saved sealed try is measured again. No model runs again, and a false pass becomes a miss. This can only lower the score. A few of those runs had tries left when they stopped, so they might have done better.
+- The programs of all other passing parts were read by hand and match their requests.
+- As an extra, not the main number: the three round kinds run again in CadQuery with the corrected grader, because the loop could never tell the model that its foot was square.
+
 ## Status
 **Done and checked:** container with all four tools; textbook checks (cantilever within 0.1%, plate with a hole within 0.4% on the finest mesh); 30 requests with fitted known-good answers, frozen before any model saw the sealed ones; builder and grader containers with 8 escape tests passing; page looked at on desktop and phone width.
 

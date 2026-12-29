@@ -1,0 +1,39 @@
+{
+ "number": 3,
+ "answer": "Material thicknesses: foot 6 mm, wall 4 mm, shelf 5 mm.\n\n```python\n# foot: 6 mm thick, so z from 0 to 6\nfoot = block(0, 60, -40, 40, 0, 6)\n# wall: 4 mm thick, so x from 56 to 60\nwall = block(56, 60, -40, 40, 0, 70)\n# shelf: 5 mm thick, so z from 70 to 75\nshelf = block(105, 120, -40, 40, 70, 75)\nresult = foot.union(wall).union(shelf)\n# screw holes: diameter 8, along the z axis\nresult = result.cut(rod_z(8, 24, -26, -1, 61))\nresult = result.cut(rod_z(8, 24, 26, -1, 61))\n```",
+ "code": "# foot: 6 mm thick, so z from 0 to 6\nfoot = block(0, 60, -40, 40, 0, 6)\n# wall: 4 mm thick, so x from 56 to 60\nwall = block(56, 60, -40, 40, 0, 70)\n# shelf: 5 mm thick, so z from 70 to 75\nshelf = block(105, 120, -40, 40, 70, 75)\nresult = foot.union(wall).union(shelf)\n# screw holes: diameter 8, along the z axis\nresult = result.cut(rod_z(8, 24, -26, -1, 61))\nresult = result.cut(rod_z(8, 24, 26, -1, 61))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# foot: 6 mm thick, so z from 0 to 6\nfoot = block(0, 60, -40, 40, 0, 6)\n# wall: 4 mm thick, so x from 56 to 60\nwall = block(56, 60, -40, 40, 0, 70)\n# shelf: 5 mm thick, so z from 70 to 75\nshelf = block(105, 120, -40, 40, 70, 75)\nresult = foot.union(wall).union(shelf)\n# screw holes: diameter 8, along the z axis\nresult = result.cut(rod_z(8, 24, -26, -1, 61))\nresult = result.cut(rod_z(8, 24, 26, -1, 61))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 27.3
+}

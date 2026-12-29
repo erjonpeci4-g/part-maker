@@ -1,0 +1,39 @@
+{
+ "number": 1,
+ "answer": "Base plate thickness: 6 mm, tab width: 10 mm, tab thickness: 4 mm.\n\n```python\n# base plate: 6 mm thick, so z from 0 to 6\nbase_plate = block(-45, 45, -30, 30, 0, 6)\n# upright tab: 10 mm wide and 4 mm thick, so x from -5 to 5 and y from -2 to 2\ntab = block(-5, 5, -2, 2, 6, 66)\nresult = base_plate.union(tab)\n# bolt holes along z, through the base plate\nresult = result.cut(rod_z(7, -35, -20, 0, 6))\nresult = result.cut(rod_z(7, -35, 20, 0, 6))\nresult = result.cut(rod_z(7, 35, -20, 0, 6))\nresult = result.cut(rod_z(7, 35, 20, 0, 6))\n# lifting hole along y, through the whole part\nresult = result.cut(rod_y(14, 0, 43, -46, 46))\n```",
+ "code": "# base plate: 6 mm thick, so z from 0 to 6\nbase_plate = block(-45, 45, -30, 30, 0, 6)\n# upright tab: 10 mm wide and 4 mm thick, so x from -5 to 5 and y from -2 to 2\ntab = block(-5, 5, -2, 2, 6, 66)\nresult = base_plate.union(tab)\n# bolt holes along z, through the base plate\nresult = result.cut(rod_z(7, -35, -20, 0, 6))\nresult = result.cut(rod_z(7, -35, 20, 0, 6))\nresult = result.cut(rod_z(7, 35, -20, 0, 6))\nresult = result.cut(rod_z(7, 35, 20, 0, 6))\n# lifting hole along y, through the whole part\nresult = result.cut(rod_y(14, 0, 43, -46, 46))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# base plate: 6 mm thick, so z from 0 to 6\nbase_plate = block(-45, 45, -30, 30, 0, 6)\n# upright tab: 10 mm wide and 4 mm thick, so x from -5 to 5 and y from -2 to 2\ntab = block(-5, 5, -2, 2, 6, 66)\nresult = base_plate.union(tab)\n# bolt holes along z, through the base plate\nresult = result.cut(rod_z(7, -35, -20, 0, 6))\nresult = result.cut(rod_z(7, -35, 20, 0, 6))\nresult = result.cut(rod_z(7, 35, -20, 0, 6))\nresult = result.cut(rod_z(7, 35, 20, 0, 6))\n# lifting hole along y, through the whole part\nresult = result.cut(rod_y(14, 0, 43, -46, 46))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 32.3
+}

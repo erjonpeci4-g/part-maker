@@ -1,0 +1,153 @@
+{
+ "number": 3,
+ "answer": "Hub thickness: 10 mm  \nArm thickness: 10 mm  \nEnd thickness: 10 mm  \n\n```python\n# hub: outer diameter 36, centre at x = 0, y = 0, standing on z = 0\nhub = rod_z(36, 0, 0, 0, 10)\n# end: outer diameter 22, centre at x = 120, y = 0, standing on z = 0\nend = rod_z(22, 120, 0, 0, 10)\n# arm: from hub to end, along x, z = 0\narm = block(0, 120, -10, 10, 0, 10)\n# shaft hole: diameter 16, along the z axis, centre at x = 0, y = 0\nshaft_hole = rod_z(16, 0, 0, -1, 11)\n# end hole: diameter 8, along the z axis, centre at x = 120, y = 0\nend_hole = rod_z(8, 120, 0, -1, 11)\nresult = hub.union(end).union(arm).cut(shaft_hole).cut(end_hole)\n```\n\n- Hub starts at z = 0, ends at z = 10\n- End starts at z = 0, ends at z = 10\n- Arm starts at x = 0, ends at x = 120, z = 0 to 10",
+ "code": "# hub: outer diameter 36, centre at x = 0, y = 0, standing on z = 0\nhub = rod_z(36, 0, 0, 0, 10)\n# end: outer diameter 22, centre at x = 120, y = 0, standing on z = 0\nend = rod_z(22, 120, 0, 0, 10)\n# arm: from hub to end, along x, z = 0\narm = block(0, 120, -10, 10, 0, 10)\n# shaft hole: diameter 16, along the z axis, centre at x = 0, y = 0\nshaft_hole = rod_z(16, 0, 0, -1, 11)\n# end hole: diameter 8, along the z axis, centre at x = 120, y = 0\nend_hole = rod_z(8, 120, 0, -1, 11)\nresult = hub.union(end).union(arm).cut(shaft_hole).cut(end_hole)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 237.2 g, but may weigh 230 g at most"
+    ]
+   },
+   "strength": {
+    "ok": true,
+    "problems": []
+   },
+   "stiffness": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 237.25,
+  "volume": 30222.7,
+  "box": [
+   [
+    -18.0,
+    131.0
+   ],
+   [
+    -18.0,
+    18.0
+   ],
+   [
+    -0.01,
+    10.01
+   ]
+  ],
+  "sim": {
+   "stress": 54.26321596257499,
+   "at": [
+    17.2,
+    10.0,
+    7.1
+   ],
+   "raw_peak": 54.26321596257499,
+   "bend": 0.11535203337557753,
+   "nodes": 4015,
+   "elements": 2057,
+   "size": 5.9455064566218505,
+   "force_error": 5.684341886080802e-14,
+   "allowed": 117.5,
+   "factor": 4.330742213326944
+  },
+  "seconds": 3.3
+ },
+ "next": [
+  "# hub: outer diameter 36, centre at x = 0, y = 0, standing on z = 0\nhub = rod_z(36, 0, 0, 0, 10)\n# end: outer diameter 22, centre at x = 120, y = 0, standing on z = 0\nend = rod_z(22, 120, 0, 0, 10)\n# arm: from hub to end, along x, z = 0\narm = block(0, 120, -10, 10, 0, 10)\n# shaft hole: diameter 16, along the z axis, centre at x = 0, y = 0\nshaft_hole = rod_z(16, 0, 0, -1, 11)\n# end hole: diameter 8, along the z axis, centre at x = 120, y = 0\nend_hole = rod_z(8, 120, 0, -1, 11)\nresult = hub.union(end).union(arm).cut(shaft_hole).cut(end_hole)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 237.2 g, but may weigh 230 g at most"
+     ]
+    },
+    "strength": {
+     "ok": true,
+     "problems": []
+    },
+    "stiffness": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 237.25,
+   "volume": 30222.7,
+   "box": [
+    [
+     -18.0,
+     131.0
+    ],
+    [
+     -18.0,
+     18.0
+    ],
+    [
+     -0.01,
+     10.01
+    ]
+   ],
+   "sim": {
+    "stress": 54.26321596257499,
+    "at": [
+     17.2,
+     10.0,
+     7.1
+    ],
+    "raw_peak": 54.26321596257499,
+    "bend": 0.11535203337557753,
+    "nodes": 4015,
+    "elements": 2057,
+    "size": 5.9455064566218505,
+    "force_error": 5.684341886080802e-14,
+    "allowed": 117.5,
+    "factor": 4.330742213326944
+   },
+   "seconds": 3.3
+  }
+ ],
+ "seconds": 41.4
+}

@@ -1,0 +1,31 @@
+{
+ "number": 1,
+ "answer": "Wall plate thickness: 6 mm  \nPeg diameter: 12 mm  \n\n```python\n# wall plate: 6 mm thick, so x from 0 to 6\nwall_plate = block(0, 6, -25, 25, -45, 45)\n# peg: 12 mm diameter, so x from 6 to 60\npeg = block(6, 60, -25, 25, 0, 0)\nresult = wall_plate.union(peg)\n# screw hole along x through the peg, cut through the whole part\nresult = result.cut(rod_x(5, 0, -36, -31, 61))\nresult = result.cut(rod_x(5, 0, 36, -31, 61))\n```",
+ "code": "# wall plate: 6 mm thick, so x from 0 to 6\nwall_plate = block(0, 6, -25, 25, -45, 45)\n# peg: 12 mm diameter, so x from 6 to 60\npeg = block(6, 60, -25, 25, 0, 0)\nresult = wall_plate.union(peg)\n# screw hole along x through the peg, cut through the whole part\nresult = result.cut(rod_x(5, 0, -36, -31, 61))\nresult = result.cut(rod_x(5, 0, 36, -31, 61))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": false,
+    "problems": [
+     "ValueError: block(6, 60, -25, 25, 0, 0) has no thickness along z: z0 = 0 and z1 = 0, but z1 must be larger than z0 (line 6)"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# wall plate: 6 mm thick, so x from 0 to 6\nwall_plate = block(0, 6, -25, 25, -45, 45)\n# peg: 12 mm diameter, so x from 6 to 60\npeg = block(6, 60, -25, 25, 0, 0)\nresult = wall_plate.union(peg)\n# screw hole along x through the peg, cut through the whole part\nresult = result.cut(rod_x(5, 0, -36, -31, 61))\nresult = result.cut(rod_x(5, 0, 36, -31, 61))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": false,
+     "problems": [
+      "ValueError: block(6, 60, -25, 25, 0, 0) has no thickness along z: z0 = 0 and z1 = 0, but z1 must be larger than z0 (line 6)"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 18.2
+}

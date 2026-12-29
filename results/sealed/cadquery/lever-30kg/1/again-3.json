@@ -1,0 +1,31 @@
+{
+ "number": 3,
+ "answer": "The lever will be 25 mm thick. The arm width will be 20 mm.\n\n```python\n# Hub: 36 mm outer diameter, 25 mm thick\nhub = block(-18, 18, -25, 25, 0, 0)\n# End: 22 mm outer diameter, 25 mm thick\nend = block(98, 122, -25, 25, 0, 0)\n# Arm: 20 mm width, 25 mm thick\narm = block(18, 98, -25, 25, 0, 0)\nresult = hub.union(end).union(arm)\n\n# Shaft hole: diameter 16, along the z axis, centre at x = 0, y = 0\nresult = result.cut(rod_z(16, 0, 0, -25, 25))\n# End hole: diameter 8, along the z axis, centre at x = 120, y = 0\nresult = result.cut(rod_z(8, 120, 0, -25, 25))\n```\n\nThe finished part is in the variable `result`.",
+ "code": "# Hub: 36 mm outer diameter, 25 mm thick\nhub = block(-18, 18, -25, 25, 0, 0)\n# End: 22 mm outer diameter, 25 mm thick\nend = block(98, 122, -25, 25, 0, 0)\n# Arm: 20 mm width, 25 mm thick\narm = block(18, 98, -25, 25, 0, 0)\nresult = hub.union(end).union(arm)\n\n# Shaft hole: diameter 16, along the z axis, centre at x = 0, y = 0\nresult = result.cut(rod_z(16, 0, 0, -25, 25))\n# End hole: diameter 8, along the z axis, centre at x = 120, y = 0\nresult = result.cut(rod_z(8, 120, 0, -25, 25))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": false,
+    "problems": [
+     "ValueError: block(-18, 18, -25, 25, 0, 0) has no thickness along z: z0 = 0 and z1 = 0, but z1 must be larger than z0 (line 6)"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# Hub: 36 mm outer diameter, 25 mm thick\nhub = block(-18, 18, -25, 25, 0, 0)\n# End: 22 mm outer diameter, 25 mm thick\nend = block(98, 122, -25, 25, 0, 0)\n# Arm: 20 mm width, 25 mm thick\narm = block(18, 98, -25, 25, 0, 0)\nresult = hub.union(end).union(arm)\n\n# Shaft hole: diameter 16, along the z axis, centre at x = 0, y = 0\nresult = result.cut(rod_z(16, 0, 0, -25, 25))\n# End hole: diameter 8, along the z axis, centre at x = 120, y = 0\nresult = result.cut(rod_z(8, 120, 0, -25, 25))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": false,
+     "problems": [
+      "ValueError: block(-18, 18, -25, 25, 0, 0) has no thickness along z: z0 = 0 and z1 = 0, but z1 must be larger than z0 (line 6)"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 24.7
+}

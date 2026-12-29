@@ -1,0 +1,39 @@
+{
+ "number": 1,
+ "answer": "Change the thickness of the wall to 5 mm, so x from 35 to 40. The part must be one connected body.\n\n```python\n# foot: 3 mm thick, so z from 0 to 3\nfoot = block(0, 40, -25, 25, 0, 3)\n# upright wall: 5 mm thick, so x from 35 to 40\nwall = block(35, 40, -25, 25, 0, 40)\n# raised shelf: 3 mm thick, so z from 37 to 40\nshelf = block(41, 90, -25, 25, 37, 40)\nresult = foot.union(wall).union(shelf)\n# screw hole along z through the foot, cut from below to above\nresult = result.cut(rod_z(5, 16, -15, -1, 31))\n# screw hole along z through the foot, cut from below to above\nresult = result.cut(rod_z(5, 16, 15, -1, 31))\n```",
+ "code": "# foot: 3 mm thick, so z from 0 to 3\nfoot = block(0, 40, -25, 25, 0, 3)\n# upright wall: 5 mm thick, so x from 35 to 40\nwall = block(35, 40, -25, 25, 0, 40)\n# raised shelf: 3 mm thick, so z from 37 to 40\nshelf = block(41, 90, -25, 25, 37, 40)\nresult = foot.union(wall).union(shelf)\n# screw hole along z through the foot, cut from below to above\nresult = result.cut(rod_z(5, 16, -15, -1, 31))\n# screw hole along z through the foot, cut from below to above\nresult = result.cut(rod_z(5, 16, 15, -1, 31))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# foot: 3 mm thick, so z from 0 to 3\nfoot = block(0, 40, -25, 25, 0, 3)\n# upright wall: 5 mm thick, so x from 35 to 40\nwall = block(35, 40, -25, 25, 0, 40)\n# raised shelf: 3 mm thick, so z from 37 to 40\nshelf = block(41, 90, -25, 25, 37, 40)\nresult = foot.union(wall).union(shelf)\n# screw hole along z through the foot, cut from below to above\nresult = result.cut(rod_z(5, 16, -15, -1, 31))\n# screw hole along z through the foot, cut from below to above\nresult = result.cut(rod_z(5, 16, 15, -1, 31))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 24.7
+}

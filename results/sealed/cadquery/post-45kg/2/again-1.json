@@ -1,0 +1,105 @@
+{
+ "number": 1,
+ "answer": "The post will have a diameter of 40 mm and a foot thickness of 10 mm.\n\n```python\n# Foot with thickness 10 mm, so z from 0 to 10\nfoot = block(-60, 60, -60, 60, 0, 10)\n# Post with diameter 40 mm, so x from -20 to 20\npost = rod_y(40, 0, 0, -20, 20)\nresult = foot.union(post)\n# Screw holes\nresult = result.cut(rod_z(9, -34, -34, -1, 21))\nresult = result.cut(rod_z(9, -34, 34, -1, 21))\nresult = result.cut(rod_z(9, 34, -34, -1, 21))\nresult = result.cut(rod_z(9, 34, 34, -1, 21))\n```",
+ "code": "# Foot with thickness 10 mm, so z from 0 to 10\nfoot = block(-60, 60, -60, 60, 0, 10)\n# Post with diameter 40 mm, so x from -20 to 20\npost = rod_y(40, 0, 0, -20, 20)\nresult = foot.union(post)\n# Screw holes\nresult = result.cut(rod_z(9, -34, -34, -1, 21))\nresult = result.cut(rod_z(9, -34, 34, -1, 21))\nresult = result.cut(rod_z(9, 34, -34, -1, 21))\nresult = result.cut(rod_z(9, 34, 34, -1, 21))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along z the part covers -20.0 to 20.0, but it must cover 0 to 150"
+    ]
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 1411.32,
+  "volume": 176415.0,
+  "box": [
+   [
+    -60.0,
+    60.0
+   ],
+   [
+    -60.0,
+    60.0
+   ],
+   [
+    -20.0,
+    20.01
+   ]
+  ],
+  "seconds": 0.2
+ },
+ "next": [
+  "# Foot with thickness 10 mm, so z from 0 to 10\nfoot = block(-60, 60, -60, 60, 0, 10)\n# Post with diameter 40 mm, so x from -20 to 20\npost = rod_y(40, 0, 0, -20, 20)\nresult = foot.union(post)\n# Screw holes\nresult = result.cut(rod_z(9, -34, -34, -1, 21))\nresult = result.cut(rod_z(9, -34, 34, -1, 21))\nresult = result.cut(rod_z(9, 34, -34, -1, 21))\nresult = result.cut(rod_z(9, 34, 34, -1, 21))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along z the part covers -20.0 to 20.0, but it must cover 0 to 150"
+     ]
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 1411.32,
+   "volume": 176415.0,
+   "box": [
+    [
+     -60.0,
+     60.0
+    ],
+    [
+     -60.0,
+     60.0
+    ],
+    [
+     -20.0,
+     20.01
+    ]
+   ],
+   "seconds": 0.2
+  }
+ ],
+ "seconds": 31.1
+}

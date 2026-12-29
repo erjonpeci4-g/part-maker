@@ -1,0 +1,39 @@
+{
+ "number": 1,
+ "answer": "**Thicknesses chosen:**\n- Feet: 4 mm\n- Walls: 4 mm\n- Top: 2 mm\n\n```python\n# feet: 4 mm thick, so x from -42 to -38 and x from 38 to 42\nleft_foot = block(-42, -38, -15, 15, 0, 4)\nright_foot = block(38, 42, -15, 15, 0, 4)\n# walls: 4 mm thick, so x from -38 to -14 and x from 14 to 38\nleft_wall = block(-38, -14, -15, 15, 0, 22)\nright_wall = block(14, 38, -15, 15, 0, 22)\n# top: 2 mm thick, so x from -14 to 14\ntop = block(-14, 14, -15, 15, 34, 36)\n# tunnel for the pipe\ntunnel = block(-14, 14, -15, 15, 0, 22)\n# screw holes\nscrew_hole_left = rod_z(5, -34, 0, -1, 38)\nscrew_hole_right = rod_z(5, 34, 0, -1, 38)\nresult = left_foot.union(right_foot).union(left_wall).union(right_wall).union(top).cut(tunnel).cut(screw_hole_left).cut(screw_hole_right)\n```\n\n**Explanation:**\n- The feet are 4 mm thick and span from x = -42 to -38 and x = 38 to 42.\n- The walls are 4 mm thick and span from x = -38 to -14 and x = 14 to 38.\n- The top is 2 mm thick and spans from x = -14 to 14.\n- The tunnel for the pipe is an empty space from x = -14 to 14, y = -15 to 15, and z = 0 to 22.\n- Two screw holes of diameter 5 mm are along the z-axis at x = -34 and x = 34, y = 0.",
+ "code": "# feet: 4 mm thick, so x from -42 to -38 and x from 38 to 42\nleft_foot = block(-42, -38, -15, 15, 0, 4)\nright_foot = block(38, 42, -15, 15, 0, 4)\n# walls: 4 mm thick, so x from -38 to -14 and x from 14 to 38\nleft_wall = block(-38, -14, -15, 15, 0, 22)\nright_wall = block(14, 38, -15, 15, 0, 22)\n# top: 2 mm thick, so x from -14 to 14\ntop = block(-14, 14, -15, 15, 34, 36)\n# tunnel for the pipe\ntunnel = block(-14, 14, -15, 15, 0, 22)\n# screw holes\nscrew_hole_left = rod_z(5, -34, 0, -1, 38)\nscrew_hole_right = rod_z(5, 34, 0, -1, 38)\nresult = left_foot.union(right_foot).union(left_wall).union(right_wall).union(top).cut(tunnel).cut(screw_hole_left).cut(screw_hole_right)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 3 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# feet: 4 mm thick, so x from -42 to -38 and x from 38 to 42\nleft_foot = block(-42, -38, -15, 15, 0, 4)\nright_foot = block(38, 42, -15, 15, 0, 4)\n# walls: 4 mm thick, so x from -38 to -14 and x from 14 to 38\nleft_wall = block(-38, -14, -15, 15, 0, 22)\nright_wall = block(14, 38, -15, 15, 0, 22)\n# top: 2 mm thick, so x from -14 to 14\ntop = block(-14, 14, -15, 15, 34, 36)\n# tunnel for the pipe\ntunnel = block(-14, 14, -15, 15, 0, 22)\n# screw holes\nscrew_hole_left = rod_z(5, -34, 0, -1, 38)\nscrew_hole_right = rod_z(5, 34, 0, -1, 38)\nresult = left_foot.union(right_foot).union(left_wall).union(right_wall).union(top).cut(tunnel).cut(screw_hole_left).cut(screw_hole_right)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 3 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 44.9
+}

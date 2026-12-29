@@ -1,0 +1,109 @@
+{
+ "number": 1,
+ "answer": "Base plate thickness: 10 mm\n\n```python\n# base plate: x from -45 to 45, y from -17 to 17, z from 0 to 10\nbase_plate = block(-45, 45, -17, 17, 0, 10)\n\n# upright cheek 1: x from -10 to 10, y from -17 to -8, z from 0 to 50\nupright_cheek1 = block(-10, 10, -17, -8, 0, 50)\n\n# upright cheek 2: x from -10 to 10, y from 8 to 17, z from 0 to 50\nupright_cheek2 = block(-10, 10, 8, 17, 0, 50)\n\n# screw hole 1: diameter 7, along the z axis, centre at x = -34, y = 0\nscrew_hole1 = rod_z(7, -34, 0, -1, 26)\n\n# screw hole 2: diameter 7, along the z axis, centre at x = 34, y = 0\nscrew_hole2 = rod_z(7, 34, 0, -1, 26)\n\n# pin hole: diameter 8, along the y axis, centre at x = 0, z = 38\npin_hole = rod_y(8, 0, 38, -1, 26)\n\n# slot: x from -45 to 45, y from -8 to 8, z from 14 to 50\nslot = block(-45, 45, -8, 8, 14, 50)\n\nresult = base_plate.union(upright_cheek1).union(upright_cheek2).cut(screw_hole1).cut(screw_hole2).cut(pin_hole).cut(slot)\n```",
+ "code": "# base plate: x from -45 to 45, y from -17 to 17, z from 0 to 10\nbase_plate = block(-45, 45, -17, 17, 0, 10)\n\n# upright cheek 1: x from -10 to 10, y from -17 to -8, z from 0 to 50\nupright_cheek1 = block(-10, 10, -17, -8, 0, 50)\n\n# upright cheek 2: x from -10 to 10, y from 8 to 17, z from 0 to 50\nupright_cheek2 = block(-10, 10, 8, 17, 0, 50)\n\n# screw hole 1: diameter 7, along the z axis, centre at x = -34, y = 0\nscrew_hole1 = rod_z(7, -34, 0, -1, 26)\n\n# screw hole 2: diameter 7, along the z axis, centre at x = 34, y = 0\nscrew_hole2 = rod_z(7, 34, 0, -1, 26)\n\n# pin hole: diameter 8, along the y axis, centre at x = 0, z = 38\npin_hole = rod_y(8, 0, 38, -1, 26)\n\n# slot: x from -45 to 45, y from -8 to 8, z from 14 to 50\nslot = block(-45, 45, -8, 8, 14, 50)\n\nresult = base_plate.union(upright_cheek1).union(upright_cheek2).cut(screw_hole1).cut(screw_hole2).cut(pin_hole).cut(slot)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the pin hole (diameter 8, along y, at x = 0, z = 38) is missing or blocked"
+    ]
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 118.2 g, but may weigh 69 g at most"
+    ]
+   }
+  },
+  "weight": 118.2,
+  "volume": 43777.9,
+  "box": [
+   [
+    -45.0,
+    45.0
+   ],
+   [
+    -17.0,
+    17.0
+   ],
+   [
+    -0.0,
+    50.0
+   ]
+  ],
+  "seconds": 0.4
+ },
+ "next": [
+  "# base plate: x from -45 to 45, y from -17 to 17, z from 0 to 10\nbase_plate = block(-45, 45, -17, 17, 0, 10)\n\n# upright cheek 1: x from -10 to 10, y from -17 to -8, z from 0 to 50\nupright_cheek1 = block(-10, 10, -17, -8, 0, 50)\n\n# upright cheek 2: x from -10 to 10, y from 8 to 17, z from 0 to 50\nupright_cheek2 = block(-10, 10, 8, 17, 0, 50)\n\n# screw hole 1: diameter 7, along the z axis, centre at x = -34, y = 0\nscrew_hole1 = rod_z(7, -34, 0, -1, 26)\n\n# screw hole 2: diameter 7, along the z axis, centre at x = 34, y = 0\nscrew_hole2 = rod_z(7, 34, 0, -1, 26)\n\n# pin hole: diameter 8, along the y axis, centre at x = 0, z = 38\npin_hole = rod_y(8, 0, 38, -1, 26)\n\n# slot: x from -45 to 45, y from -8 to 8, z from 14 to 50\nslot = block(-45, 45, -8, 8, 14, 50)\n\nresult = base_plate.union(upright_cheek1).union(upright_cheek2).cut(screw_hole1).cut(screw_hole2).cut(pin_hole).cut(slot)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the pin hole (diameter 8, along y, at x = 0, z = 38) is missing or blocked"
+     ]
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 118.2 g, but may weigh 69 g at most"
+     ]
+    }
+   },
+   "weight": 118.2,
+   "volume": 43777.9,
+   "box": [
+    [
+     -45.0,
+     45.0
+    ],
+    [
+     -17.0,
+     17.0
+    ],
+    [
+     -0.0,
+     50.0
+    ]
+   ],
+   "seconds": 0.4
+  }
+ ],
+ "seconds": 42.8
+}

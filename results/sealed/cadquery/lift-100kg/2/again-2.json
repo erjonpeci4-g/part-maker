@@ -1,0 +1,153 @@
+{
+ "number": 2,
+ "answer": "**Base plate thickness: 3 mm**  \n**Upright tab width along x: 20 mm**  \n**Upright tab thickness along y: 10 mm**\n\n```python\n# Base plate\nbase_plate = block(-45, 45, -30, 30, 0, 3)\n\n# Upright tab\nupright_tab = block(-10, 10, -30, 30, 0, 60)\n\n# Bolt holes\nbolt_hole1 = rod_z(7, -35, -20, 0, 3)\nbolt_hole2 = rod_z(7, -35, 20, 0, 3)\nbolt_hole3 = rod_z(7, 35, -20, 0, 3)\nbolt_hole4 = rod_z(7, 35, 20, 0, 3)\n\n# Lifting hole\nlifting_hole = rod_y(14, 0, 43, -30, 30)\n\n# Combine all pieces\nresult = base_plate.union(upright_tab).cut(bolt_hole1).cut(bolt_hole2).cut(bolt_hole3).cut(bolt_hole4).cut(lifting_hole)\n```\n\n**Explanation:**\n- The base plate is a block from -45 to 45 in x, -30 to 30 in y, and 0 to 3 in z.\n- The upright tab is a block from -10 to 10 in x, -30 to 30 in y, and 0 to 60 in z.\n- Four bolt holes are cut along the z-axis at the specified coordinates.\n- A lifting hole is cut along the y-axis at the specified coordinates.",
+ "code": "# Base plate\nbase_plate = block(-45, 45, -30, 30, 0, 3)\n\n# Upright tab\nupright_tab = block(-10, 10, -30, 30, 0, 60)\n\n# Bolt holes\nbolt_hole1 = rod_z(7, -35, -20, 0, 3)\nbolt_hole2 = rod_z(7, -35, 20, 0, 3)\nbolt_hole3 = rod_z(7, 35, -20, 0, 3)\nbolt_hole4 = rod_z(7, 35, 20, 0, 3)\n\n# Lifting hole\nlifting_hole = rod_y(14, 0, 43, -30, 30)\n\n# Combine all pieces\nresult = base_plate.union(upright_tab).cut(bolt_hole1).cut(bolt_hole2).cut(bolt_hole3).cut(bolt_hole4).cut(lifting_hole)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 202.2 g, but may weigh 130 g at most"
+    ]
+   },
+   "strength": {
+    "ok": true,
+    "problems": []
+   },
+   "stiffness": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 202.24,
+  "volume": 74901.9,
+  "box": [
+   [
+    -45.0,
+    45.0
+   ],
+   [
+    -30.0,
+    30.0
+   ],
+   [
+    -0.0,
+    60.0
+   ]
+  ],
+  "sim": {
+   "stress": 68.09117566660898,
+   "at": [
+    -28.3,
+    19.7,
+    3.0
+   ],
+   "raw_peak": 89.26726829316026,
+   "bend": 0.04990200101911117,
+   "nodes": 11512,
+   "elements": 5916,
+   "size": 6.483026436514044,
+   "force_error": 7.958078640513122e-13,
+   "allowed": 80.0,
+   "factor": 3.5246858003318757
+  },
+  "seconds": 12.1
+ },
+ "next": [
+  "# Base plate\nbase_plate = block(-45, 45, -30, 30, 0, 3)\n\n# Upright tab\nupright_tab = block(-10, 10, -30, 30, 0, 60)\n\n# Bolt holes\nbolt_hole1 = rod_z(7, -35, -20, 0, 3)\nbolt_hole2 = rod_z(7, -35, 20, 0, 3)\nbolt_hole3 = rod_z(7, 35, -20, 0, 3)\nbolt_hole4 = rod_z(7, 35, 20, 0, 3)\n\n# Lifting hole\nlifting_hole = rod_y(14, 0, 43, -30, 30)\n\n# Combine all pieces\nresult = base_plate.union(upright_tab).cut(bolt_hole1).cut(bolt_hole2).cut(bolt_hole3).cut(bolt_hole4).cut(lifting_hole)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 202.2 g, but may weigh 130 g at most"
+     ]
+    },
+    "strength": {
+     "ok": true,
+     "problems": []
+    },
+    "stiffness": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 202.24,
+   "volume": 74901.9,
+   "box": [
+    [
+     -45.0,
+     45.0
+    ],
+    [
+     -30.0,
+     30.0
+    ],
+    [
+     -0.0,
+     60.0
+    ]
+   ],
+   "sim": {
+    "stress": 68.09117566660898,
+    "at": [
+     -28.3,
+     19.7,
+     3.0
+    ],
+    "raw_peak": 89.26726829316026,
+    "bend": 0.04990200101911117,
+    "nodes": 11512,
+    "elements": 5916,
+    "size": 6.483026436514044,
+    "force_error": 7.958078640513122e-13,
+    "allowed": 80.0,
+    "factor": 3.5246858003318757
+   },
+   "seconds": 12.1
+  }
+ ],
+ "seconds": 50.4
+}

@@ -1,0 +1,31 @@
+{
+ "number": 2,
+ "answer": "The wall plate should be 10 mm thick, and the peg should be 10 mm in diameter.\n\n```python\n# wall plate: 10 mm thick, so x from -5 to 5\nwall = block(-5, 5, -25, 25, -45, 45)\n# peg: 10 mm diameter, so x from 50 to 60\npeg = block(50, 60, -5, 5, 0, 0)\nresult = wall.union(peg)\n# screw hole: diameter 5, along the x axis, centre at y = 0, z = -36\nresult = result.cut(rod_x(5, 0, -36, -1, 51))\n# screw hole: diameter 5, along the x axis, centre at y = 0, z = 36\nresult = result.cut(rod_x(5, 0, 36, -1, 51))\n```\n\nThe wall plate starts at x = -5 and ends at x = 5, the peg starts at x = 50 and ends at x = 60, the screw holes start at x = -1 and end at x = 51.",
+ "code": "# wall plate: 10 mm thick, so x from -5 to 5\nwall = block(-5, 5, -25, 25, -45, 45)\n# peg: 10 mm diameter, so x from 50 to 60\npeg = block(50, 60, -5, 5, 0, 0)\nresult = wall.union(peg)\n# screw hole: diameter 5, along the x axis, centre at y = 0, z = -36\nresult = result.cut(rod_x(5, 0, -36, -1, 51))\n# screw hole: diameter 5, along the x axis, centre at y = 0, z = 36\nresult = result.cut(rod_x(5, 0, 36, -1, 51))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": false,
+    "problems": [
+     "ValueError: block(50, 60, -5, 5, 0, 0) has no thickness along z: z0 = 0 and z1 = 0, but z1 must be larger than z0 (line 6)"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# wall plate: 10 mm thick, so x from -5 to 5\nwall = block(-5, 5, -25, 25, -45, 45)\n# peg: 10 mm diameter, so x from 50 to 60\npeg = block(50, 60, -5, 5, 0, 0)\nresult = wall.union(peg)\n# screw hole: diameter 5, along the x axis, centre at y = 0, z = -36\nresult = result.cut(rod_x(5, 0, -36, -1, 51))\n# screw hole: diameter 5, along the x axis, centre at y = 0, z = 36\nresult = result.cut(rod_x(5, 0, 36, -1, 51))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": false,
+     "problems": [
+      "ValueError: block(50, 60, -5, 5, 0, 0) has no thickness along z: z0 = 0 and z1 = 0, but z1 must be larger than z0 (line 6)"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 34.6
+}

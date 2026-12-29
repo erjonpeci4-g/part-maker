@@ -1,0 +1,107 @@
+{
+ "number": 3,
+ "answer": "The wall plate has a thickness of 5 mm, and the peg has a diameter of 10 mm.\n\n```python\n# wall plate: 5 mm thick, so x from 0 to 5\nplate = block(0, 5, -25, 25, -45, 45)\n# peg: 10 mm diameter, so radius 5 mm, from x = 0 to x = 60\npeg = rod_x(10, 0, 0, 0, 60)\nresult = plate.union(peg)\n# screw hole along x through the plate\nresult = result.cut(rod_x(5, 0, -36, -1, 4))\nresult = result.cut(rod_x(5, 0, 36, -1, 4))\n```",
+ "code": "# wall plate: 5 mm thick, so x from 0 to 5\nplate = block(0, 5, -25, 25, -45, 45)\n# peg: 10 mm diameter, so radius 5 mm, from x = 0 to x = 60\npeg = rod_x(10, 0, 0, 0, 60)\nresult = plate.union(peg)\n# screw hole along x through the plate\nresult = result.cut(rod_x(5, 0, -36, -1, 4))\nresult = result.cut(rod_x(5, 0, 36, -1, 4))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the screw hole (diameter 5, along x, at y = 0, z = -36) is missing or blocked",
+     "the screw hole (diameter 5, along x, at y = 0, z = 36) is missing or blocked"
+    ]
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 33.06,
+  "volume": 26662.6,
+  "box": [
+   [
+    -0.0,
+    60.0
+   ],
+   [
+    -25.0,
+    25.0
+   ],
+   [
+    -45.0,
+    45.0
+   ]
+  ],
+  "seconds": 0.3
+ },
+ "next": [
+  "# wall plate: 5 mm thick, so x from 0 to 5\nplate = block(0, 5, -25, 25, -45, 45)\n# peg: 10 mm diameter, so radius 5 mm, from x = 0 to x = 60\npeg = rod_x(10, 0, 0, 0, 60)\nresult = plate.union(peg)\n# screw hole along x through the plate\nresult = result.cut(rod_x(5, 0, -36, -1, 4))\nresult = result.cut(rod_x(5, 0, 36, -1, 4))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the screw hole (diameter 5, along x, at y = 0, z = -36) is missing or blocked",
+      "the screw hole (diameter 5, along x, at y = 0, z = 36) is missing or blocked"
+     ]
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 33.06,
+   "volume": 26662.6,
+   "box": [
+    [
+     -0.0,
+     60.0
+    ],
+    [
+     -25.0,
+     25.0
+    ],
+    [
+     -45.0,
+     45.0
+    ]
+   ],
+   "seconds": 0.3
+  }
+ ],
+ "seconds": 27.6
+}

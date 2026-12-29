@@ -1,0 +1,149 @@
+{
+ "number": 3,
+ "answer": "Base plate thickness 10 mm, tab width 30 mm, tab thickness 5 mm.\n\n```python\n# base plate: 10 mm thick, so z from 0 to 10\nbase_plate = block(-55, 55, -35, 35, 0, 10)\n# upright tab: 30 mm wide along x, 5 mm thick along y, so x from -15 to 15, y from -5 to 5\ntab = block(-15, 15, -5, 5, 10, 70)\nresult = base_plate.union(tab)\n# bolt holes: diameter 9, along the z axis\nhole1 = rod_z(9, -43, -24, -1, 26)\nhole2 = rod_z(9, -43, 24, -1, 26)\nhole3 = rod_z(9, 43, -24, -1, 26)\nhole4 = rod_z(9, 43, 24, -1, 26)\nresult = result.cut(hole1).cut(hole2).cut(hole3).cut(hole4)\n# lifting hole: diameter 16, along the y axis\nlifting_hole = rod_y(16, 0, 50, -26, 26)\nresult = result.cut(lifting_hole)\n```",
+ "code": "# base plate: 10 mm thick, so z from 0 to 10\nbase_plate = block(-55, 55, -35, 35, 0, 10)\n# upright tab: 30 mm wide along x, 5 mm thick along y, so x from -15 to 15, y from -5 to 5\ntab = block(-15, 15, -5, 5, 10, 70)\nresult = base_plate.union(tab)\n# bolt holes: diameter 9, along the z axis\nhole1 = rod_z(9, -43, -24, -1, 26)\nhole2 = rod_z(9, -43, 24, -1, 26)\nhole3 = rod_z(9, 43, -24, -1, 26)\nhole4 = rod_z(9, 43, 24, -1, 26)\nresult = result.cut(hole1).cut(hole2).cut(hole3).cut(hole4)\n# lifting hole: diameter 16, along the y axis\nlifting_hole = rod_y(16, 0, 50, -26, 26)\nresult = result.cut(lifting_hole)\n",
+ "report": {
+  "passed": true,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   },
+   "strength": {
+    "ok": true,
+    "problems": []
+   },
+   "stiffness": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 709.99,
+  "volume": 90444.7,
+  "box": [
+   [
+    -55.0,
+    55.0
+   ],
+   [
+    -35.0,
+    35.0
+   ],
+   [
+    -0.0,
+    70.0
+   ]
+  ],
+  "sim": {
+   "stress": 60.24858875570483,
+   "at": [
+    -8.0,
+    3.5,
+    50.9
+   ],
+   "raw_peak": 60.24858875570483,
+   "bend": 0.011752828554992576,
+   "nodes": 11912,
+   "elements": 6417,
+   "size": 7.376445801613472,
+   "force_error": 1.3642420526593924e-12,
+   "allowed": 78.33333333333333,
+   "factor": 3.900506299871601
+  },
+  "seconds": 10.4
+ },
+ "next": [
+  "# base plate: 10 mm thick, so z from 0 to 10\nbase_plate = block(-55, 55, -35, 35, 0, 10)\n# upright tab: 30 mm wide along x, 5 mm thick along y, so x from -15 to 15, y from -5 to 5\ntab = block(-15, 15, -5, 5, 10, 70)\nresult = base_plate.union(tab)\n# bolt holes: diameter 9, along the z axis\nhole1 = rod_z(9, -43, -24, -1, 26)\nhole2 = rod_z(9, -43, 24, -1, 26)\nhole3 = rod_z(9, 43, -24, -1, 26)\nhole4 = rod_z(9, 43, 24, -1, 26)\nresult = result.cut(hole1).cut(hole2).cut(hole3).cut(hole4)\n# lifting hole: diameter 16, along the y axis\nlifting_hole = rod_y(16, 0, 50, -26, 26)\nresult = result.cut(lifting_hole)\n",
+  {
+   "passed": true,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    },
+    "strength": {
+     "ok": true,
+     "problems": []
+    },
+    "stiffness": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 709.99,
+   "volume": 90444.7,
+   "box": [
+    [
+     -55.0,
+     55.0
+    ],
+    [
+     -35.0,
+     35.0
+    ],
+    [
+     -0.0,
+     70.0
+    ]
+   ],
+   "sim": {
+    "stress": 60.24858875570483,
+    "at": [
+     -8.0,
+     3.5,
+     50.9
+    ],
+    "raw_peak": 60.24858875570483,
+    "bend": 0.011752828554992576,
+    "nodes": 11912,
+    "elements": 6417,
+    "size": 7.376445801613472,
+    "force_error": 1.3642420526593924e-12,
+    "allowed": 78.33333333333333,
+    "factor": 3.900506299871601
+   },
+   "seconds": 10.4
+  }
+ ],
+ "seconds": 34.2
+}

@@ -1,0 +1,111 @@
+{
+ "number": 3,
+ "answer": "The thicknesses are as follows:\n- Foot: 5 mm\n- Upright wall: 3 mm\n- Raised shelf: 4 mm\n\n```python\n# foot: 5 mm thick, so z from 0 to 5\nfoot = block(0, 60, -40, 40, 0, 5)\n# upright wall: 3 mm thick, so x from 60 to 63\nwall = block(60, 63, -40, 40, 0, 70)\n# raised shelf: 4 mm thick, so z from 70 to 74\nshelf = block(61, 120, -40, 40, 70, 74)\nresult = foot.union(wall).union(shelf)\n\n# screw holes along z through the foot, cut from below to above\nresult = result.cut(rod_z(8, 24, -26, -1, 50))\nresult = result.cut(rod_z(8, 24, 26, -1, 50))\n```\n\nThis code will create a Z-shaped stainless steel step bracket with the specified dimensions and holes.",
+ "code": "# foot: 5 mm thick, so z from 0 to 5\nfoot = block(0, 60, -40, 40, 0, 5)\n# upright wall: 3 mm thick, so x from 60 to 63\nwall = block(60, 63, -40, 40, 0, 70)\n# raised shelf: 4 mm thick, so z from 70 to 74\nshelf = block(61, 120, -40, 40, 70, 74)\nresult = foot.union(wall).union(shelf)\n\n# screw holes along z through the foot, cut from below to above\nresult = result.cut(rod_z(8, 24, -26, -1, 50))\nresult = result.cut(rod_z(8, 24, 26, -1, 50))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along z the part covers -0.0 to 74.0, but it must cover 0 to 70"
+    ]
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": false,
+    "problems": [
+     "the top of the raised shelf must be a full flat face at z = 70 covering x from 60 to 120 and y from -40 to 40, but only 7% of it is there",
+     "the space under the raised shelf must stay empty, but 7% of it is filled"
+    ]
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 473.42,
+  "volume": 59177.3,
+  "box": [
+   [
+    -0.0,
+    120.0
+   ],
+   [
+    -40.0,
+    40.0
+   ],
+   [
+    -0.0,
+    74.0
+   ]
+  ],
+  "seconds": 0.3
+ },
+ "next": [
+  "# foot: 5 mm thick, so z from 0 to 5\nfoot = block(0, 60, -40, 40, 0, 5)\n# upright wall: 3 mm thick, so x from 60 to 63\nwall = block(60, 63, -40, 40, 0, 70)\n# raised shelf: 4 mm thick, so z from 70 to 74\nshelf = block(61, 120, -40, 40, 70, 74)\nresult = foot.union(wall).union(shelf)\n\n# screw holes along z through the foot, cut from below to above\nresult = result.cut(rod_z(8, 24, -26, -1, 50))\nresult = result.cut(rod_z(8, 24, 26, -1, 50))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along z the part covers -0.0 to 74.0, but it must cover 0 to 70"
+     ]
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": false,
+     "problems": [
+      "the top of the raised shelf must be a full flat face at z = 70 covering x from 60 to 120 and y from -40 to 40, but only 7% of it is there",
+      "the space under the raised shelf must stay empty, but 7% of it is filled"
+     ]
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 473.42,
+   "volume": 59177.3,
+   "box": [
+    [
+     -0.0,
+     120.0
+    ],
+    [
+     -40.0,
+     40.0
+    ],
+    [
+     -0.0,
+     74.0
+    ]
+   ],
+   "seconds": 0.3
+  }
+ ],
+ "seconds": 25.0
+}

@@ -1,0 +1,149 @@
+{
+ "number": 2,
+ "answer": "Change the thickness of the foot from 3.5 mm to 2.84 mm and the diameter of the post from 14 mm to 11.84 mm. \n\n```python\n# foot: 2.84 mm thick, so z from 0 to 2.84\nfoot = block(-35, 35, -35, 35, 0, 2.84)\n# post: 11.84 mm diameter, so d = 11.84, centred on x = 0, y = 0, from z = 2.84 to z = 100\npost = rod_z(11.84, 0, 0, 2.84, 100)\nresult = foot.union(post)\n\n# screw holes: diameter 5, along the z axis, centre at x = -19, y = -19\nhole1 = rod_z(5, -19, -19, 0, 100)\n# screw holes: diameter 5, along the z axis, centre at x = -19, y = 19\nhole2 = rod_z(5, -19, 19, 0, 100)\n# screw holes: diameter 5, along the z axis, centre at x = 19, y = -19\nhole3 = rod_z(5, 19, -19, 0, 100)\n# screw holes: diameter 5, along the z axis, centre at x = 19, y = 19\nhole4 = rod_z(5, 19, 19, 0, 100)\nresult = result.cut(hole1).cut(hole2).cut(hole3).cut(hole4)\n```",
+ "code": "# foot: 2.84 mm thick, so z from 0 to 2.84\nfoot = block(-35, 35, -35, 35, 0, 2.84)\n# post: 11.84 mm diameter, so d = 11.84, centred on x = 0, y = 0, from z = 2.84 to z = 100\npost = rod_z(11.84, 0, 0, 2.84, 100)\nresult = foot.union(post)\n\n# screw holes: diameter 5, along the z axis, centre at x = -19, y = -19\nhole1 = rod_z(5, -19, -19, 0, 100)\n# screw holes: diameter 5, along the z axis, centre at x = -19, y = 19\nhole2 = rod_z(5, -19, 19, 0, 100)\n# screw holes: diameter 5, along the z axis, centre at x = 19, y = -19\nhole3 = rod_z(5, 19, -19, 0, 100)\n# screw holes: diameter 5, along the z axis, centre at x = 19, y = 19\nhole4 = rod_z(5, 19, 19, 0, 100)\nresult = result.cut(hole1).cut(hole2).cut(hole3).cut(hole4)\n",
+ "report": {
+  "passed": true,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   },
+   "strength": {
+    "ok": true,
+    "problems": []
+   },
+   "stiffness": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 65.85,
+  "volume": 24390.4,
+  "box": [
+   [
+    -35.0,
+    35.0
+   ],
+   [
+    -35.0,
+    35.0
+   ],
+   [
+    -0.0,
+    100.0
+   ]
+  ],
+  "sim": {
+   "stress": 75.24660127843697,
+   "at": [
+    -5.9,
+    0.5,
+    0.0
+   ],
+   "raw_peak": 130.7448889937576,
+   "bend": 0.6432083459755786,
+   "nodes": 28820,
+   "elements": 15322,
+   "size": 3.4278892391202116,
+   "force_error": 4.263256414560601e-14,
+   "allowed": 120.0,
+   "factor": 3.189512827455445
+  },
+  "seconds": 28.5
+ },
+ "next": [
+  "# foot: 2.84 mm thick, so z from 0 to 2.84\nfoot = block(-35, 35, -35, 35, 0, 2.84)\n# post: 11.84 mm diameter, so d = 11.84, centred on x = 0, y = 0, from z = 2.84 to z = 100\npost = rod_z(11.84, 0, 0, 2.84, 100)\nresult = foot.union(post)\n\n# screw holes: diameter 5, along the z axis, centre at x = -19, y = -19\nhole1 = rod_z(5, -19, -19, 0, 100)\n# screw holes: diameter 5, along the z axis, centre at x = -19, y = 19\nhole2 = rod_z(5, -19, 19, 0, 100)\n# screw holes: diameter 5, along the z axis, centre at x = 19, y = -19\nhole3 = rod_z(5, 19, -19, 0, 100)\n# screw holes: diameter 5, along the z axis, centre at x = 19, y = 19\nhole4 = rod_z(5, 19, 19, 0, 100)\nresult = result.cut(hole1).cut(hole2).cut(hole3).cut(hole4)\n",
+  {
+   "passed": true,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    },
+    "strength": {
+     "ok": true,
+     "problems": []
+    },
+    "stiffness": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 65.85,
+   "volume": 24390.4,
+   "box": [
+    [
+     -35.0,
+     35.0
+    ],
+    [
+     -35.0,
+     35.0
+    ],
+    [
+     -0.0,
+     100.0
+    ]
+   ],
+   "sim": {
+    "stress": 75.24660127843697,
+    "at": [
+     -5.9,
+     0.5,
+     0.0
+    ],
+    "raw_peak": 130.7448889937576,
+    "bend": 0.6432083459755786,
+    "nodes": 28820,
+    "elements": 15322,
+    "size": 3.4278892391202116,
+    "force_error": 4.263256414560601e-14,
+    "allowed": 120.0,
+    "factor": 3.189512827455445
+   },
+   "seconds": 28.5
+  }
+ ],
+ "seconds": 52.5
+}

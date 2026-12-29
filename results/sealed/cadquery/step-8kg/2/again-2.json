@@ -1,0 +1,39 @@
+{
+ "number": 2,
+ "answer": "Choose a thickness of 4 mm for the foot and the shelf, and 3 mm for the upright wall.\n\n```python\n# Foot: 4 mm thick, so z from 0 to 4\nfoot = block(0, 40, -25, 25, 0, 4)\n# Upright wall: 3 mm thick, so x from 37 to 40\nwall = block(37, 40, -25, 25, 0, 40)\n# Raised shelf: 4 mm thick, so z from 40 to 44\nshelf = block(41, 90, -25, 25, 40, 44)\n\n# Screw holes through the foot\nscrew_hole1 = rod_z(5, 16, -15, -1, 41)\nscrew_hole2 = rod_z(5, 16, 15, -1, 41)\n\n# Space under the raised shelf\nspace = block(41, 90, -25, 25, 0, 24)\n\n# Combine all parts\nresult = foot.union(wall).union(shelf).cut(screw_hole1).cut(screw_hole2).cut(space)\n```\n\nThe finished part must be in a variable called result.",
+ "code": "# Foot: 4 mm thick, so z from 0 to 4\nfoot = block(0, 40, -25, 25, 0, 4)\n# Upright wall: 3 mm thick, so x from 37 to 40\nwall = block(37, 40, -25, 25, 0, 40)\n# Raised shelf: 4 mm thick, so z from 40 to 44\nshelf = block(41, 90, -25, 25, 40, 44)\n\n# Screw holes through the foot\nscrew_hole1 = rod_z(5, 16, -15, -1, 41)\nscrew_hole2 = rod_z(5, 16, 15, -1, 41)\n\n# Space under the raised shelf\nspace = block(41, 90, -25, 25, 0, 24)\n\n# Combine all parts\nresult = foot.union(wall).union(shelf).cut(screw_hole1).cut(screw_hole2).cut(space)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# Foot: 4 mm thick, so z from 0 to 4\nfoot = block(0, 40, -25, 25, 0, 4)\n# Upright wall: 3 mm thick, so x from 37 to 40\nwall = block(37, 40, -25, 25, 0, 40)\n# Raised shelf: 4 mm thick, so z from 40 to 44\nshelf = block(41, 90, -25, 25, 40, 44)\n\n# Screw holes through the foot\nscrew_hole1 = rod_z(5, 16, -15, -1, 41)\nscrew_hole2 = rod_z(5, 16, 15, -1, 41)\n\n# Space under the raised shelf\nspace = block(41, 90, -25, 25, 0, 24)\n\n# Combine all parts\nresult = foot.union(wall).union(shelf).cut(screw_hole1).cut(screw_hole2).cut(space)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 20.8
+}

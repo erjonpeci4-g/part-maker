@@ -1,0 +1,109 @@
+{
+ "number": 2,
+ "answer": "The thicknesses of the post and foot are reduced to 50% of their original values. \n\n```python\n# round post: diameter 50 mm, z from 0 to 75 (50% of 150)\npost = block(-25, 25, -25, 25, 0, 75)\n# round foot: diameter 120 mm, z from 0 to 11.4 (50% of 22.8)\nfoot = block(-60, 60, -60, 60, 0, 11.4)\nresult = post.union(foot)\n# screw holes: diameter 9 mm, along the z axis\nresult = result.cut(rod_z(9, -34, -34, -1, 37.7))\nresult = result.cut(rod_z(9, -34, 34, -1, 37.7))\nresult = result.cut(rod_z(9, 34, -34, -1, 37.7))\nresult = result.cut(rod_z(9, 34, 34, -1, 37.7))\n```",
+ "code": "# round post: diameter 50 mm, z from 0 to 75 (50% of 150)\npost = block(-25, 25, -25, 25, 0, 75)\n# round foot: diameter 120 mm, z from 0 to 11.4 (50% of 22.8)\nfoot = block(-60, 60, -60, 60, 0, 11.4)\nresult = post.union(foot)\n# screw holes: diameter 9 mm, along the z axis\nresult = result.cut(rod_z(9, -34, -34, -1, 37.7))\nresult = result.cut(rod_z(9, -34, 34, -1, 37.7))\nresult = result.cut(rod_z(9, 34, -34, -1, 37.7))\nresult = result.cut(rod_z(9, 34, 34, -1, 37.7))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along z the part covers -0.0 to 75.0, but it must cover 0 to 150"
+    ]
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 2562.1 g, but may weigh 1430 g at most"
+    ]
+   }
+  },
+  "weight": 2562.07,
+  "volume": 320259.1,
+  "box": [
+   [
+    -60.0,
+    60.0
+   ],
+   [
+    -60.0,
+    60.0
+   ],
+   [
+    -0.0,
+    75.0
+   ]
+  ],
+  "seconds": 0.4
+ },
+ "next": [
+  "# round post: diameter 50 mm, z from 0 to 75 (50% of 150)\npost = block(-25, 25, -25, 25, 0, 75)\n# round foot: diameter 120 mm, z from 0 to 11.4 (50% of 22.8)\nfoot = block(-60, 60, -60, 60, 0, 11.4)\nresult = post.union(foot)\n# screw holes: diameter 9 mm, along the z axis\nresult = result.cut(rod_z(9, -34, -34, -1, 37.7))\nresult = result.cut(rod_z(9, -34, 34, -1, 37.7))\nresult = result.cut(rod_z(9, 34, -34, -1, 37.7))\nresult = result.cut(rod_z(9, 34, 34, -1, 37.7))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along z the part covers -0.0 to 75.0, but it must cover 0 to 150"
+     ]
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 2562.1 g, but may weigh 1430 g at most"
+     ]
+    }
+   },
+   "weight": 2562.07,
+   "volume": 320259.1,
+   "box": [
+    [
+     -60.0,
+     60.0
+    ],
+    [
+     -60.0,
+     60.0
+    ],
+    [
+     -0.0,
+     75.0
+    ]
+   ],
+   "seconds": 0.4
+  }
+ ],
+ "seconds": 35.8
+}

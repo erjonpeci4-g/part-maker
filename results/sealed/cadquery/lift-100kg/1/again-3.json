@@ -1,0 +1,109 @@
+{
+ "number": 3,
+ "answer": "Base plate thickness 10 mm, tab width 20 mm, tab thickness 5 mm.\n\n```python\n# base plate: 10 mm thick, so z from 0 to 10\nbase_plate = block(-45, 45, -30, 30, 0, 10)\n# upright tab: 20 mm wide along x, 5 mm thick along y, so x from -10 to 10, y from -5 to 5\ntab = block(-10, 10, -5, 5, 10, 60)\nresult = base_plate.union(tab)\n# bolt holes: diameter 7, along the z axis\nresult = result.cut(rod_z(7, -35, -20, -1, 10))\nresult = result.cut(rod_z(7, -35, 20, -1, 10))\nresult = result.cut(rod_z(7, 35, -20, -1, 10))\nresult = result.cut(rod_z(7, 35, 20, -1, 10))\n# lifting hole: diameter 14, along the y axis\nresult = result.cut(rod_y(14, 0, 43, -1, 10))\n```",
+ "code": "# base plate: 10 mm thick, so z from 0 to 10\nbase_plate = block(-45, 45, -30, 30, 0, 10)\n# upright tab: 20 mm wide along x, 5 mm thick along y, so x from -10 to 10, y from -5 to 5\ntab = block(-10, 10, -5, 5, 10, 60)\nresult = base_plate.union(tab)\n# bolt holes: diameter 7, along the z axis\nresult = result.cut(rod_z(7, -35, -20, -1, 10))\nresult = result.cut(rod_z(7, -35, 20, -1, 10))\nresult = result.cut(rod_z(7, 35, -20, -1, 10))\nresult = result.cut(rod_z(7, 35, 20, -1, 10))\n# lifting hole: diameter 14, along the y axis\nresult = result.cut(rod_y(14, 0, 43, -1, 10))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the lifting hole (diameter 14, along y, at x = 0, z = 43) is missing or blocked"
+    ]
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 166.1 g, but may weigh 130 g at most"
+    ]
+   }
+  },
+  "weight": 166.15,
+  "volume": 61537.0,
+  "box": [
+   [
+    -45.0,
+    45.0
+   ],
+   [
+    -30.0,
+    30.0
+   ],
+   [
+    -0.0,
+    60.0
+   ]
+  ],
+  "seconds": 0.5
+ },
+ "next": [
+  "# base plate: 10 mm thick, so z from 0 to 10\nbase_plate = block(-45, 45, -30, 30, 0, 10)\n# upright tab: 20 mm wide along x, 5 mm thick along y, so x from -10 to 10, y from -5 to 5\ntab = block(-10, 10, -5, 5, 10, 60)\nresult = base_plate.union(tab)\n# bolt holes: diameter 7, along the z axis\nresult = result.cut(rod_z(7, -35, -20, -1, 10))\nresult = result.cut(rod_z(7, -35, 20, -1, 10))\nresult = result.cut(rod_z(7, 35, -20, -1, 10))\nresult = result.cut(rod_z(7, 35, 20, -1, 10))\n# lifting hole: diameter 14, along the y axis\nresult = result.cut(rod_y(14, 0, 43, -1, 10))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the lifting hole (diameter 14, along y, at x = 0, z = 43) is missing or blocked"
+     ]
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 166.1 g, but may weigh 130 g at most"
+     ]
+    }
+   },
+   "weight": 166.15,
+   "volume": 61537.0,
+   "box": [
+    [
+     -45.0,
+     45.0
+    ],
+    [
+     -30.0,
+     30.0
+    ],
+    [
+     -0.0,
+     60.0
+    ]
+   ],
+   "seconds": 0.5
+  }
+ ],
+ "seconds": 29.3
+}

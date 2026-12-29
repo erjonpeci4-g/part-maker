@@ -1,0 +1,109 @@
+{
+ "number": 2,
+ "answer": "Base plate thickness: 10 mm.  \nCheeks width: 40 mm.  \nBase plate: 10 mm thick, so z from 0 to 10.  \nCheeks: 10 mm thick, so z from 10 to 60.  \n\n```python\n# Base plate: 10 mm thick, so z from 0 to 10\nbase_plate = block(-55, 55, -20, 20, 0, 10)\n# Cheek 1: width 40 mm, so x from -20 to 20\ncheek1 = block(-20, 20, -20, -10, 10, 60)\n# Cheek 2: width 40 mm, so x from -20 to 20\ncheek2 = block(-20, 20, 10, 20, 10, 60)\nresult = base_plate.union(cheek1).union(cheek2)\n# Screw hole: diameter 9, along the z axis, centre at x = -42, y = 0\nresult = result.cut(rod_z(9, -42, 0, -1, 10))\n# Screw hole: diameter 9, along the z axis, centre at x = 42, y = 0\nresult = result.cut(rod_z(9, 42, 0, -1, 10))\n# Pin hole: diameter 10, along the y axis, centre at x = 0, z = 45\nresult = result.cut(rod_y(10, 0, 45, -1, 61))\n```",
+ "code": "# Base plate: 10 mm thick, so z from 0 to 10\nbase_plate = block(-55, 55, -20, 20, 0, 10)\n# Cheek 1: width 40 mm, so x from -20 to 20\ncheek1 = block(-20, 20, -20, -10, 10, 60)\n# Cheek 2: width 40 mm, so x from -20 to 20\ncheek2 = block(-20, 20, 10, 20, 10, 60)\nresult = base_plate.union(cheek1).union(cheek2)\n# Screw hole: diameter 9, along the z axis, centre at x = -42, y = 0\nresult = result.cut(rod_z(9, -42, 0, -1, 10))\n# Screw hole: diameter 9, along the z axis, centre at x = 42, y = 0\nresult = result.cut(rod_z(9, 42, 0, -1, 10))\n# Pin hole: diameter 10, along the y axis, centre at x = 0, z = 45\nresult = result.cut(rod_y(10, 0, 45, -1, 61))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the pin hole (diameter 10, along y, at x = 0, z = 45) is missing or blocked"
+    ]
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 643.2 g, but may weigh 500 g at most"
+    ]
+   }
+  },
+  "weight": 643.25,
+  "volume": 81942.3,
+  "box": [
+   [
+    -55.0,
+    55.0
+   ],
+   [
+    -20.0,
+    20.0
+   ],
+   [
+    -0.0,
+    60.0
+   ]
+  ],
+  "seconds": 0.4
+ },
+ "next": [
+  "# Base plate: 10 mm thick, so z from 0 to 10\nbase_plate = block(-55, 55, -20, 20, 0, 10)\n# Cheek 1: width 40 mm, so x from -20 to 20\ncheek1 = block(-20, 20, -20, -10, 10, 60)\n# Cheek 2: width 40 mm, so x from -20 to 20\ncheek2 = block(-20, 20, 10, 20, 10, 60)\nresult = base_plate.union(cheek1).union(cheek2)\n# Screw hole: diameter 9, along the z axis, centre at x = -42, y = 0\nresult = result.cut(rod_z(9, -42, 0, -1, 10))\n# Screw hole: diameter 9, along the z axis, centre at x = 42, y = 0\nresult = result.cut(rod_z(9, 42, 0, -1, 10))\n# Pin hole: diameter 10, along the y axis, centre at x = 0, z = 45\nresult = result.cut(rod_y(10, 0, 45, -1, 61))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the pin hole (diameter 10, along y, at x = 0, z = 45) is missing or blocked"
+     ]
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 643.2 g, but may weigh 500 g at most"
+     ]
+    }
+   },
+   "weight": 643.25,
+   "volume": 81942.3,
+   "box": [
+    [
+     -55.0,
+     55.0
+    ],
+    [
+     -20.0,
+     20.0
+    ],
+    [
+     -0.0,
+     60.0
+    ]
+   ],
+   "seconds": 0.4
+  }
+ ],
+ "seconds": 39.6
+}

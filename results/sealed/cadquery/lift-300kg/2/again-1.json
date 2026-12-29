@@ -1,0 +1,153 @@
+{
+ "number": 1,
+ "answer": "Base plate thickness: 10 mm  \nUpright tab width along x: 20 mm  \nUpright tab thickness along y: 5 mm\n\n```python\n# base plate: 10 mm thick, so z from 0 to 10\nbase_plate = block(-55, 55, -35, 35, 0, 10)\n\n# upright tab: 20 mm wide along x and 5 mm thick along y, so x from -10 to 10, y from -2.5 to 2.5, z from 0 to 70\nupright_tab = block(-10, 10, -2.5, 2.5, 0, 70)\n\n# bolt holes: diameter 9, along the z axis\nbolt_hole_1 = rod_z(9, -43, -24, -1, 26)\nbolt_hole_2 = rod_z(9, -43, 24, -1, 26)\nbolt_hole_3 = rod_z(9, 43, -24, -1, 26)\nbolt_hole_4 = rod_z(9, 43, 24, -1, 26)\n\n# lifting hole: diameter 16, along the y axis\nlifting_hole = rod_y(16, 0, 50, -31, 31)\n\nresult = base_plate.union(upright_tab).cut(bolt_hole_1).cut(bolt_hole_2).cut(bolt_hole_3).cut(bolt_hole_4).cut(lifting_hole)\n```\n\nBase plate: z from 0 to 10  \nUpright tab: z from 0 to 70",
+ "code": "# base plate: 10 mm thick, so z from 0 to 10\nbase_plate = block(-55, 55, -35, 35, 0, 10)\n\n# upright tab: 20 mm wide along x and 5 mm thick along y, so x from -10 to 10, y from -2.5 to 2.5, z from 0 to 70\nupright_tab = block(-10, 10, -2.5, 2.5, 0, 70)\n\n# bolt holes: diameter 9, along the z axis\nbolt_hole_1 = rod_z(9, -43, -24, -1, 26)\nbolt_hole_2 = rod_z(9, -43, 24, -1, 26)\nbolt_hole_3 = rod_z(9, 43, -24, -1, 26)\nbolt_hole_4 = rod_z(9, 43, 24, -1, 26)\n\n# lifting hole: diameter 16, along the y axis\nlifting_hole = rod_y(16, 0, 50, -31, 31)\n\nresult = base_plate.union(upright_tab).cut(bolt_hole_1).cut(bolt_hole_2).cut(bolt_hole_3).cut(bolt_hole_4).cut(lifting_hole)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   },
+   "strength": {
+    "ok": false,
+    "problems": [
+     "the highest stress is 265 N/mm2 (at x = -8, y = -0, z = 50), but only 78 is allowed, so it is 3.38 times too high"
+    ]
+   },
+   "stiffness": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 623.68,
+  "volume": 79450.0,
+  "box": [
+   [
+    -55.0,
+    55.0
+   ],
+   [
+    -35.0,
+    35.0
+   ],
+   [
+    -0.0,
+    70.0
+   ]
+  ],
+  "sim": {
+   "stress": 265.08042266852493,
+   "at": [
+    -8.0,
+    -0.0,
+    50.0
+   ],
+   "raw_peak": 265.08042266852493,
+   "bend": 0.028111786175256136,
+   "nodes": 11665,
+   "elements": 6282,
+   "size": 7.071261238594086,
+   "force_error": 0.0,
+   "allowed": 78.33333333333333,
+   "factor": 0.8865234091385934
+  },
+  "seconds": 10.4
+ },
+ "next": [
+  "# base plate: 10 mm thick, so z from 0 to 10\nbase_plate = block(-55, 55, -35, 35, 0, 10)\n\n# upright tab: 20 mm wide along x and 5 mm thick along y, so x from -10 to 10, y from -2.5 to 2.5, z from 0 to 70\nupright_tab = block(-10, 10, -2.5, 2.5, 0, 70)\n\n# bolt holes: diameter 9, along the z axis\nbolt_hole_1 = rod_z(9, -43, -24, -1, 26)\nbolt_hole_2 = rod_z(9, -43, 24, -1, 26)\nbolt_hole_3 = rod_z(9, 43, -24, -1, 26)\nbolt_hole_4 = rod_z(9, 43, 24, -1, 26)\n\n# lifting hole: diameter 16, along the y axis\nlifting_hole = rod_y(16, 0, 50, -31, 31)\n\nresult = base_plate.union(upright_tab).cut(bolt_hole_1).cut(bolt_hole_2).cut(bolt_hole_3).cut(bolt_hole_4).cut(lifting_hole)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    },
+    "strength": {
+     "ok": false,
+     "problems": [
+      "the highest stress is 265 N/mm2 (at x = -8, y = -0, z = 50), but only 78 is allowed, so it is 3.38 times too high"
+     ]
+    },
+    "stiffness": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 623.68,
+   "volume": 79450.0,
+   "box": [
+    [
+     -55.0,
+     55.0
+    ],
+    [
+     -35.0,
+     35.0
+    ],
+    [
+     -0.0,
+     70.0
+    ]
+   ],
+   "sim": {
+    "stress": 265.08042266852493,
+    "at": [
+     -8.0,
+     -0.0,
+     50.0
+    ],
+    "raw_peak": 265.08042266852493,
+    "bend": 0.028111786175256136,
+    "nodes": 11665,
+    "elements": 6282,
+    "size": 7.071261238594086,
+    "force_error": 0.0,
+    "allowed": 78.33333333333333,
+    "factor": 0.8865234091385934
+   },
+   "seconds": 10.4
+  }
+ ],
+ "seconds": 42.8
+}

@@ -1,0 +1,39 @@
+{
+ "number": 3,
+ "answer": "The thicknesses are as follows:\n- Feet: 8 mm\n- Walls: 4 mm\n- Top: 2 mm\n\n```python\n# two feet, lying on z = 0\nleft_foot = block(-42, -34, -15, 15, 0, 8)\nright_foot = block(34, 42, -15, 15, 0, 8)\nresult = left_foot.union(right_foot)\n\n# two upright walls\nleft_wall = block(-42, -34, -15, 15, 0, 22)\nright_wall = block(34, 42, -15, 15, 0, 22)\nresult = result.union(left_wall).union(right_wall)\n\n# flat top\ntop = block(-14, 14, -15, 15, 34, 36)\nresult = result.union(top)\n\n# screw holes\nscrew_hole_left = rod_z(5, -34, 0, -1, 42)\nscrew_hole_right = rod_z(5, 34, 0, -1, 42)\nresult = result.cut(screw_hole_left).cut(screw_hole_right)\n\n# tunnel for the pipe\ntunnel = block(-14, 14, -15, 15, 0, 22)\nresult = result.cut(tunnel)\n```\n\nThis program defines the shape of the bridge according to the given specifications, including the feet, walls, top, and holes. The tunnel for the pipe is cut last to ensure it is part of the final connected body. The result variable will contain the final shape of the bridge.",
+ "code": "# two feet, lying on z = 0\nleft_foot = block(-42, -34, -15, 15, 0, 8)\nright_foot = block(34, 42, -15, 15, 0, 8)\nresult = left_foot.union(right_foot)\n\n# two upright walls\nleft_wall = block(-42, -34, -15, 15, 0, 22)\nright_wall = block(34, 42, -15, 15, 0, 22)\nresult = result.union(left_wall).union(right_wall)\n\n# flat top\ntop = block(-14, 14, -15, 15, 34, 36)\nresult = result.union(top)\n\n# screw holes\nscrew_hole_left = rod_z(5, -34, 0, -1, 42)\nscrew_hole_right = rod_z(5, 34, 0, -1, 42)\nresult = result.cut(screw_hole_left).cut(screw_hole_right)\n\n# tunnel for the pipe\ntunnel = block(-14, 14, -15, 15, 0, 22)\nresult = result.cut(tunnel)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 3 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# two feet, lying on z = 0\nleft_foot = block(-42, -34, -15, 15, 0, 8)\nright_foot = block(34, 42, -15, 15, 0, 8)\nresult = left_foot.union(right_foot)\n\n# two upright walls\nleft_wall = block(-42, -34, -15, 15, 0, 22)\nright_wall = block(34, 42, -15, 15, 0, 22)\nresult = result.union(left_wall).union(right_wall)\n\n# flat top\ntop = block(-14, 14, -15, 15, 34, 36)\nresult = result.union(top)\n\n# screw holes\nscrew_hole_left = rod_z(5, -34, 0, -1, 42)\nscrew_hole_right = rod_z(5, 34, 0, -1, 42)\nresult = result.cut(screw_hole_left).cut(screw_hole_right)\n\n# tunnel for the pipe\ntunnel = block(-14, 14, -15, 15, 0, 22)\nresult = result.cut(tunnel)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 3 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 32.5
+}

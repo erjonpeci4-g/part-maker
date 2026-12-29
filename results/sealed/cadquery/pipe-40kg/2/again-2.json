@@ -1,0 +1,39 @@
+{
+ "number": 2,
+ "answer": "To ensure the bridge can hold the load without exceeding the specified stress and stiffness, we will choose the following thicknesses:\n- Feet: 6 mm\n- Walls: 4 mm\n- Top: 3 mm\n\nNow, let's write the program in one code block:\n\n```python\n# feet: 6 mm thick, so x from -45 to -42 and x from 42 to 45\nleft_foot = block(-45, -42, -15, 15, 0, 6)\nright_foot = block(42, 45, -15, 15, 0, 6)\nresult = left_foot.union(right_foot)\n\n# walls: 4 mm thick, so x from -17 to 17, z from 0 to 34\nleft_wall = block(-17, 17, -15, 15, 0, 4)\nright_wall = block(-17, 17, -15, 15, 0, 4)\nresult = result.union(left_wall).union(right_wall)\n\n# top: 3 mm thick, so x from -17 to 17, z from 31 to 34\ntop = block(-17, 17, -15, 15, 31, 34)\nresult = result.union(top)\n\n# hole along z through the feet, cut from below to above\nresult = result.cut(rod_z(5, -37, 0, -1, 6))\nresult = result.cut(rod_z(5, 37, 0, -1, 6))\n\n# tunnel for the pipe: x from -17 to 17, y from -15 to 15, z from 0 to 26\ntunnel = block(-17, 17, -15, 15, 0, 26)\nresult = result.cut(tunnel)\n```\n\nThis code defines the geometry of the bridge, including the feet, walls, top, and the tunnel, and cuts the necessary holes for the screw feet. The final part is stored in the variable `result`.",
+ "code": "# feet: 6 mm thick, so x from -45 to -42 and x from 42 to 45\nleft_foot = block(-45, -42, -15, 15, 0, 6)\nright_foot = block(42, 45, -15, 15, 0, 6)\nresult = left_foot.union(right_foot)\n\n# walls: 4 mm thick, so x from -17 to 17, z from 0 to 34\nleft_wall = block(-17, 17, -15, 15, 0, 4)\nright_wall = block(-17, 17, -15, 15, 0, 4)\nresult = result.union(left_wall).union(right_wall)\n\n# top: 3 mm thick, so x from -17 to 17, z from 31 to 34\ntop = block(-17, 17, -15, 15, 31, 34)\nresult = result.union(top)\n\n# hole along z through the feet, cut from below to above\nresult = result.cut(rod_z(5, -37, 0, -1, 6))\nresult = result.cut(rod_z(5, 37, 0, -1, 6))\n\n# tunnel for the pipe: x from -17 to 17, y from -15 to 15, z from 0 to 26\ntunnel = block(-17, 17, -15, 15, 0, 26)\nresult = result.cut(tunnel)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 3 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# feet: 6 mm thick, so x from -45 to -42 and x from 42 to 45\nleft_foot = block(-45, -42, -15, 15, 0, 6)\nright_foot = block(42, 45, -15, 15, 0, 6)\nresult = left_foot.union(right_foot)\n\n# walls: 4 mm thick, so x from -17 to 17, z from 0 to 34\nleft_wall = block(-17, 17, -15, 15, 0, 4)\nright_wall = block(-17, 17, -15, 15, 0, 4)\nresult = result.union(left_wall).union(right_wall)\n\n# top: 3 mm thick, so x from -17 to 17, z from 31 to 34\ntop = block(-17, 17, -15, 15, 31, 34)\nresult = result.union(top)\n\n# hole along z through the feet, cut from below to above\nresult = result.cut(rod_z(5, -37, 0, -1, 6))\nresult = result.cut(rod_z(5, 37, 0, -1, 6))\n\n# tunnel for the pipe: x from -17 to 17, y from -15 to 15, z from 0 to 26\ntunnel = block(-17, 17, -15, 15, 0, 26)\nresult = result.cut(tunnel)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 3 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 47.5
+}

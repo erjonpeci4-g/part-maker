@@ -1,0 +1,39 @@
+{
+ "number": 3,
+ "answer": "Feet thickness 10 mm, wall thickness 15 mm, top thickness 10 mm.\n\n```python\n# feet: 10 mm thick, so x from -45 to -35 and 35 to 45\nleft_foot = block(-45, -35, -15, 15, 0, 10)\nright_foot = block(35, 45, -15, 15, 0, 10)\n# walls: 15 mm thick, so x from -17 to 17\nwall_left = block(-17, 17, -15, 15, 0, 26)\nwall_right = block(-17, 17, -15, 15, 0, 26)\n# top: 10 mm thick, so z from 34 to 44\ntop = block(-17, 17, -15, 15, 34, 44)\n# screw holes: diameter 5, along the z axis\nscrew_hole_left = rod_z(5, -37, 0, -1, 17)\nscrew_hole_right = rod_z(5, 37, 0, -1, 17)\nresult = left_foot.union(right_foot).union(wall_left).union(wall_right).union(top).cut(screw_hole_left).cut(screw_hole_right)\n```",
+ "code": "# feet: 10 mm thick, so x from -45 to -35 and 35 to 45\nleft_foot = block(-45, -35, -15, 15, 0, 10)\nright_foot = block(35, 45, -15, 15, 0, 10)\n# walls: 15 mm thick, so x from -17 to 17\nwall_left = block(-17, 17, -15, 15, 0, 26)\nwall_right = block(-17, 17, -15, 15, 0, 26)\n# top: 10 mm thick, so z from 34 to 44\ntop = block(-17, 17, -15, 15, 34, 44)\n# screw holes: diameter 5, along the z axis\nscrew_hole_left = rod_z(5, -37, 0, -1, 17)\nscrew_hole_right = rod_z(5, 37, 0, -1, 17)\nresult = left_foot.union(right_foot).union(wall_left).union(wall_right).union(top).cut(screw_hole_left).cut(screw_hole_right)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 4 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# feet: 10 mm thick, so x from -45 to -35 and 35 to 45\nleft_foot = block(-45, -35, -15, 15, 0, 10)\nright_foot = block(35, 45, -15, 15, 0, 10)\n# walls: 15 mm thick, so x from -17 to 17\nwall_left = block(-17, 17, -15, 15, 0, 26)\nwall_right = block(-17, 17, -15, 15, 0, 26)\n# top: 10 mm thick, so z from 34 to 44\ntop = block(-17, 17, -15, 15, 34, 44)\n# screw holes: diameter 5, along the z axis\nscrew_hole_left = rod_z(5, -37, 0, -1, 17)\nscrew_hole_right = rod_z(5, 37, 0, -1, 17)\nresult = left_foot.union(right_foot).union(wall_left).union(wall_right).union(top).cut(screw_hole_left).cut(screw_hole_right)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 4 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 42.9
+}

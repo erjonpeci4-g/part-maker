@@ -1,0 +1,153 @@
+{
+ "number": 1,
+ "answer": "Post diameter 40 mm, foot thickness 10 mm.\n\n```python\n# foot: 10 mm thick, so z from 0 to 10\nfoot = block(-45, 45, -45, 45, 0, 10)\n# post: 40 mm diameter, so x from -20 to 20, y from -20 to 20, z from 0 to 120\npost = block(-20, 20, -20, 20, 0, 120)\nresult = foot.union(post)\n# screw holes through the post\nresult = result.cut(rod_z(7, -25, -25, 0, 120))\nresult = result.cut(rod_z(7, -25, 25, 0, 120))\nresult = result.cut(rod_z(7, 25, -25, 0, 120))\nresult = result.cut(rod_z(7, 25, 25, 0, 120))\n```",
+ "code": "# foot: 10 mm thick, so z from 0 to 10\nfoot = block(-45, 45, -45, 45, 0, 10)\n# post: 40 mm diameter, so x from -20 to 20, y from -20 to 20, z from 0 to 120\npost = block(-20, 20, -20, 20, 0, 120)\nresult = foot.union(post)\n# screw holes through the post\nresult = result.cut(rod_z(7, -25, -25, 0, 120))\nresult = result.cut(rod_z(7, -25, 25, 0, 120))\nresult = result.cut(rod_z(7, 25, -25, 0, 120))\nresult = result.cut(rod_z(7, 25, 25, 0, 120))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 2005.4 g, but may weigh 560 g at most"
+    ]
+   },
+   "strength": {
+    "ok": true,
+    "problems": []
+   },
+   "stiffness": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 2005.37,
+  "volume": 255460.6,
+  "box": [
+   [
+    -45.0,
+    45.0
+   ],
+   [
+    -45.0,
+    45.0
+   ],
+   [
+    -0.0,
+    120.0
+   ]
+  ],
+  "sim": {
+   "stress": 4.439595238772111,
+   "at": [
+    21.0,
+    18.2,
+    1.6
+   ],
+   "raw_peak": 9.331667164028087,
+   "bend": 0.0032776704706108345,
+   "nodes": 14551,
+   "elements": 8027,
+   "size": 10.0,
+   "force_error": 0.0,
+   "allowed": 117.5,
+   "factor": 52.932753406816325
+  },
+  "seconds": 12.2
+ },
+ "next": [
+  "# foot: 10 mm thick, so z from 0 to 10\nfoot = block(-45, 45, -45, 45, 0, 10)\n# post: 40 mm diameter, so x from -20 to 20, y from -20 to 20, z from 0 to 120\npost = block(-20, 20, -20, 20, 0, 120)\nresult = foot.union(post)\n# screw holes through the post\nresult = result.cut(rod_z(7, -25, -25, 0, 120))\nresult = result.cut(rod_z(7, -25, 25, 0, 120))\nresult = result.cut(rod_z(7, 25, -25, 0, 120))\nresult = result.cut(rod_z(7, 25, 25, 0, 120))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 2005.4 g, but may weigh 560 g at most"
+     ]
+    },
+    "strength": {
+     "ok": true,
+     "problems": []
+    },
+    "stiffness": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 2005.37,
+   "volume": 255460.6,
+   "box": [
+    [
+     -45.0,
+     45.0
+    ],
+    [
+     -45.0,
+     45.0
+    ],
+    [
+     -0.0,
+     120.0
+    ]
+   ],
+   "sim": {
+    "stress": 4.439595238772111,
+    "at": [
+     21.0,
+     18.2,
+     1.6
+    ],
+    "raw_peak": 9.331667164028087,
+    "bend": 0.0032776704706108345,
+    "nodes": 14551,
+    "elements": 8027,
+    "size": 10.0,
+    "force_error": 0.0,
+    "allowed": 117.5,
+    "factor": 52.932753406816325
+   },
+   "seconds": 12.2
+  }
+ ],
+ "seconds": 40.5
+}

@@ -1,0 +1,117 @@
+{
+ "number": 2,
+ "answer": "The arm width is 30 mm, the thickness is 10 mm.\n\n```python\n# hub: outer diameter 36, centred on x = 0, y = 0, standing on z = 0\nhub = rod_y(36, 0, 0, -18, 18)\n# end: outer diameter 22, centred on x = 120, y = 0, standing on z = 0\nend = rod_y(22, 120, 0, -11, 11)\n# arm: width 30 mm, thickness 10 mm, joining hub and end on z = 0\narm = block(-18, 150, -10, 10, 0, 10)\n# shaft hole: diameter 16, along the z axis, centre at x = 0, y = 0\nshaft_hole = rod_z(16, 0, 0, -1, 18)\n# end hole: diameter 8, along the z axis, centre at x = 120, y = 0\nend_hole = rod_z(8, 120, 0, -1, 11)\nresult = hub.union(end).union(arm).cut(shaft_hole).cut(end_hole)\n```",
+ "code": "# hub: outer diameter 36, centred on x = 0, y = 0, standing on z = 0\nhub = rod_y(36, 0, 0, -18, 18)\n# end: outer diameter 22, centred on x = 120, y = 0, standing on z = 0\nend = rod_y(22, 120, 0, -11, 11)\n# arm: width 30 mm, thickness 10 mm, joining hub and end on z = 0\narm = block(-18, 150, -10, 10, 0, 10)\n# shaft hole: diameter 16, along the z axis, centre at x = 0, y = 0\nshaft_hole = rod_z(16, 0, 0, -1, 18)\n# end hole: diameter 8, along the z axis, centre at x = 120, y = 0\nend_hole = rod_z(8, 120, 0, -1, 11)\nresult = hub.union(end).union(arm).cut(shaft_hole).cut(end_hole)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along x the part covers -18.0 to 150.0, but it must cover -18 to 131",
+     "along z the part covers -18.0 to 18.0, but it must start at 0 and end at 25 at most"
+    ]
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the shaft hole (diameter 16, along z, at x = 0, y = 0) is missing or blocked",
+     "the end hole (diameter 8, along z, at x = 120, y = 0) is missing or blocked"
+    ]
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 500.8 g, but may weigh 230 g at most"
+    ]
+   }
+  },
+  "weight": 500.8,
+  "volume": 63795.9,
+  "box": [
+   [
+    -18.01,
+    150.0
+   ],
+   [
+    -18.01,
+    18.01
+   ],
+   [
+    -18.01,
+    18.01
+   ]
+  ],
+  "seconds": 0.5
+ },
+ "next": [
+  "# hub: outer diameter 36, centred on x = 0, y = 0, standing on z = 0\nhub = rod_y(36, 0, 0, -18, 18)\n# end: outer diameter 22, centred on x = 120, y = 0, standing on z = 0\nend = rod_y(22, 120, 0, -11, 11)\n# arm: width 30 mm, thickness 10 mm, joining hub and end on z = 0\narm = block(-18, 150, -10, 10, 0, 10)\n# shaft hole: diameter 16, along the z axis, centre at x = 0, y = 0\nshaft_hole = rod_z(16, 0, 0, -1, 18)\n# end hole: diameter 8, along the z axis, centre at x = 120, y = 0\nend_hole = rod_z(8, 120, 0, -1, 11)\nresult = hub.union(end).union(arm).cut(shaft_hole).cut(end_hole)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along x the part covers -18.0 to 150.0, but it must cover -18 to 131",
+      "along z the part covers -18.0 to 18.0, but it must start at 0 and end at 25 at most"
+     ]
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the shaft hole (diameter 16, along z, at x = 0, y = 0) is missing or blocked",
+      "the end hole (diameter 8, along z, at x = 120, y = 0) is missing or blocked"
+     ]
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 500.8 g, but may weigh 230 g at most"
+     ]
+    }
+   },
+   "weight": 500.8,
+   "volume": 63795.9,
+   "box": [
+    [
+     -18.01,
+     150.0
+    ],
+    [
+     -18.01,
+     18.01
+    ],
+    [
+     -18.01,
+     18.01
+    ]
+   ],
+   "seconds": 0.5
+  }
+ ],
+ "seconds": 37.5
+}

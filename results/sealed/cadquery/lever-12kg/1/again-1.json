@@ -1,0 +1,111 @@
+{
+ "number": 1,
+ "answer": "**Chosen thicknesses:**  \n- Hub: 6 mm  \n- Arm: 4 mm  \n- End: 6 mm  \n\n```python\n# Hub: 6 mm thick, so z from 0 to 6\nhub = block(-15, 15, -15, 15, 0, 6)\n\n# Arm: 4 mm thick, so z from 0 to 4\narm = block(-15, 15, 6, 42, 0, 4)\n\n# End: 6 mm thick, so z from 0 to 6\nend = block(-9, 9, 42, 48, 0, 6)\n\n# Shaft hole: diameter 12, along the z axis, centre at x = 0, y = 0\nshaft_hole = rod_z(12, 0, 0, -1, 15)\n\n# End hole: diameter 6, along the z axis, centre at x = 90, y = 0\nend_hole = rod_z(6, 90, 0, -1, 9)\n\nresult = hub.union(arm).union(end).cut(shaft_hole).cut(end_hole)\n```\n\n### Explanation:\n- **Hub:** A block centered at (0, 0, 0) with dimensions 30x30x6 mm.\n- **Arm:** A block starting from (0, 0, 6) to (0, 0, 42) with dimensions 30x30x4 mm.\n- **End:** A block starting from (90, 0, 42) to (90, 0, 48) with dimensions 18x18x6 mm.\n- **Shaft Hole:** A cylindrical hole of diameter 12 mm along the z-axis at the center of the hub.\n- **End Hole:** A cylindrical hole of diameter 6 mm along the z-axis at the center of the end.\n\nThe part is a single connected body with all necessary holes cut through.",
+ "code": "# Hub: 6 mm thick, so z from 0 to 6\nhub = block(-15, 15, -15, 15, 0, 6)\n\n# Arm: 4 mm thick, so z from 0 to 4\narm = block(-15, 15, 6, 42, 0, 4)\n\n# End: 6 mm thick, so z from 0 to 6\nend = block(-9, 9, 42, 48, 0, 6)\n\n# Shaft hole: diameter 12, along the z axis, centre at x = 0, y = 0\nshaft_hole = rod_z(12, 0, 0, -1, 15)\n\n# End hole: diameter 6, along the z axis, centre at x = 90, y = 0\nend_hole = rod_z(6, 90, 0, -1, 9)\n\nresult = hub.union(arm).union(end).cut(shaft_hole).cut(end_hole)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along x the part covers -15.0 to 15.0, but it must cover -15 to 99",
+     "along y the part covers -15.0 to 48.0, but it must cover -15 to 15"
+    ]
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the end hole (diameter 6, along z, at x = 90, y = 0) is too large, open at the side or in the wrong place"
+    ]
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 23.25,
+  "volume": 8609.4,
+  "box": [
+   [
+    -15.0,
+    15.0
+   ],
+   [
+    -15.0,
+    48.0
+   ],
+   [
+    -0.0,
+    6.0
+   ]
+  ],
+  "seconds": 0.2
+ },
+ "next": [
+  "# Hub: 6 mm thick, so z from 0 to 6\nhub = block(-15, 15, -15, 15, 0, 6)\n\n# Arm: 4 mm thick, so z from 0 to 4\narm = block(-15, 15, 6, 42, 0, 4)\n\n# End: 6 mm thick, so z from 0 to 6\nend = block(-9, 9, 42, 48, 0, 6)\n\n# Shaft hole: diameter 12, along the z axis, centre at x = 0, y = 0\nshaft_hole = rod_z(12, 0, 0, -1, 15)\n\n# End hole: diameter 6, along the z axis, centre at x = 90, y = 0\nend_hole = rod_z(6, 90, 0, -1, 9)\n\nresult = hub.union(arm).union(end).cut(shaft_hole).cut(end_hole)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along x the part covers -15.0 to 15.0, but it must cover -15 to 99",
+      "along y the part covers -15.0 to 48.0, but it must cover -15 to 15"
+     ]
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the end hole (diameter 6, along z, at x = 90, y = 0) is too large, open at the side or in the wrong place"
+     ]
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 23.25,
+   "volume": 8609.4,
+   "box": [
+    [
+     -15.0,
+     15.0
+    ],
+    [
+     -15.0,
+     48.0
+    ],
+    [
+     -0.0,
+     6.0
+    ]
+   ],
+   "seconds": 0.2
+  }
+ ],
+ "seconds": 50.1
+}

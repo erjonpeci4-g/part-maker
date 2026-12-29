@@ -1,0 +1,109 @@
+{
+ "number": 2,
+ "answer": "The arm width is 20 mm, the thickness is 10 mm.\n\n```python\n# hub: outer diameter 30, centred on x = 0, y = 0, standing on z = 0\nhub = rod_z(30, 0, 0, 0, 10)\n# end: outer diameter 18, centred on x = 90, y = 0, standing on z = 0\nend = rod_z(18, 90, 0, 0, 10)\n# arm: width 20, thickness 10, from x = 0 to x = 90, y = 0, z = 0\narm = block(0, 90, 0, 20, 0, 10)\nresult = hub.union(end).union(arm)\n# shaft hole: diameter 12, along the z axis, centre at x = 0, y = 0\nresult = result.cut(rod_z(12, 0, 0, -5, 15))\n# end hole: diameter 6, along the z axis, centre at x = 90, y = 0\nresult = result.cut(rod_z(6, 90, 0, -5, 15))\n```",
+ "code": "# hub: outer diameter 30, centred on x = 0, y = 0, standing on z = 0\nhub = rod_z(30, 0, 0, 0, 10)\n# end: outer diameter 18, centred on x = 90, y = 0, standing on z = 0\nend = rod_z(18, 90, 0, 0, 10)\n# arm: width 20, thickness 10, from x = 0 to x = 90, y = 0, z = 0\narm = block(0, 90, 0, 20, 0, 10)\nresult = hub.union(end).union(arm)\n# shaft hole: diameter 12, along the z axis, centre at x = 0, y = 0\nresult = result.cut(rod_z(12, 0, 0, -5, 15))\n# end hole: diameter 6, along the z axis, centre at x = 90, y = 0\nresult = result.cut(rod_z(6, 90, 0, -5, 15))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along y the part covers -15.0 to 20.0, but it must cover -15 to 15"
+    ]
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 64.2 g, but may weigh 29 g at most"
+    ]
+   }
+  },
+  "weight": 64.25,
+  "volume": 23796.2,
+  "box": [
+   [
+    -15.0,
+    99.0
+   ],
+   [
+    -15.0,
+    20.0
+   ],
+   [
+    -0.0,
+    10.0
+   ]
+  ],
+  "seconds": 0.2
+ },
+ "next": [
+  "# hub: outer diameter 30, centred on x = 0, y = 0, standing on z = 0\nhub = rod_z(30, 0, 0, 0, 10)\n# end: outer diameter 18, centred on x = 90, y = 0, standing on z = 0\nend = rod_z(18, 90, 0, 0, 10)\n# arm: width 20, thickness 10, from x = 0 to x = 90, y = 0, z = 0\narm = block(0, 90, 0, 20, 0, 10)\nresult = hub.union(end).union(arm)\n# shaft hole: diameter 12, along the z axis, centre at x = 0, y = 0\nresult = result.cut(rod_z(12, 0, 0, -5, 15))\n# end hole: diameter 6, along the z axis, centre at x = 90, y = 0\nresult = result.cut(rod_z(6, 90, 0, -5, 15))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along y the part covers -15.0 to 20.0, but it must cover -15 to 15"
+     ]
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 64.2 g, but may weigh 29 g at most"
+     ]
+    }
+   },
+   "weight": 64.25,
+   "volume": 23796.2,
+   "box": [
+    [
+     -15.0,
+     99.0
+    ],
+    [
+     -15.0,
+     20.0
+    ],
+    [
+     -0.0,
+     10.0
+    ]
+   ],
+   "seconds": 0.2
+  }
+ ],
+ "seconds": 27.8
+}

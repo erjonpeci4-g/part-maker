@@ -1,0 +1,149 @@
+{
+ "number": 3,
+ "answer": "**Base plate thickness: 5 mm**\n\n```python\n# Base plate: 5 mm thick, so z from 0 to 5\nbase_plate = block(-45, 45, -30, 30, 0, 5)\n\n# Upright tab: 3 mm wide and 2 mm thick, so x from -1.5 to 1.5 and y from -1 to 1\n# It must not cover the bolt holes, so it starts at x = -40 and ends at x = 40\nupright_tab = block(-40, 40, -1, 1, 5, 60)\n\n# Bolt holes: diameter 7, along the z axis\nbolt_hole1 = rod_z(7, -35, -20, 0, 5)\nbolt_hole2 = rod_z(7, -35, 20, 0, 5)\nbolt_hole3 = rod_z(7, 35, -20, 0, 5)\nbolt_hole4 = rod_z(7, 35, 20, 0, 5)\n\n# Lifting hole: diameter 14, along the y axis\nlifting_hole = rod_y(14, 0, 43, -31, 31)\n\n# Combine all parts\nresult = base_plate.union(upright_tab).cut(bolt_hole1).cut(bolt_hole2).cut(bolt_hole3).cut(bolt_hole4).cut(lifting_hole)\n```\n\n**Explanation of each step:**\n1. **Base plate**: A flat plate covering x from -45 to 45 and y from -30 to 30 with a thickness of 5 mm.\n2. **Upright tab**: A vertical tab standing on the middle of the base plate, centered at x = 0 and y = 0, reaching up to z = 60. It is 3 mm wide and 2 mm thick.\n3. **Bolt holes**: Four holes of diameter 7 mm along the z-axis at the specified coordinates.\n4. **Lifting hole**: A hole of diameter 14 mm along the y-axis at x = 0 and z = 43.\n5. **Combine and cut**: All parts are combined and holes are cut through the base plate and tab.",
+ "code": "# Base plate: 5 mm thick, so z from 0 to 5\nbase_plate = block(-45, 45, -30, 30, 0, 5)\n\n# Upright tab: 3 mm wide and 2 mm thick, so x from -1.5 to 1.5 and y from -1 to 1\n# It must not cover the bolt holes, so it starts at x = -40 and ends at x = 40\nupright_tab = block(-40, 40, -1, 1, 5, 60)\n\n# Bolt holes: diameter 7, along the z axis\nbolt_hole1 = rod_z(7, -35, -20, 0, 5)\nbolt_hole2 = rod_z(7, -35, 20, 0, 5)\nbolt_hole3 = rod_z(7, 35, -20, 0, 5)\nbolt_hole4 = rod_z(7, 35, 20, 0, 5)\n\n# Lifting hole: diameter 14, along the y axis\nlifting_hole = rod_y(14, 0, 43, -31, 31)\n\n# Combine all parts\nresult = base_plate.union(upright_tab).cut(bolt_hole1).cut(bolt_hole2).cut(bolt_hole3).cut(bolt_hole4).cut(lifting_hole)\n",
+ "report": {
+  "passed": true,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   },
+   "strength": {
+    "ok": true,
+    "problems": []
+   },
+   "stiffness": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 93.75,
+  "volume": 34722.4,
+  "box": [
+   [
+    -45.0,
+    45.0
+   ],
+   [
+    -30.0,
+    30.0
+   ],
+   [
+    -0.0,
+    60.0
+   ]
+  ],
+  "sim": {
+   "stress": 72.86305629551092,
+   "at": [
+    -7.0,
+    -0.5,
+    43.8
+   ],
+   "raw_peak": 72.86305629551092,
+   "bend": 0.0234013789444204,
+   "nodes": 24030,
+   "elements": 12574,
+   "size": 3.270758837421483,
+   "force_error": 0.0,
+   "allowed": 80.0,
+   "factor": 3.29385030222492
+  },
+  "seconds": 23.2
+ },
+ "next": [
+  "# Base plate: 5 mm thick, so z from 0 to 5\nbase_plate = block(-45, 45, -30, 30, 0, 5)\n\n# Upright tab: 3 mm wide and 2 mm thick, so x from -1.5 to 1.5 and y from -1 to 1\n# It must not cover the bolt holes, so it starts at x = -40 and ends at x = 40\nupright_tab = block(-40, 40, -1, 1, 5, 60)\n\n# Bolt holes: diameter 7, along the z axis\nbolt_hole1 = rod_z(7, -35, -20, 0, 5)\nbolt_hole2 = rod_z(7, -35, 20, 0, 5)\nbolt_hole3 = rod_z(7, 35, -20, 0, 5)\nbolt_hole4 = rod_z(7, 35, 20, 0, 5)\n\n# Lifting hole: diameter 14, along the y axis\nlifting_hole = rod_y(14, 0, 43, -31, 31)\n\n# Combine all parts\nresult = base_plate.union(upright_tab).cut(bolt_hole1).cut(bolt_hole2).cut(bolt_hole3).cut(bolt_hole4).cut(lifting_hole)\n",
+  {
+   "passed": true,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    },
+    "strength": {
+     "ok": true,
+     "problems": []
+    },
+    "stiffness": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 93.75,
+   "volume": 34722.4,
+   "box": [
+    [
+     -45.0,
+     45.0
+    ],
+    [
+     -30.0,
+     30.0
+    ],
+    [
+     -0.0,
+     60.0
+    ]
+   ],
+   "sim": {
+    "stress": 72.86305629551092,
+    "at": [
+     -7.0,
+     -0.5,
+     43.8
+    ],
+    "raw_peak": 72.86305629551092,
+    "bend": 0.0234013789444204,
+    "nodes": 24030,
+    "elements": 12574,
+    "size": 3.270758837421483,
+    "force_error": 0.0,
+    "allowed": 80.0,
+    "factor": 3.29385030222492
+   },
+   "seconds": 23.2
+  }
+ ],
+ "seconds": 56.0
+}

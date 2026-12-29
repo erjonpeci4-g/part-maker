@@ -1,0 +1,39 @@
+{
+ "number": 3,
+ "answer": "**Base plate thickness: 10 mm**  \n**Upright tab width along x: 15 mm**  \n**Upright tab thickness along y: 2 mm**\n\n```python\n# base plate: 10 mm thick, so z from 0 to 10\nbase_plate = block(-55, 55, -35, 35, 0, 10)\n# upright tab: 15 mm wide along x and 2 mm thick along y, so x from -7 to 7, y from -1 to 1, z from 0 to 70\nupright_tab = block(-7, 7, -1, 1, 0, 70)\nresult = base_plate.union(upright_tab)\n# bolt holes: diameter 9, along the z axis\nbolt_hole = rod_z(9, -43, -24, -1, 10)\nresult = result.cut(bolt_hole)\nresult = result.cut(rod_z(9, -43, 24, -1, 10))\nresult = result.cut(rod_z(9, 43, -24, -1, 10))\nresult = result.cut(rod_z(9, 43, 24, -1, 10))\n# lifting hole: diameter 16, along the y axis\nlifting_hole = rod_y(16, 0, 50, -1, 1)\nresult = result.cut(lifting_hole)\n```",
+ "code": "# base plate: 10 mm thick, so z from 0 to 10\nbase_plate = block(-55, 55, -35, 35, 0, 10)\n# upright tab: 15 mm wide along x and 2 mm thick along y, so x from -7 to 7, y from -1 to 1, z from 0 to 70\nupright_tab = block(-7, 7, -1, 1, 0, 70)\nresult = base_plate.union(upright_tab)\n# bolt holes: diameter 9, along the z axis\nbolt_hole = rod_z(9, -43, -24, -1, 10)\nresult = result.cut(bolt_hole)\nresult = result.cut(rod_z(9, -43, 24, -1, 10))\nresult = result.cut(rod_z(9, 43, -24, -1, 10))\nresult = result.cut(rod_z(9, 43, 24, -1, 10))\n# lifting hole: diameter 16, along the y axis\nlifting_hole = rod_y(16, 0, 50, -1, 1)\nresult = result.cut(lifting_hole)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# base plate: 10 mm thick, so z from 0 to 10\nbase_plate = block(-55, 55, -35, 35, 0, 10)\n# upright tab: 15 mm wide along x and 2 mm thick along y, so x from -7 to 7, y from -1 to 1, z from 0 to 70\nupright_tab = block(-7, 7, -1, 1, 0, 70)\nresult = base_plate.union(upright_tab)\n# bolt holes: diameter 9, along the z axis\nbolt_hole = rod_z(9, -43, -24, -1, 10)\nresult = result.cut(bolt_hole)\nresult = result.cut(rod_z(9, -43, 24, -1, 10))\nresult = result.cut(rod_z(9, 43, -24, -1, 10))\nresult = result.cut(rod_z(9, 43, 24, -1, 10))\n# lifting hole: diameter 16, along the y axis\nlifting_hole = rod_y(16, 0, 50, -1, 1)\nresult = result.cut(lifting_hole)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 29.1
+}

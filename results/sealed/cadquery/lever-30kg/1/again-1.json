@@ -1,0 +1,39 @@
+{
+ "number": 1,
+ "answer": "**Chosen thicknesses:**  \n- Hub: 10 mm  \n- Arm: 10 mm  \n- End: 10 mm  \n- Shaft hole: 10 mm  \n- End hole: 10 mm  \n\n```python\n# Hub: outer diameter 36, thickness 10 mm, centred on x = 0, y = 0, standing on z = 0\nhub = block(-18, 18, -5, 5, 0, 10)\n# Arm: straight from hub to end, width 22 mm, thickness 10 mm, along z = 0\narm = block(-11, 111, -5, 5, 0, 10)\n# End: outer diameter 22, thickness 10 mm, centred on x = 120, y = 0, standing on z = 0\nend = block(110, 130, -5, 5, 0, 10)\nresult = hub.union(arm).union(end)\n# Shaft hole: diameter 16, along the z axis, centre at x = 0, y = 0\nresult = result.cut(rod_z(16, 0, 0, -1, 21))\n# End hole: diameter 8, along the z axis, centre at x = 120, y = 0\nresult = result.cut(rod_z(8, 120, 0, -1, 21))\n```\n\n**Explanation of pieces:**\n1. **Hub:** `hub` starts at x = -18 and ends at x = 18, y = -5 to y = 5, z = 0 to z = 10.\n2. **Arm:** `arm` starts at x = -11 and ends at x = 111, y = -5 to y = 5, z = 0 to z = 10.\n3. **End:** `end` starts at x = 110 and ends at x = 130, y = -5 to y = 5, z = 0 to z = 10.\n4. **Shaft hole:** `rod_z(16, 0, 0, -1, 21)` cuts through the hub and arm along the z-axis at x = 0, y = 0.\n5. **End hole:** `rod_z(8, 120, 0, -1, 21)` cuts through the end along the z-axis at x = 120, y = 0.",
+ "code": "# Hub: outer diameter 36, thickness 10 mm, centred on x = 0, y = 0, standing on z = 0\nhub = block(-18, 18, -5, 5, 0, 10)\n# Arm: straight from hub to end, width 22 mm, thickness 10 mm, along z = 0\narm = block(-11, 111, -5, 5, 0, 10)\n# End: outer diameter 22, thickness 10 mm, centred on x = 120, y = 0, standing on z = 0\nend = block(110, 130, -5, 5, 0, 10)\nresult = hub.union(arm).union(end)\n# Shaft hole: diameter 16, along the z axis, centre at x = 0, y = 0\nresult = result.cut(rod_z(16, 0, 0, -1, 21))\n# End hole: diameter 8, along the z axis, centre at x = 120, y = 0\nresult = result.cut(rod_z(8, 120, 0, -1, 21))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# Hub: outer diameter 36, thickness 10 mm, centred on x = 0, y = 0, standing on z = 0\nhub = block(-18, 18, -5, 5, 0, 10)\n# Arm: straight from hub to end, width 22 mm, thickness 10 mm, along z = 0\narm = block(-11, 111, -5, 5, 0, 10)\n# End: outer diameter 22, thickness 10 mm, centred on x = 120, y = 0, standing on z = 0\nend = block(110, 130, -5, 5, 0, 10)\nresult = hub.union(arm).union(end)\n# Shaft hole: diameter 16, along the z axis, centre at x = 0, y = 0\nresult = result.cut(rod_z(16, 0, 0, -1, 21))\n# End hole: diameter 8, along the z axis, centre at x = 120, y = 0\nresult = result.cut(rod_z(8, 120, 0, -1, 21))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 48.5
+}

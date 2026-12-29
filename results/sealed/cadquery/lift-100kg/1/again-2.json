@@ -1,0 +1,117 @@
+{
+ "number": 2,
+ "answer": "Base plate thickness: 8 mm  \nUpright tab width: 10 mm  \nUpright tab thickness: 2 mm  \n\n```python\n# Base plate\nbase_plate = block(-45, 45, -30, 30, 0, 8)\n\n# Upright tab\nupright_tab = block(-5, 5, -30, 30, 0, 60)\n\n# Bolt holes\nbolt_hole1 = rod_z(7, -35, -20, -4, 4)\nbolt_hole2 = rod_z(7, -35, 20, -4, 4)\nbolt_hole3 = rod_z(7, 35, -20, -4, 4)\nbolt_hole4 = rod_z(7, 35, 20, -4, 4)\n\n# Lifting hole\nlifting_hole = rod_y(14, 0, 43, -3, 3)\n\n# Combine all pieces\nresult = base_plate.union(upright_tab)\nresult = result.cut(bolt_hole1)\nresult = result.cut(bolt_hole2)\nresult = result.cut(bolt_hole3)\nresult = result.cut(bolt_hole4)\nresult = result.cut(lifting_hole)\n```",
+ "code": "# Base plate\nbase_plate = block(-45, 45, -30, 30, 0, 8)\n\n# Upright tab\nupright_tab = block(-5, 5, -30, 30, 0, 60)\n\n# Bolt holes\nbolt_hole1 = rod_z(7, -35, -20, -4, 4)\nbolt_hole2 = rod_z(7, -35, 20, -4, 4)\nbolt_hole3 = rod_z(7, 35, -20, -4, 4)\nbolt_hole4 = rod_z(7, 35, 20, -4, 4)\n\n# Lifting hole\nlifting_hole = rod_y(14, 0, 43, -3, 3)\n\n# Combine all pieces\nresult = base_plate.union(upright_tab)\nresult = result.cut(bolt_hole1)\nresult = result.cut(bolt_hole2)\nresult = result.cut(bolt_hole3)\nresult = result.cut(bolt_hole4)\nresult = result.cut(lifting_hole)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the bolt hole (diameter 7, along z, at x = -35, y = -20) is missing or blocked",
+     "the bolt hole (diameter 7, along z, at x = -35, y = 20) is missing or blocked",
+     "the bolt hole (diameter 7, along z, at x = 35, y = -20) is missing or blocked",
+     "the bolt hole (diameter 7, along z, at x = 35, y = 20) is missing or blocked",
+     "the lifting hole (diameter 14, along y, at x = 0, z = 43) is too small, partly blocked or in the wrong place"
+    ]
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 197.2 g, but may weigh 130 g at most"
+    ]
+   }
+  },
+  "weight": 197.16,
+  "volume": 73022.5,
+  "box": [
+   [
+    -45.0,
+    45.0
+   ],
+   [
+    -30.0,
+    30.0
+   ],
+   [
+    -0.0,
+    60.0
+   ]
+  ],
+  "seconds": 0.5
+ },
+ "next": [
+  "# Base plate\nbase_plate = block(-45, 45, -30, 30, 0, 8)\n\n# Upright tab\nupright_tab = block(-5, 5, -30, 30, 0, 60)\n\n# Bolt holes\nbolt_hole1 = rod_z(7, -35, -20, -4, 4)\nbolt_hole2 = rod_z(7, -35, 20, -4, 4)\nbolt_hole3 = rod_z(7, 35, -20, -4, 4)\nbolt_hole4 = rod_z(7, 35, 20, -4, 4)\n\n# Lifting hole\nlifting_hole = rod_y(14, 0, 43, -3, 3)\n\n# Combine all pieces\nresult = base_plate.union(upright_tab)\nresult = result.cut(bolt_hole1)\nresult = result.cut(bolt_hole2)\nresult = result.cut(bolt_hole3)\nresult = result.cut(bolt_hole4)\nresult = result.cut(lifting_hole)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the bolt hole (diameter 7, along z, at x = -35, y = -20) is missing or blocked",
+      "the bolt hole (diameter 7, along z, at x = -35, y = 20) is missing or blocked",
+      "the bolt hole (diameter 7, along z, at x = 35, y = -20) is missing or blocked",
+      "the bolt hole (diameter 7, along z, at x = 35, y = 20) is missing or blocked",
+      "the lifting hole (diameter 14, along y, at x = 0, z = 43) is too small, partly blocked or in the wrong place"
+     ]
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 197.2 g, but may weigh 130 g at most"
+     ]
+    }
+   },
+   "weight": 197.16,
+   "volume": 73022.5,
+   "box": [
+    [
+     -45.0,
+     45.0
+    ],
+    [
+     -30.0,
+     30.0
+    ],
+    [
+     -0.0,
+     60.0
+    ]
+   ],
+   "seconds": 0.5
+  }
+ ],
+ "seconds": 34.1
+}

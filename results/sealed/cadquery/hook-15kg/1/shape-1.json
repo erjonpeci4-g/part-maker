@@ -1,0 +1,31 @@
+{
+ "number": 1,
+ "answer": "Change the thickness of the wall plate to 20 mm (x from 0 to 20) and the diameter of the peg to 10 mm (radius 5 mm, from x = 70 to x = 10). Correct the order of the screw hole cuts to ensure the peg is cut last.\n\n```python\n# wall plate: 20 mm thick, so x from 0 to 20\nwall_plate = block(0, 20, -20, 20, -40, 40)\n# peg: 10 mm diameter, so radius 5 mm, from x = 70 to x = 10\npeg = rod_x(10, 0, 0, 70, 10)\nresult = wall_plate.union(peg)\n# screw hole along x through the wall plate, cut from below to above\nresult = result.cut(rod_x(5, 0, -30, -1, 11))\n# screw hole along x through the wall plate, cut from below to above\nresult = result.cut(rod_x(5, 0, 30, -1, 11))\n```",
+ "code": "# wall plate: 20 mm thick, so x from 0 to 20\nwall_plate = block(0, 20, -20, 20, -40, 40)\n# peg: 10 mm diameter, so radius 5 mm, from x = 70 to x = 10\npeg = rod_x(10, 0, 0, 70, 10)\nresult = wall_plate.union(peg)\n# screw hole along x through the wall plate, cut from below to above\nresult = result.cut(rod_x(5, 0, -30, -1, 11))\n# screw hole along x through the wall plate, cut from below to above\nresult = result.cut(rod_x(5, 0, 30, -1, 11))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": false,
+    "problems": [
+     "ValueError: rod_x has no thickness along x: x0 = 70 and x1 = 10, but x1 must be larger than x0 (line 6)"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# wall plate: 20 mm thick, so x from 0 to 20\nwall_plate = block(0, 20, -20, 20, -40, 40)\n# peg: 10 mm diameter, so radius 5 mm, from x = 70 to x = 10\npeg = rod_x(10, 0, 0, 70, 10)\nresult = wall_plate.union(peg)\n# screw hole along x through the wall plate, cut from below to above\nresult = result.cut(rod_x(5, 0, -30, -1, 11))\n# screw hole along x through the wall plate, cut from below to above\nresult = result.cut(rod_x(5, 0, 30, -1, 11))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": false,
+     "problems": [
+      "ValueError: rod_x has no thickness along x: x0 = 70 and x1 = 10, but x1 must be larger than x0 (line 6)"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 23.8
+}

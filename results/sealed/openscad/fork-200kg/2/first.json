@@ -1,0 +1,109 @@
+{
+ "number": 0,
+ "answer": "**Thicknesses chosen:**\n- Base plate: 10 mm\n- Upright cheeks: 12 mm\n\n**OpenSCAD program:**\n```openscad\ndifference() {\n  union() {\n    // base plate: 10 mm thick, so z from 0 to 10\n    block(-55, 55, -20, 20, 0, 10);\n    // left upright cheek: 12 mm thick, so x from -10 to 10\n    block(-10, 10, -20, 20, 10, 60);\n    // right upright cheek: 12 mm thick, so x from -10 to 10\n    block(-10, 10, -20, 20, 10, 60);\n  }\n  // screw hole: diameter 9, along the z axis, centre at x = -42, y = 0\n  rod_z(9, -42, 0, -1, 10);\n  // screw hole: diameter 9, along the z axis, centre at x = 42, y = 0\n  rod_z(9, 42, 0, -1, 10);\n  // pin hole: diameter 10, along the y axis, centre at x = 0, z = 45\n  rod_y(10, 0, 45, -20, 20);\n}\n```\n\n**Comments:**\n- The base plate starts at z = 0 and ends at z = 10.\n- The left upright cheek starts at z = 10 and ends at z = 60.\n- The right upright cheek starts at z = 10 and ends at z = 60.\n- The screw holes and pin hole are cut through the entire part.",
+ "code": "difference() {\n  union() {\n    // base plate: 10 mm thick, so z from 0 to 10\n    block(-55, 55, -20, 20, 0, 10);\n    // left upright cheek: 12 mm thick, so x from -10 to 10\n    block(-10, 10, -20, 20, 10, 60);\n    // right upright cheek: 12 mm thick, so x from -10 to 10\n    block(-10, 10, -20, 20, 10, 60);\n  }\n  // screw hole: diameter 9, along the z axis, centre at x = -42, y = 0\n  rod_z(9, -42, 0, -1, 10);\n  // screw hole: diameter 9, along the z axis, centre at x = 42, y = 0\n  rod_z(9, 42, 0, -1, 10);\n  // pin hole: diameter 10, along the y axis, centre at x = 0, z = 45\n  rod_y(10, 0, 45, -20, 20);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": false,
+    "problems": [
+     "the slot between the cheeks must stay empty, but 12% of it is filled"
+    ]
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 625.0 g, but may weigh 500 g at most"
+    ]
+   }
+  },
+  "weight": 624.99,
+  "volume": 79616.2,
+  "box": [
+   [
+    -55.0,
+    55.0
+   ],
+   [
+    -20.0,
+    20.0
+   ],
+   [
+    -0.0,
+    60.0
+   ]
+  ],
+  "seconds": 3.1
+ },
+ "next": [
+  "difference() {\n  union() {\n    // base plate: 10 mm thick, so z from 0 to 10\n    block(-55, 55, -20, 20, 0, 10);\n    // left upright cheek: 12 mm thick, so x from -10 to 10\n    block(-10, 10, -20, 20, 10, 60);\n    // right upright cheek: 12 mm thick, so x from -10 to 10\n    block(-10, 10, -20, 20, 10, 60);\n  }\n  // screw hole: diameter 9, along the z axis, centre at x = -42, y = 0\n  rod_z(9, -42, 0, -1, 10);\n  // screw hole: diameter 9, along the z axis, centre at x = 42, y = 0\n  rod_z(9, 42, 0, -1, 10);\n  // pin hole: diameter 10, along the y axis, centre at x = 0, z = 45\n  rod_y(10, 0, 45, -20, 20);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": false,
+     "problems": [
+      "the slot between the cheeks must stay empty, but 12% of it is filled"
+     ]
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 625.0 g, but may weigh 500 g at most"
+     ]
+    }
+   },
+   "weight": 624.99,
+   "volume": 79616.2,
+   "box": [
+    [
+     -55.0,
+     55.0
+    ],
+    [
+     -20.0,
+     20.0
+    ],
+    [
+     -0.0,
+     60.0
+    ]
+   ],
+   "seconds": 3.1
+  }
+ ],
+ "seconds": 63.7
+}

@@ -1,0 +1,107 @@
+{
+ "number": 2,
+ "answer": "Change the dimensions of the hub and end to match the outer diameters and ensure the arm width is correct. Adjust the position of the arm to cover the entire span from the hub to the end. Here is the corrected program:\n\n```python\n# round hub: outer diameter 36, centred on x = 0, y = 0, standing on z = 0\nhub = block(-18, 18, -10, 10, 0, 10)\n# round end: outer diameter 22, centred on x = 120, y = 0, standing on z = 0\nend = block(112, 132, -10, 10, 0, 10)\n# straight arm: 18 mm wide, 10 mm thick, joining hub and end, standing on z = 0\narm = block(-18, 132, -10, 10, 0, 10)\nresult = hub.union(end).union(arm)\n# shaft hole: diameter 16, along the z axis, centre at x = 0, y = 0\nresult = result.cut(rod_z(16, 0, 0, -1, 19))\n# end hole: diameter 8, along the z axis, centre at x = 120, y = 0\nresult = result.cut(rod_z(8, 120, 0, -1, 19))\n```",
+ "code": "# round hub: outer diameter 36, centred on x = 0, y = 0, standing on z = 0\nhub = block(-18, 18, -10, 10, 0, 10)\n# round end: outer diameter 22, centred on x = 120, y = 0, standing on z = 0\nend = block(112, 132, -10, 10, 0, 10)\n# straight arm: 18 mm wide, 10 mm thick, joining hub and end, standing on z = 0\narm = block(-18, 132, -10, 10, 0, 10)\nresult = hub.union(end).union(arm)\n# shaft hole: diameter 16, along the z axis, centre at x = 0, y = 0\nresult = result.cut(rod_z(16, 0, 0, -1, 19))\n# end hole: diameter 8, along the z axis, centre at x = 120, y = 0\nresult = result.cut(rod_z(8, 120, 0, -1, 19))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along x the part covers -18.0 to 132.0, but it must cover -18 to 131",
+     "along y the part covers -10.0 to 10.0, but it must cover -18 to 18"
+    ]
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 215.77,
+  "volume": 27486.7,
+  "box": [
+   [
+    -18.0,
+    132.0
+   ],
+   [
+    -10.0,
+    10.0
+   ],
+   [
+    -0.0,
+    10.0
+   ]
+  ],
+  "seconds": 0.2
+ },
+ "next": [
+  "# round hub: outer diameter 36, centred on x = 0, y = 0, standing on z = 0\nhub = block(-18, 18, -10, 10, 0, 10)\n# round end: outer diameter 22, centred on x = 120, y = 0, standing on z = 0\nend = block(112, 132, -10, 10, 0, 10)\n# straight arm: 18 mm wide, 10 mm thick, joining hub and end, standing on z = 0\narm = block(-18, 132, -10, 10, 0, 10)\nresult = hub.union(end).union(arm)\n# shaft hole: diameter 16, along the z axis, centre at x = 0, y = 0\nresult = result.cut(rod_z(16, 0, 0, -1, 19))\n# end hole: diameter 8, along the z axis, centre at x = 120, y = 0\nresult = result.cut(rod_z(8, 120, 0, -1, 19))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along x the part covers -18.0 to 132.0, but it must cover -18 to 131",
+      "along y the part covers -10.0 to 10.0, but it must cover -18 to 18"
+     ]
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 215.77,
+   "volume": 27486.7,
+   "box": [
+    [
+     -18.0,
+     132.0
+    ],
+    [
+     -10.0,
+     10.0
+    ],
+    [
+     -0.0,
+     10.0
+    ]
+   ],
+   "seconds": 0.2
+  }
+ ],
+ "seconds": 28.7
+}

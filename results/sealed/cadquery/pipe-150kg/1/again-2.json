@@ -1,0 +1,39 @@
+{
+ "number": 2,
+ "answer": "The feet are 10 mm thick, the walls and top are 5 mm thick.\n\n```python\n# left foot: 10 mm thick, from x = -60 to -50\nleft_foot = block(-60, -50, -20, 20, 0, 10)\n# right foot: 10 mm thick, from x = 50 to 60\nright_foot = block(50, 60, -20, 20, 0, 10)\n# left wall: 5 mm thick, from x = -50 to 0\nleft_wall = block(-50, 0, -20, 20, 10, 45)\n# right wall: 5 mm thick, from x = 0 to 50\nright_wall = block(0, 50, -20, 20, 10, 45)\n# top: 5 mm thick, from x = -25 to 25\ntop = block(-25, 25, -20, 20, 45, 50)\n# tunnel: x from -25 to 25, y from -20 to 20, z from 0 to 36\ntunnel = block(-25, 25, -20, 20, 0, 36)\n# screw hole: diameter 7, along the z axis, centre at x = -48, y = 0\nscrew_hole_1 = rod_z(7, -48, 0, -1, 25)\n# screw hole: diameter 7, along the z axis, centre at x = 48, y = 0\nscrew_hole_2 = rod_z(7, 48, 0, -1, 25)\nresult = left_foot.union(right_foot).union(left_wall).union(right_wall).union(top).cut(tunnel).cut(screw_hole_1).cut(screw_hole_2)\n```",
+ "code": "# left foot: 10 mm thick, from x = -60 to -50\nleft_foot = block(-60, -50, -20, 20, 0, 10)\n# right foot: 10 mm thick, from x = 50 to 60\nright_foot = block(50, 60, -20, 20, 0, 10)\n# left wall: 5 mm thick, from x = -50 to 0\nleft_wall = block(-50, 0, -20, 20, 10, 45)\n# right wall: 5 mm thick, from x = 0 to 50\nright_wall = block(0, 50, -20, 20, 10, 45)\n# top: 5 mm thick, from x = -25 to 25\ntop = block(-25, 25, -20, 20, 45, 50)\n# tunnel: x from -25 to 25, y from -20 to 20, z from 0 to 36\ntunnel = block(-25, 25, -20, 20, 0, 36)\n# screw hole: diameter 7, along the z axis, centre at x = -48, y = 0\nscrew_hole_1 = rod_z(7, -48, 0, -1, 25)\n# screw hole: diameter 7, along the z axis, centre at x = 48, y = 0\nscrew_hole_2 = rod_z(7, 48, 0, -1, 25)\nresult = left_foot.union(right_foot).union(left_wall).union(right_wall).union(top).cut(tunnel).cut(screw_hole_1).cut(screw_hole_2)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 3 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# left foot: 10 mm thick, from x = -60 to -50\nleft_foot = block(-60, -50, -20, 20, 0, 10)\n# right foot: 10 mm thick, from x = 50 to 60\nright_foot = block(50, 60, -20, 20, 0, 10)\n# left wall: 5 mm thick, from x = -50 to 0\nleft_wall = block(-50, 0, -20, 20, 10, 45)\n# right wall: 5 mm thick, from x = 0 to 50\nright_wall = block(0, 50, -20, 20, 10, 45)\n# top: 5 mm thick, from x = -25 to 25\ntop = block(-25, 25, -20, 20, 45, 50)\n# tunnel: x from -25 to 25, y from -20 to 20, z from 0 to 36\ntunnel = block(-25, 25, -20, 20, 0, 36)\n# screw hole: diameter 7, along the z axis, centre at x = -48, y = 0\nscrew_hole_1 = rod_z(7, -48, 0, -1, 25)\n# screw hole: diameter 7, along the z axis, centre at x = 48, y = 0\nscrew_hole_2 = rod_z(7, 48, 0, -1, 25)\nresult = left_foot.union(right_foot).union(left_wall).union(right_wall).union(top).cut(tunnel).cut(screw_hole_1).cut(screw_hole_2)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 3 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 43.6
+}

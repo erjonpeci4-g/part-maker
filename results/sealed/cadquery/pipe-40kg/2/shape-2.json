@@ -1,0 +1,39 @@
+{
+ "number": 2,
+ "answer": "Reduce the thicknesses of the feet, walls, and top by a factor of 0.26. Here is the corrected program:\n\n```python\n# feet: 0.39 mm thick, so x from -45 to -43.5 and from 43.5 to 45\nfoot_left = block(-45, -43.5, -15, 15, 0, 0.39)\nfoot_right = block(43.5, 45, -15, 15, 0, 0.39)\nresult = foot_left.union(foot_right)\n\n# walls: 0.52 mm thick, so x from -43.5 to 43.5 and z from 0 to 32\nwall_left = block(-43.5, 43.5, -15, 15, 0, 0.52)\nwall_right = block(-43.5, 43.5, -15, 15, 0, 0.52)\nresult = result.union(wall_left).union(wall_right)\n\n# top: 0.26 mm thick, so z from 32 to 33\ntop = block(-43.5, 43.5, -15, 15, 32, 33)\nresult = result.union(top)\n\n# tunnel: x from -17 to 17, y from -15 to 15, z from 0 to 26\ntunnel = block(-17, 17, -15, 15, 0, 26)\nresult = result.cut(tunnel)\n\n# screw holes: diameter 5, along the z axis\nscrew_hole_left = rod_z(5, -37, 0, -1, 41)\nscrew_hole_right = rod_z(5, 37, 0, -1, 41)\nresult = result.cut(screw_hole_left).cut(screw_hole_right)\n```",
+ "code": "# feet: 0.39 mm thick, so x from -45 to -43.5 and from 43.5 to 45\nfoot_left = block(-45, -43.5, -15, 15, 0, 0.39)\nfoot_right = block(43.5, 45, -15, 15, 0, 0.39)\nresult = foot_left.union(foot_right)\n\n# walls: 0.52 mm thick, so x from -43.5 to 43.5 and z from 0 to 32\nwall_left = block(-43.5, 43.5, -15, 15, 0, 0.52)\nwall_right = block(-43.5, 43.5, -15, 15, 0, 0.52)\nresult = result.union(wall_left).union(wall_right)\n\n# top: 0.26 mm thick, so z from 32 to 33\ntop = block(-43.5, 43.5, -15, 15, 32, 33)\nresult = result.union(top)\n\n# tunnel: x from -17 to 17, y from -15 to 15, z from 0 to 26\ntunnel = block(-17, 17, -15, 15, 0, 26)\nresult = result.cut(tunnel)\n\n# screw holes: diameter 5, along the z axis\nscrew_hole_left = rod_z(5, -37, 0, -1, 41)\nscrew_hole_right = rod_z(5, 37, 0, -1, 41)\nresult = result.cut(screw_hole_left).cut(screw_hole_right)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 3 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# feet: 0.39 mm thick, so x from -45 to -43.5 and from 43.5 to 45\nfoot_left = block(-45, -43.5, -15, 15, 0, 0.39)\nfoot_right = block(43.5, 45, -15, 15, 0, 0.39)\nresult = foot_left.union(foot_right)\n\n# walls: 0.52 mm thick, so x from -43.5 to 43.5 and z from 0 to 32\nwall_left = block(-43.5, 43.5, -15, 15, 0, 0.52)\nwall_right = block(-43.5, 43.5, -15, 15, 0, 0.52)\nresult = result.union(wall_left).union(wall_right)\n\n# top: 0.26 mm thick, so z from 32 to 33\ntop = block(-43.5, 43.5, -15, 15, 32, 33)\nresult = result.union(top)\n\n# tunnel: x from -17 to 17, y from -15 to 15, z from 0 to 26\ntunnel = block(-17, 17, -15, 15, 0, 26)\nresult = result.cut(tunnel)\n\n# screw holes: diameter 5, along the z axis\nscrew_hole_left = rod_z(5, -37, 0, -1, 41)\nscrew_hole_right = rod_z(5, 37, 0, -1, 41)\nresult = result.cut(screw_hole_left).cut(screw_hole_right)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 3 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 43.3
+}

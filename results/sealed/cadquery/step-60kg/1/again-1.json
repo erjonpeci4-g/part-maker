@@ -1,0 +1,111 @@
+{
+ "number": 1,
+ "answer": "Thicknesses: foot 8 mm, wall 4 mm, shelf 2 mm.\n\n```python\n# foot: 8 mm thick, so z from 0 to 8\nfoot = block(0, 60, -40, 40, 0, 8)\n# wall: 4 mm thick, so x from 60 to 64\nwall = block(60, 64, -40, 40, 0, 70)\n# shelf: 2 mm thick, so z from 70 to 72\nshelf = block(61, 120, -40, 40, 70, 72)\nresult = foot.union(wall).union(shelf)\n\n# screw holes: 8 mm diameter, through the whole part\nresult = result.cut(rod_z(8, 24, -26, -1, 63))\nresult = result.cut(rod_z(8, 24, 26, -1, 63))\n```",
+ "code": "# foot: 8 mm thick, so z from 0 to 8\nfoot = block(0, 60, -40, 40, 0, 8)\n# wall: 4 mm thick, so x from 60 to 64\nwall = block(60, 64, -40, 40, 0, 70)\n# shelf: 2 mm thick, so z from 70 to 72\nshelf = block(61, 120, -40, 40, 70, 72)\nresult = foot.union(wall).union(shelf)\n\n# screw holes: 8 mm diameter, through the whole part\nresult = result.cut(rod_z(8, 24, -26, -1, 63))\nresult = result.cut(rod_z(8, 24, 26, -1, 63))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along z the part covers -0.0 to 72.0, but it must cover 0 to 70"
+    ]
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": false,
+    "problems": [
+     "the top of the raised shelf must be a full flat face at z = 70 covering x from 60 to 120 and y from -40 to 40, but only 7% of it is there",
+     "the space under the raised shelf must stay empty, but 7% of it is filled"
+    ]
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 555.49,
+  "volume": 69435.8,
+  "box": [
+   [
+    -0.0,
+    120.0
+   ],
+   [
+    -40.0,
+    40.0
+   ],
+   [
+    -0.0,
+    72.0
+   ]
+  ],
+  "seconds": 0.4
+ },
+ "next": [
+  "# foot: 8 mm thick, so z from 0 to 8\nfoot = block(0, 60, -40, 40, 0, 8)\n# wall: 4 mm thick, so x from 60 to 64\nwall = block(60, 64, -40, 40, 0, 70)\n# shelf: 2 mm thick, so z from 70 to 72\nshelf = block(61, 120, -40, 40, 70, 72)\nresult = foot.union(wall).union(shelf)\n\n# screw holes: 8 mm diameter, through the whole part\nresult = result.cut(rod_z(8, 24, -26, -1, 63))\nresult = result.cut(rod_z(8, 24, 26, -1, 63))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along z the part covers -0.0 to 72.0, but it must cover 0 to 70"
+     ]
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": false,
+     "problems": [
+      "the top of the raised shelf must be a full flat face at z = 70 covering x from 60 to 120 and y from -40 to 40, but only 7% of it is there",
+      "the space under the raised shelf must stay empty, but 7% of it is filled"
+     ]
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 555.49,
+   "volume": 69435.8,
+   "box": [
+    [
+     -0.0,
+     120.0
+    ],
+    [
+     -40.0,
+     40.0
+    ],
+    [
+     -0.0,
+     72.0
+    ]
+   ],
+   "seconds": 0.4
+  }
+ ],
+ "seconds": 30.6
+}

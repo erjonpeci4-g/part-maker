@@ -1,0 +1,31 @@
+{
+ "passed_before": 12,
+ "still_pass": 12,
+ "by_way": [
+  {
+   "language": "cadquery",
+   "way": "again",
+   "still_passes": true,
+   "parts": 2
+  },
+  {
+   "language": "cadquery",
+   "way": "loop",
+   "still_passes": true,
+   "parts": 6
+  },
+  {
+   "language": "cadquery",
+   "way": "shape",
+   "still_passes": true,
+   "parts": 2
+  },
+  {
+   "language": "openscad",
+   "way": "loop",
+   "still_passes": true,
+   "parts": 2
+  }
+ ],
+ "no_longer": []
+}

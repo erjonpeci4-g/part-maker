@@ -99,6 +99,7 @@ pre{font:15px/1.55 Consolas,Menlo,monospace;white-space:pre-wrap;overflow-wrap:a
   </section>
   <section id="check" hidden>
     <div id="form"></div>
+    <p class="note">The model is small and often fails. In the test, 6 of 40 parts ended right after four tries.</p>
     <div class="row"><button class="main" id="go">Yes, make it</button><button class="link" id="back">Back</button></div>
     <p class="bad" id="error2" role="alert" hidden></p>
   </section>
@@ -121,7 +122,7 @@ pre{font:15px/1.55 Consolas,Menlo,monospace;white-space:pre-wrap;overflow-wrap:a
   <p id="small">A computer simulation, not a safety test. Do not trust a real load or a person's safety to it.</p>
 </footer>
 
-<dialog id="pick"><header><h2>Examples from the test</h2><button class="link" data-close>Close</button></header><ul id="list"></ul></dialog>
+<dialog id="pick"><header><h2>Examples from the test</h2><button class="link" data-close>Close</button></header><p class="note">Real tries from the test. Only 6 of 40 ended right: here are 4 of those and 2 that failed.</p><ul id="list"></ul></dialog>
 <dialog id="program"><header><h2>The program the model wrote</h2><button class="link" data-close>Close</button></header><pre></pre></dialog>
 
 <script type="importmap">{"imports":{"three":"/lib/three.module.min.js"}}</script>

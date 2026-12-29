@@ -1,0 +1,149 @@
+{
+ "number": 1,
+ "answer": "Reduce the thicknesses of the base plate and upright cheeks to 12 mm (base plate) and 14 mm (upright cheeks), respectively.\n\n```python\n# base plate: 12 mm thick, so z from 0 to 12\nbase_plate = block(-55, 55, -20, 20, 0, 12)\n\n# upright cheek 1: width 15 mm, so x from -7 to 7, centre on x = 0\nupright1 = block(-7, 7, -20, -10, 0, 60)\n\n# upright cheek 2: width 15 mm, so x from -7 to 7, centre on x = 0\nupright2 = block(-7, 7, 10, 20, 0, 60)\n\n# screw hole: diameter 9, along the z axis, centre at x = -42, y = 0\nscrew_hole1 = rod_z(9, -42, 0, -1, 12)\n\n# screw hole: diameter 9, along the z axis, centre at x = 42, y = 0\nscrew_hole2 = rod_z(9, 42, 0, -1, 12)\n\n# pin hole: diameter 10, along the y axis, centre at x = 0, z = 45\npin_hole = rod_y(10, 0, 45, -55, 55)\n\n# slot between the cheeks: x from -55 to 55, y from -10 to 10, z from 12 to 60\nslot = block(-55, 55, -10, 10, 12, 60)\n\n# combine all parts\nresult = base_plate.union(upright1).union(upright2).cut(screw_hole1).cut(screw_hole2).cut(pin_hole).cut(slot)\n```",
+ "code": "# base plate: 12 mm thick, so z from 0 to 12\nbase_plate = block(-55, 55, -20, 20, 0, 12)\n\n# upright cheek 1: width 15 mm, so x from -7 to 7, centre on x = 0\nupright1 = block(-7, 7, -20, -10, 0, 60)\n\n# upright cheek 2: width 15 mm, so x from -7 to 7, centre on x = 0\nupright2 = block(-7, 7, 10, 20, 0, 60)\n\n# screw hole: diameter 9, along the z axis, centre at x = -42, y = 0\nscrew_hole1 = rod_z(9, -42, 0, -1, 12)\n\n# screw hole: diameter 9, along the z axis, centre at x = 42, y = 0\nscrew_hole2 = rod_z(9, 42, 0, -1, 12)\n\n# pin hole: diameter 10, along the y axis, centre at x = 0, z = 45\npin_hole = rod_y(10, 0, 45, -55, 55)\n\n# slot between the cheeks: x from -55 to 55, y from -10 to 10, z from 12 to 60\nslot = block(-55, 55, -10, 10, 12, 60)\n\n# combine all parts\nresult = base_plate.union(upright1).union(upright2).cut(screw_hole1).cut(screw_hole2).cut(pin_hole).cut(slot)\n",
+ "report": {
+  "passed": true,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   },
+   "strength": {
+    "ok": true,
+    "problems": []
+   },
+   "stiffness": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 495.67,
+  "volume": 63142.4,
+  "box": [
+   [
+    -55.0,
+    55.0
+   ],
+   [
+    -20.0,
+    20.0
+   ],
+   [
+    -0.0,
+    60.0
+   ]
+  ],
+  "sim": {
+   "stress": 48.92531248516463,
+   "at": [
+    5.0,
+    19.0,
+    45.6
+   ],
+   "raw_peak": 48.92531248516463,
+   "bend": 0.008705903479825007,
+   "nodes": 8088,
+   "elements": 4263,
+   "size": 7.116129128863533,
+   "force_error": 6.821210263296962e-13,
+   "allowed": 94.0,
+   "factor": 4.803239633293253
+  },
+  "seconds": 7.2
+ },
+ "next": [
+  "# base plate: 12 mm thick, so z from 0 to 12\nbase_plate = block(-55, 55, -20, 20, 0, 12)\n\n# upright cheek 1: width 15 mm, so x from -7 to 7, centre on x = 0\nupright1 = block(-7, 7, -20, -10, 0, 60)\n\n# upright cheek 2: width 15 mm, so x from -7 to 7, centre on x = 0\nupright2 = block(-7, 7, 10, 20, 0, 60)\n\n# screw hole: diameter 9, along the z axis, centre at x = -42, y = 0\nscrew_hole1 = rod_z(9, -42, 0, -1, 12)\n\n# screw hole: diameter 9, along the z axis, centre at x = 42, y = 0\nscrew_hole2 = rod_z(9, 42, 0, -1, 12)\n\n# pin hole: diameter 10, along the y axis, centre at x = 0, z = 45\npin_hole = rod_y(10, 0, 45, -55, 55)\n\n# slot between the cheeks: x from -55 to 55, y from -10 to 10, z from 12 to 60\nslot = block(-55, 55, -10, 10, 12, 60)\n\n# combine all parts\nresult = base_plate.union(upright1).union(upright2).cut(screw_hole1).cut(screw_hole2).cut(pin_hole).cut(slot)\n",
+  {
+   "passed": true,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    },
+    "strength": {
+     "ok": true,
+     "problems": []
+    },
+    "stiffness": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 495.67,
+   "volume": 63142.4,
+   "box": [
+    [
+     -55.0,
+     55.0
+    ],
+    [
+     -20.0,
+     20.0
+    ],
+    [
+     -0.0,
+     60.0
+    ]
+   ],
+   "sim": {
+    "stress": 48.92531248516463,
+    "at": [
+     5.0,
+     19.0,
+     45.6
+    ],
+    "raw_peak": 48.92531248516463,
+    "bend": 0.008705903479825007,
+    "nodes": 8088,
+    "elements": 4263,
+    "size": 7.116129128863533,
+    "force_error": 6.821210263296962e-13,
+    "allowed": 94.0,
+    "factor": 4.803239633293253
+   },
+   "seconds": 7.2
+  }
+ ],
+ "seconds": 44.0
+}

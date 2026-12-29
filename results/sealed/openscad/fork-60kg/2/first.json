@@ -1,0 +1,117 @@
+{
+ "number": 0,
+ "answer": "The base plate will be 10 mm thick, the cheeks will be 8 mm thick. The width of the cheeks along x will be 30 mm.\n\n```openscad\ndifference() {\n  union() {\n    // base plate: 10 mm thick, so z from 0 to 10\n    block(-45, 45, -17, 17, 0, 10);\n    // right cheek: 8 mm thick, so x from 0 to 38\n    block(20, 45, -17, 17, 0, 50);\n    // left cheek: 8 mm thick, so x from -38 to 0\n    block(-45, -20, -17, 17, 0, 50);\n  }\n  // screw hole: diameter 7, along the z axis, centre at x = -34, y = 0\n  rod_z(7, -34, 0, -1, 45);\n  // screw hole: diameter 7, along the z axis, centre at x = 34, y = 0\n  rod_z(7, 34, 0, -1, 45);\n  // pin hole: diameter 8, along the y axis, centre at x = 0, z = 38\n  rod_y(8, 0, 38, -1, 17);\n}\n```",
+ "code": "difference() {\n  union() {\n    // base plate: 10 mm thick, so z from 0 to 10\n    block(-45, 45, -17, 17, 0, 10);\n    // right cheek: 8 mm thick, so x from 0 to 38\n    block(20, 45, -17, 17, 0, 50);\n    // left cheek: 8 mm thick, so x from -38 to 0\n    block(-45, -20, -17, 17, 0, 50);\n  }\n  // screw hole: diameter 7, along the z axis, centre at x = -34, y = 0\n  rod_z(7, -34, 0, -1, 45);\n  // screw hole: diameter 7, along the z axis, centre at x = 34, y = 0\n  rod_z(7, 34, 0, -1, 45);\n  // pin hole: diameter 8, along the y axis, centre at x = 0, z = 38\n  rod_y(8, 0, 38, -1, 17);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the screw hole (diameter 7, along z, at x = -34, y = 0) is missing or blocked",
+     "the screw hole (diameter 7, along z, at x = 34, y = 0) is missing or blocked",
+     "the pin hole (diameter 8, along y, at x = 0, z = 38) is too large, open at the side or in the wrong place"
+    ]
+   },
+   "shape": {
+    "ok": false,
+    "problems": [
+     "the slot between the cheeks must stay empty, but 57% of it is filled"
+    ]
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 257.0 g, but may weigh 69 g at most"
+    ]
+   }
+  },
+  "weight": 256.99,
+  "volume": 95183.3,
+  "box": [
+   [
+    -45.0,
+    45.0
+   ],
+   [
+    -17.0,
+    17.0
+   ],
+   [
+    -0.0,
+    50.0
+   ]
+  ],
+  "seconds": 0.7
+ },
+ "next": [
+  "difference() {\n  union() {\n    // base plate: 10 mm thick, so z from 0 to 10\n    block(-45, 45, -17, 17, 0, 10);\n    // right cheek: 8 mm thick, so x from 0 to 38\n    block(20, 45, -17, 17, 0, 50);\n    // left cheek: 8 mm thick, so x from -38 to 0\n    block(-45, -20, -17, 17, 0, 50);\n  }\n  // screw hole: diameter 7, along the z axis, centre at x = -34, y = 0\n  rod_z(7, -34, 0, -1, 45);\n  // screw hole: diameter 7, along the z axis, centre at x = 34, y = 0\n  rod_z(7, 34, 0, -1, 45);\n  // pin hole: diameter 8, along the y axis, centre at x = 0, z = 38\n  rod_y(8, 0, 38, -1, 17);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the screw hole (diameter 7, along z, at x = -34, y = 0) is missing or blocked",
+      "the screw hole (diameter 7, along z, at x = 34, y = 0) is missing or blocked",
+      "the pin hole (diameter 8, along y, at x = 0, z = 38) is too large, open at the side or in the wrong place"
+     ]
+    },
+    "shape": {
+     "ok": false,
+     "problems": [
+      "the slot between the cheeks must stay empty, but 57% of it is filled"
+     ]
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 257.0 g, but may weigh 69 g at most"
+     ]
+    }
+   },
+   "weight": 256.99,
+   "volume": 95183.3,
+   "box": [
+    [
+     -45.0,
+     45.0
+    ],
+    [
+     -17.0,
+     17.0
+    ],
+    [
+     -0.0,
+     50.0
+    ]
+   ],
+   "seconds": 0.7
+  }
+ ],
+ "seconds": 35.0
+}

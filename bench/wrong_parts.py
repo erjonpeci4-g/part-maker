@@ -6,10 +6,24 @@ python -m bench.wrong_parts join       (on the laptop, writes results/grader-tes
 import json, re, sys, tempfile
 from pathlib import Path
 
+from maker import families
 from maker.families import MATERIALS, box, hole_rods, make, program, reference, rod
+from maker.roundness import round_places
 
 HERE = Path(__file__).resolve().parent.parent
 END = 'result'
+
+
+def square(s):
+    """The good part, but every round piece is square. The holes stay as they are."""
+    cuts, kept = hole_rods('cq', s), families.rod
+    families.rod = lambda k, axis, d, at, lo, hi: box(k, *{'x': (lo, hi, at[0] - d / 2, at[0] + d / 2, at[1] - d / 2, at[1] + d / 2),
+                                                            'z': (at[0] - d / 2, at[0] + d / 2, at[1] - d / 2, at[1] + d / 2, lo, hi)}[axis])
+    try:
+        solids, more = getattr(families, s['family'] + '_ref')('cq', s, s['ref'])
+    finally:
+        families.rod = kept
+    return program('cq', solids, more + cuts)
 
 
 def cases(s):
@@ -36,6 +50,8 @@ def cases(s):
                                'result = result.cut(cq.Workplane("XY").box(12, 12, 200).translate((b.xmax - 6, b.ymax - 6, 0))).union('
                                'cq.Workplane("XY").box(3, 3, 1).translate((b.xmax - 1.5, b.ymax - 1.5, b.zmax - 0.5)))\n', ['solid'])
     out['cut in two halves'] = ('openscad', 'difference() {\n' + reference(s, 'scad') + f'translate([{(x[0] + x[1]) / 2 + 6}, -500, -500]) cube([0.6, 1000, 1000]);\n}}\n', ['solid'])
+    if round_places(s):
+        out['square instead of round'] = ('cadquery', square(s), ['shape'])
     top = z[1] if 'z' not in s['free'] else max(2.0, ref.get('t', 5))
     out['a solid block'] = ('cadquery', program('cq', [box('cq', *x, *y, z[0], z[1])], hole_rods('cq', s)), ['weight', 'shape'])
     out['an empty outline'] = ('cadquery', 'import cadquery as cq\nresult = cq.Workplane("XY")\n', ['runs', 'solid'])

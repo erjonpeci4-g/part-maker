@@ -1,0 +1,39 @@
+{
+ "number": 3,
+ "answer": "The thicknesses are as follows:\n- Feet: 8 mm\n- Walls: 10 mm\n- Top: 10 mm\n\n```python\n# left foot: 8 mm thick, so x from -60 to -52\nleft_foot = block(-60, -52, -20, 20, 0, 8)\n# right foot: 8 mm thick, so x from 52 to 60\nright_foot = block(52, 60, -20, 20, 0, 8)\n# left wall: 10 mm thick, so x from -52 to -42\nleft_wall = block(-52, -42, -20, 20, 0, 36)\n# right wall: 10 mm thick, so x from 42 to 52\nright_wall = block(42, 52, -20, 20, 0, 36)\n# top: 10 mm thick, so z from 45 to 55\ntop = block(-25, 25, -20, 20, 45, 55)\n# tunnel: x from -25 to 25, y from -20 to 20, z from 0 to 36\ntunnel = block(-25, 25, -20, 20, 0, 36)\n# screw hole: diameter 7, along the z axis, centre at x = -48, y = 0\nscrew_hole = rod_z(7, -48, 0, -1, 36)\n# screw hole: diameter 7, along the z axis, centre at x = 48, y = 0\nscrew_hole2 = rod_z(7, 48, 0, -1, 36)\nresult = left_foot.union(right_foot).union(left_wall).union(right_wall).union(top).cut(tunnel).cut(screw_hole).cut(screw_hole2)\n```\n\n- The left foot starts at x = -60 and ends at x = -52.\n- The right foot starts at x = 52 and ends at x = 60.\n- The left wall starts at x = -52 and ends at x = -42.\n- The right wall starts at x = 42 and ends at x = 52.\n- The top starts at z = 45 and ends at z = 55.\n- The tunnel starts at x = -25 and ends at x = 25.",
+ "code": "# left foot: 8 mm thick, so x from -60 to -52\nleft_foot = block(-60, -52, -20, 20, 0, 8)\n# right foot: 8 mm thick, so x from 52 to 60\nright_foot = block(52, 60, -20, 20, 0, 8)\n# left wall: 10 mm thick, so x from -52 to -42\nleft_wall = block(-52, -42, -20, 20, 0, 36)\n# right wall: 10 mm thick, so x from 42 to 52\nright_wall = block(42, 52, -20, 20, 0, 36)\n# top: 10 mm thick, so z from 45 to 55\ntop = block(-25, 25, -20, 20, 45, 55)\n# tunnel: x from -25 to 25, y from -20 to 20, z from 0 to 36\ntunnel = block(-25, 25, -20, 20, 0, 36)\n# screw hole: diameter 7, along the z axis, centre at x = -48, y = 0\nscrew_hole = rod_z(7, -48, 0, -1, 36)\n# screw hole: diameter 7, along the z axis, centre at x = 48, y = 0\nscrew_hole2 = rod_z(7, 48, 0, -1, 36)\nresult = left_foot.union(right_foot).union(left_wall).union(right_wall).union(top).cut(tunnel).cut(screw_hole).cut(screw_hole2)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 3 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# left foot: 8 mm thick, so x from -60 to -52\nleft_foot = block(-60, -52, -20, 20, 0, 8)\n# right foot: 8 mm thick, so x from 52 to 60\nright_foot = block(52, 60, -20, 20, 0, 8)\n# left wall: 10 mm thick, so x from -52 to -42\nleft_wall = block(-52, -42, -20, 20, 0, 36)\n# right wall: 10 mm thick, so x from 42 to 52\nright_wall = block(42, 52, -20, 20, 0, 36)\n# top: 10 mm thick, so z from 45 to 55\ntop = block(-25, 25, -20, 20, 45, 55)\n# tunnel: x from -25 to 25, y from -20 to 20, z from 0 to 36\ntunnel = block(-25, 25, -20, 20, 0, 36)\n# screw hole: diameter 7, along the z axis, centre at x = -48, y = 0\nscrew_hole = rod_z(7, -48, 0, -1, 36)\n# screw hole: diameter 7, along the z axis, centre at x = 48, y = 0\nscrew_hole2 = rod_z(7, 48, 0, -1, 36)\nresult = left_foot.union(right_foot).union(left_wall).union(right_wall).union(top).cut(tunnel).cut(screw_hole).cut(screw_hole2)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 3 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 45.9
+}

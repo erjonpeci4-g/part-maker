@@ -1,0 +1,39 @@
+{
+ "number": 1,
+ "answer": "Change the thickness of the hub, end, and arm to 5 mm each to ensure they are one connected body. \n\n```python\n# round hub: 36 mm outer diameter, 5 mm thick, so z from 0 to 5\nhub = block(-18, 18, -18, 18, 0, 5)\n# round end: 22 mm outer diameter, 5 mm thick, so z from 0 to 5\nend = block(110, 130, -11, 11, 0, 5)\n# straight arm: 100 mm length, 5 mm thick, so z from 0 to 5\narm = block(0, 100, -2.5, 2.5, 0, 5)\n# shaft hole: 16 mm diameter, straight through\nshaft_hole = rod_z(16, 0, 0, -1, 21)\n# end hole: 8 mm diameter, straight through\nend_hole = rod_z(8, 120, 0, -1, 21)\n\nresult = hub.union(end).union(arm).cut(shaft_hole).cut(end_hole)\n```",
+ "code": "# round hub: 36 mm outer diameter, 5 mm thick, so z from 0 to 5\nhub = block(-18, 18, -18, 18, 0, 5)\n# round end: 22 mm outer diameter, 5 mm thick, so z from 0 to 5\nend = block(110, 130, -11, 11, 0, 5)\n# straight arm: 100 mm length, 5 mm thick, so z from 0 to 5\narm = block(0, 100, -2.5, 2.5, 0, 5)\n# shaft hole: 16 mm diameter, straight through\nshaft_hole = rod_z(16, 0, 0, -1, 21)\n# end hole: 8 mm diameter, straight through\nend_hole = rod_z(8, 120, 0, -1, 21)\n\nresult = hub.union(end).union(arm).cut(shaft_hole).cut(end_hole)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# round hub: 36 mm outer diameter, 5 mm thick, so z from 0 to 5\nhub = block(-18, 18, -18, 18, 0, 5)\n# round end: 22 mm outer diameter, 5 mm thick, so z from 0 to 5\nend = block(110, 130, -11, 11, 0, 5)\n# straight arm: 100 mm length, 5 mm thick, so z from 0 to 5\narm = block(0, 100, -2.5, 2.5, 0, 5)\n# shaft hole: 16 mm diameter, straight through\nshaft_hole = rod_z(16, 0, 0, -1, 21)\n# end hole: 8 mm diameter, straight through\nend_hole = rod_z(8, 120, 0, -1, 21)\n\nresult = hub.union(end).union(arm).cut(shaft_hole).cut(end_hole)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 32.9
+}

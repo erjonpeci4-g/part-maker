@@ -1,0 +1,153 @@
+{
+ "number": 3,
+ "answer": "The foot will have a thickness of 6 mm, and the post will have a diameter of 20 mm.\n\n```python\n# Foot: 6 mm thick, so z from 0 to 6\nfoot = block(-35, 35, -35, 35, 0, 6)\n\n# Post: 20 mm diameter, so d = 20\npost = rod_z(20, 0, 0, 0, 100)\n\n# Screw holes: diameter 5\nhole1 = rod_z(5, -19, -19, -6, 106)\nhole2 = rod_z(5, -19, 19, -6, 106)\nhole3 = rod_z(5, 19, -19, -6, 106)\nhole4 = rod_z(5, 19, 19, -6, 106)\n\n# Combine the foot and post\nresult = foot.union(post)\n\n# Cut the screw holes through the post\nresult = result.cut(hole1)\nresult = result.cut(hole2)\nresult = result.cut(hole3)\nresult = result.cut(hole4)\n```\n\nThis design ensures that the post and foot are connected and that the screw holes are correctly positioned. The post is thick enough to withstand the sideways push and is not covered by the screw holes.",
+ "code": "# Foot: 6 mm thick, so z from 0 to 6\nfoot = block(-35, 35, -35, 35, 0, 6)\n\n# Post: 20 mm diameter, so d = 20\npost = rod_z(20, 0, 0, 0, 100)\n\n# Screw holes: diameter 5\nhole1 = rod_z(5, -19, -19, -6, 106)\nhole2 = rod_z(5, -19, 19, -6, 106)\nhole3 = rod_z(5, 19, -19, -6, 106)\nhole4 = rod_z(5, 19, 19, -6, 106)\n\n# Combine the foot and post\nresult = foot.union(post)\n\n# Cut the screw holes through the post\nresult = result.cut(hole1)\nresult = result.cut(hole2)\nresult = result.cut(hole3)\nresult = result.cut(hole4)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 157.8 g, but may weigh 73 g at most"
+    ]
+   },
+   "strength": {
+    "ok": true,
+    "problems": []
+   },
+   "stiffness": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 157.84,
+  "volume": 58459.7,
+  "box": [
+   [
+    -35.0,
+    35.0
+   ],
+   [
+    -35.0,
+    35.0
+   ],
+   [
+    -0.0,
+    100.0
+   ]
+  ],
+  "sim": {
+   "stress": 9.490873121637982,
+   "at": [
+    10.0,
+    -0.0,
+    8.2
+   ],
+   "raw_peak": 16.231430613196604,
+   "bend": 0.05890944228227973,
+   "nodes": 20713,
+   "elements": 11625,
+   "size": 6.640847570326253,
+   "force_error": 1.4210854715202004e-14,
+   "allowed": 120.0,
+   "factor": 25.287452157887408
+  },
+  "seconds": 18.1
+ },
+ "next": [
+  "# Foot: 6 mm thick, so z from 0 to 6\nfoot = block(-35, 35, -35, 35, 0, 6)\n\n# Post: 20 mm diameter, so d = 20\npost = rod_z(20, 0, 0, 0, 100)\n\n# Screw holes: diameter 5\nhole1 = rod_z(5, -19, -19, -6, 106)\nhole2 = rod_z(5, -19, 19, -6, 106)\nhole3 = rod_z(5, 19, -19, -6, 106)\nhole4 = rod_z(5, 19, 19, -6, 106)\n\n# Combine the foot and post\nresult = foot.union(post)\n\n# Cut the screw holes through the post\nresult = result.cut(hole1)\nresult = result.cut(hole2)\nresult = result.cut(hole3)\nresult = result.cut(hole4)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 157.8 g, but may weigh 73 g at most"
+     ]
+    },
+    "strength": {
+     "ok": true,
+     "problems": []
+    },
+    "stiffness": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 157.84,
+   "volume": 58459.7,
+   "box": [
+    [
+     -35.0,
+     35.0
+    ],
+    [
+     -35.0,
+     35.0
+    ],
+    [
+     -0.0,
+     100.0
+    ]
+   ],
+   "sim": {
+    "stress": 9.490873121637982,
+    "at": [
+     10.0,
+     -0.0,
+     8.2
+    ],
+    "raw_peak": 16.231430613196604,
+    "bend": 0.05890944228227973,
+    "nodes": 20713,
+    "elements": 11625,
+    "size": 6.640847570326253,
+    "force_error": 1.4210854715202004e-14,
+    "allowed": 120.0,
+    "factor": 25.287452157887408
+   },
+   "seconds": 18.1
+  }
+ ],
+ "seconds": 44.9
+}

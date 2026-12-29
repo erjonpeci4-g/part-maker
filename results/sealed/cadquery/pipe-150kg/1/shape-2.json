@@ -1,0 +1,39 @@
+{
+ "number": 2,
+ "answer": "Change the thickness of the tunnel to 40 mm to ensure it is one connected body. \n\n```python\n# left foot: x from -60 to -30, y from -20 to 20, z from 0 to 5\nleft_foot = block(-60, -30, -20, 20, 0, 5)\n# right foot: x from 30 to 60, y from -20 to 20, z from 0 to 5\nright_foot = block(30, 60, -20, 20, 0, 5)\n# tunnel: x from -25 to 25, y from -20 to 20, z from 0 to 40\ntunnel = block(-25, 25, -20, 20, 0, 40)\n# left wall: 4 mm thick, so x from -26 to -22\nleft_wall = block(-26, -22, -20, 20, 5, 45)\n# right wall: 4 mm thick, so x from 22 to 26\nright_wall = block(22, 26, -20, 20, 5, 45)\n# top: 4 mm thick, so z from 45 to 49\ntop = block(-25, 25, -20, 20, 45, 49)\n# screw hole: diameter 7, along the z axis, centre at x = -48, y = 0\nscrew_hole_left = rod_z(7, -48, 0, -1, 26)\n# screw hole: diameter 7, along the z axis, centre at x = 48, y = 0\nscrew_hole_right = rod_z(7, 48, 0, -1, 26)\nresult = (left_foot + right_foot + tunnel + left_wall + right_wall + top\n          - screw_hole_left - screw_hole_right)\n```",
+ "code": "# left foot: x from -60 to -30, y from -20 to 20, z from 0 to 5\nleft_foot = block(-60, -30, -20, 20, 0, 5)\n# right foot: x from 30 to 60, y from -20 to 20, z from 0 to 5\nright_foot = block(30, 60, -20, 20, 0, 5)\n# tunnel: x from -25 to 25, y from -20 to 20, z from 0 to 40\ntunnel = block(-25, 25, -20, 20, 0, 40)\n# left wall: 4 mm thick, so x from -26 to -22\nleft_wall = block(-26, -22, -20, 20, 5, 45)\n# right wall: 4 mm thick, so x from 22 to 26\nright_wall = block(22, 26, -20, 20, 5, 45)\n# top: 4 mm thick, so z from 45 to 49\ntop = block(-25, 25, -20, 20, 45, 49)\n# screw hole: diameter 7, along the z axis, centre at x = -48, y = 0\nscrew_hole_left = rod_z(7, -48, 0, -1, 26)\n# screw hole: diameter 7, along the z axis, centre at x = 48, y = 0\nscrew_hole_right = rod_z(7, 48, 0, -1, 26)\nresult = (left_foot + right_foot + tunnel + left_wall + right_wall + top\n          - screw_hole_left - screw_hole_right)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 3 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# left foot: x from -60 to -30, y from -20 to 20, z from 0 to 5\nleft_foot = block(-60, -30, -20, 20, 0, 5)\n# right foot: x from 30 to 60, y from -20 to 20, z from 0 to 5\nright_foot = block(30, 60, -20, 20, 0, 5)\n# tunnel: x from -25 to 25, y from -20 to 20, z from 0 to 40\ntunnel = block(-25, 25, -20, 20, 0, 40)\n# left wall: 4 mm thick, so x from -26 to -22\nleft_wall = block(-26, -22, -20, 20, 5, 45)\n# right wall: 4 mm thick, so x from 22 to 26\nright_wall = block(22, 26, -20, 20, 5, 45)\n# top: 4 mm thick, so z from 45 to 49\ntop = block(-25, 25, -20, 20, 45, 49)\n# screw hole: diameter 7, along the z axis, centre at x = -48, y = 0\nscrew_hole_left = rod_z(7, -48, 0, -1, 26)\n# screw hole: diameter 7, along the z axis, centre at x = 48, y = 0\nscrew_hole_right = rod_z(7, 48, 0, -1, 26)\nresult = (left_foot + right_foot + tunnel + left_wall + right_wall + top\n          - screw_hole_left - screw_hole_right)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 3 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 42.8
+}

@@ -1,0 +1,39 @@
+{
+ "number": 1,
+ "answer": "Feet thickness: 6 mm  \nWall thickness: 6 mm  \nTop thickness: 6 mm\n\n```python\n# Foot on the left side, from x = -45 to x = -39\nleft_foot = block(-45, -39, -15, 15, 0, 6)\n# Foot on the right side, from x = 39 to x = 45\nright_foot = block(39, 45, -15, 15, 0, 6)\n# Wall on the left side, from x = -39 to x = -17\nleft_wall = block(-39, -17, -15, 15, 0, 6)\n# Wall on the right side, from x = 17 to x = 39\nright_wall = block(17, 39, -15, 15, 0, 6)\n# Top, from x = -17 to x = 17\ntop = block(-17, 17, -15, 15, 34, 40)\n# Tunnel for the pipe, from x = -17 to x = 17, y = -15 to 15, z = 0 to 26\ntunnel = block(-17, 17, -15, 15, 0, 26)\n# Screw hole on the left side\nscrew_hole_left = rod_z(5, -37, 0, -1, 6)\n# Screw hole on the right side\nscrew_hole_right = rod_z(5, 37, 0, -1, 6)\n\nresult = left_foot.union(right_foot).union(left_wall).union(right_wall).union(top).cut(tunnel).cut(screw_hole_left).cut(screw_hole_right)\n```",
+ "code": "# Foot on the left side, from x = -45 to x = -39\nleft_foot = block(-45, -39, -15, 15, 0, 6)\n# Foot on the right side, from x = 39 to x = 45\nright_foot = block(39, 45, -15, 15, 0, 6)\n# Wall on the left side, from x = -39 to x = -17\nleft_wall = block(-39, -17, -15, 15, 0, 6)\n# Wall on the right side, from x = 17 to x = 39\nright_wall = block(17, 39, -15, 15, 0, 6)\n# Top, from x = -17 to x = 17\ntop = block(-17, 17, -15, 15, 34, 40)\n# Tunnel for the pipe, from x = -17 to x = 17, y = -15 to 15, z = 0 to 26\ntunnel = block(-17, 17, -15, 15, 0, 26)\n# Screw hole on the left side\nscrew_hole_left = rod_z(5, -37, 0, -1, 6)\n# Screw hole on the right side\nscrew_hole_right = rod_z(5, 37, 0, -1, 6)\n\nresult = left_foot.union(right_foot).union(left_wall).union(right_wall).union(top).cut(tunnel).cut(screw_hole_left).cut(screw_hole_right)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 3 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# Foot on the left side, from x = -45 to x = -39\nleft_foot = block(-45, -39, -15, 15, 0, 6)\n# Foot on the right side, from x = 39 to x = 45\nright_foot = block(39, 45, -15, 15, 0, 6)\n# Wall on the left side, from x = -39 to x = -17\nleft_wall = block(-39, -17, -15, 15, 0, 6)\n# Wall on the right side, from x = 17 to x = 39\nright_wall = block(17, 39, -15, 15, 0, 6)\n# Top, from x = -17 to x = 17\ntop = block(-17, 17, -15, 15, 34, 40)\n# Tunnel for the pipe, from x = -17 to x = 17, y = -15 to 15, z = 0 to 26\ntunnel = block(-17, 17, -15, 15, 0, 26)\n# Screw hole on the left side\nscrew_hole_left = rod_z(5, -37, 0, -1, 6)\n# Screw hole on the right side\nscrew_hole_right = rod_z(5, 37, 0, -1, 6)\n\nresult = left_foot.union(right_foot).union(left_wall).union(right_wall).union(top).cut(tunnel).cut(screw_hole_left).cut(screw_hole_right)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 3 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 43.4
+}

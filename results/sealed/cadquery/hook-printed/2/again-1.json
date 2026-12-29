@@ -1,0 +1,31 @@
+{
+ "number": 1,
+ "answer": "The wall plate is 10 mm thick, and the peg has a diameter of 10 mm.\n\n```python\n# wall plate: 10 mm thick, so x from 0 to 10\nwall_plate = block(0, 10, -25, 25, -45, 45)\n# peg: 10 mm diameter, so it sticks out of the plate to x = 60\npeg = block(0, 60, -25, 25, 0, 0)\nresult = wall_plate.union(peg)\n# screw hole: diameter 5, along the x axis, centre at y = 0, z = -36\nresult = result.cut(rod_x(5, 0, -36, -1, 10))\n# screw hole: diameter 5, along the x axis, centre at y = 0, z = 36\nresult = result.cut(rod_x(5, 0, 36, -1, 10))\n```\n\nThe wall plate is 10 mm thick, and the peg has a diameter of 10 mm. The screw holes are 5 mm in diameter.",
+ "code": "# wall plate: 10 mm thick, so x from 0 to 10\nwall_plate = block(0, 10, -25, 25, -45, 45)\n# peg: 10 mm diameter, so it sticks out of the plate to x = 60\npeg = block(0, 60, -25, 25, 0, 0)\nresult = wall_plate.union(peg)\n# screw hole: diameter 5, along the x axis, centre at y = 0, z = -36\nresult = result.cut(rod_x(5, 0, -36, -1, 10))\n# screw hole: diameter 5, along the x axis, centre at y = 0, z = 36\nresult = result.cut(rod_x(5, 0, 36, -1, 10))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": false,
+    "problems": [
+     "ValueError: block(0, 60, -25, 25, 0, 0) has no thickness along z: z0 = 0 and z1 = 0, but z1 must be larger than z0 (line 6)"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# wall plate: 10 mm thick, so x from 0 to 10\nwall_plate = block(0, 10, -25, 25, -45, 45)\n# peg: 10 mm diameter, so it sticks out of the plate to x = 60\npeg = block(0, 60, -25, 25, 0, 0)\nresult = wall_plate.union(peg)\n# screw hole: diameter 5, along the x axis, centre at y = 0, z = -36\nresult = result.cut(rod_x(5, 0, -36, -1, 10))\n# screw hole: diameter 5, along the x axis, centre at y = 0, z = 36\nresult = result.cut(rod_x(5, 0, 36, -1, 10))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": false,
+     "problems": [
+      "ValueError: block(0, 60, -25, 25, 0, 0) has no thickness along z: z0 = 0 and z1 = 0, but z1 must be larger than z0 (line 6)"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 23.8
+}

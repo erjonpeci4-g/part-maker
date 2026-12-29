@@ -1,0 +1,39 @@
+{
+ "number": 2,
+ "answer": "To ensure the bridge can hold the load without exceeding the specified stress and stiffness, we will choose the following thicknesses:\n- Feet: 10 mm\n- Walls: 5 mm\n- Top: 10 mm\n\n```python\n# Two flat feet lying on z = 0, one on each side\nleft_foot = block(-60, -50, -20, 20, 0, 10)\nright_foot = block(50, 60, -20, 20, 0, 10)\nresult = left_foot.union(right_foot)\n\n# Two upright walls, one on each side of the tunnel\nleft_wall = block(-50, -25, -20, 20, 0, 36)\nright_wall = block(25, 50, -20, 20, 0, 36)\nresult = result.union(left_wall).union(right_wall)\n\n# A flat top whose upper face lies on z = 45, at least from x = -25 to 25\ntop = block(-25, 25, -20, 20, 45, 55)\nresult = result.union(top)\n\n# Tunnel for the pipe\ntunnel = block(-25, 25, -20, 20, 0, 36)\nresult = result.cut(tunnel)\n\n# Screw holes: diameter 7, along the z axis, centre at x = -48, y = 0\nscrew_hole_left = rod_z(7, -48, 0, -1, 50)\nscrew_hole_right = rod_z(7, 48, 0, -1, 50)\nresult = result.cut(screw_hole_left).cut(screw_hole_right)\n```\n\nExplanation:\n- Feet are 10 mm thick to ensure they can support the load.\n- Walls are 5 mm thick to provide sufficient support and stiffness.\n- The top is 10 mm thick to ensure it can distribute the load evenly.\n- The tunnel is cut out to allow for the pipe to pass through.\n- Screw holes are cut through the entire structure to allow for the installation of the screws.",
+ "code": "# Two flat feet lying on z = 0, one on each side\nleft_foot = block(-60, -50, -20, 20, 0, 10)\nright_foot = block(50, 60, -20, 20, 0, 10)\nresult = left_foot.union(right_foot)\n\n# Two upright walls, one on each side of the tunnel\nleft_wall = block(-50, -25, -20, 20, 0, 36)\nright_wall = block(25, 50, -20, 20, 0, 36)\nresult = result.union(left_wall).union(right_wall)\n\n# A flat top whose upper face lies on z = 45, at least from x = -25 to 25\ntop = block(-25, 25, -20, 20, 45, 55)\nresult = result.union(top)\n\n# Tunnel for the pipe\ntunnel = block(-25, 25, -20, 20, 0, 36)\nresult = result.cut(tunnel)\n\n# Screw holes: diameter 7, along the z axis, centre at x = -48, y = 0\nscrew_hole_left = rod_z(7, -48, 0, -1, 50)\nscrew_hole_right = rod_z(7, 48, 0, -1, 50)\nresult = result.cut(screw_hole_left).cut(screw_hole_right)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 3 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# Two flat feet lying on z = 0, one on each side\nleft_foot = block(-60, -50, -20, 20, 0, 10)\nright_foot = block(50, 60, -20, 20, 0, 10)\nresult = left_foot.union(right_foot)\n\n# Two upright walls, one on each side of the tunnel\nleft_wall = block(-50, -25, -20, 20, 0, 36)\nright_wall = block(25, 50, -20, 20, 0, 36)\nresult = result.union(left_wall).union(right_wall)\n\n# A flat top whose upper face lies on z = 45, at least from x = -25 to 25\ntop = block(-25, 25, -20, 20, 45, 55)\nresult = result.union(top)\n\n# Tunnel for the pipe\ntunnel = block(-25, 25, -20, 20, 0, 36)\nresult = result.cut(tunnel)\n\n# Screw holes: diameter 7, along the z axis, centre at x = -48, y = 0\nscrew_hole_left = rod_z(7, -48, 0, -1, 50)\nscrew_hole_right = rod_z(7, 48, 0, -1, 50)\nresult = result.cut(screw_hole_left).cut(screw_hole_right)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 3 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 35.8
+}

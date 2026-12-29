@@ -1,0 +1,105 @@
+{
+ "number": 2,
+ "answer": "**Base plate thickness: 4 mm**  \n**Upright tab width along x: 20 mm**  \n**Upright tab thickness along y: 10 mm**\n\n```python\n# base plate: 4 mm thick, so z from 0 to 4\nbase_plate = block(-70, 70, -45, 45, 0, 4)\n# upright tab: 20 mm wide along x, 10 mm thick along y, so x from -10 to 10 and y from -5 to 5\nupright_tab = block(-10, 10, -5, 5, 0, 90)\nresult = base_plate.union(upright_tab)\n# bolt holes: diameter 11 along z, centre at (-56, -32), (-56, 32), (56, -32), (56, 32)\nbolt_hole = rod_z(11, -56, -32, -1, 26).union(rod_z(11, -56, 32, -1, 26)).union(rod_z(11, 56, -32, -1, 26)).union(rod_z(11, 56, 32, -1, 26))\n# lifting hole: diameter 22 along y, centre at (0, 64)\nlifting_hole = rod_y(22, 0, 64, -1, 26)\nresult = result.cut(bolt_hole).cut(lifting_hole)\n```",
+ "code": "# base plate: 4 mm thick, so z from 0 to 4\nbase_plate = block(-70, 70, -45, 45, 0, 4)\n# upright tab: 20 mm wide along x, 10 mm thick along y, so x from -10 to 10 and y from -5 to 5\nupright_tab = block(-10, 10, -5, 5, 0, 90)\nresult = base_plate.union(upright_tab)\n# bolt holes: diameter 11 along z, centre at (-56, -32), (-56, 32), (56, -32), (56, 32)\nbolt_hole = rod_z(11, -56, -32, -1, 26).union(rod_z(11, -56, 32, -1, 26)).union(rod_z(11, 56, -32, -1, 26)).union(rod_z(11, 56, 32, -1, 26))\n# lifting hole: diameter 22 along y, centre at (0, 64)\nlifting_hole = rod_y(22, 0, 64, -1, 26)\nresult = result.cut(bolt_hole).cut(lifting_hole)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the lifting hole (diameter 22, along y, at x = 0, z = 64) is too small, partly blocked or in the wrong place"
+    ]
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 501.4,
+  "volume": 63872.7,
+  "box": [
+   [
+    -70.0,
+    70.0
+   ],
+   [
+    -45.0,
+    45.0
+   ],
+   [
+    -0.0,
+    90.0
+   ]
+  ],
+  "seconds": 0.3
+ },
+ "next": [
+  "# base plate: 4 mm thick, so z from 0 to 4\nbase_plate = block(-70, 70, -45, 45, 0, 4)\n# upright tab: 20 mm wide along x, 10 mm thick along y, so x from -10 to 10 and y from -5 to 5\nupright_tab = block(-10, 10, -5, 5, 0, 90)\nresult = base_plate.union(upright_tab)\n# bolt holes: diameter 11 along z, centre at (-56, -32), (-56, 32), (56, -32), (56, 32)\nbolt_hole = rod_z(11, -56, -32, -1, 26).union(rod_z(11, -56, 32, -1, 26)).union(rod_z(11, 56, -32, -1, 26)).union(rod_z(11, 56, 32, -1, 26))\n# lifting hole: diameter 22 along y, centre at (0, 64)\nlifting_hole = rod_y(22, 0, 64, -1, 26)\nresult = result.cut(bolt_hole).cut(lifting_hole)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the lifting hole (diameter 22, along y, at x = 0, z = 64) is too small, partly blocked or in the wrong place"
+     ]
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 501.4,
+   "volume": 63872.7,
+   "box": [
+    [
+     -70.0,
+     70.0
+    ],
+    [
+     -45.0,
+     45.0
+    ],
+    [
+     -0.0,
+     90.0
+    ]
+   ],
+   "seconds": 0.3
+  }
+ ],
+ "seconds": 41.4
+}

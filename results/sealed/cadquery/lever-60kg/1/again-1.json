@@ -1,0 +1,39 @@
+{
+ "number": 1,
+ "answer": "The arm width is 10 mm and the thickness is 10 mm. The material thickness is 10 mm.\n\n```python\n# Hub: outer diameter 44, centred on x = 0, y = 0, standing on z = 0\nhub = block(-22, 22, -10, 10, 0, 10)\n# End: outer diameter 28, centred on x = 160, y = 0, standing on z = 0\nend = block(150, 170, -10, 10, 0, 10)\n# Arm: width 10 mm, thickness 10 mm, joining hub and end, standing on z = 0\narm = block(-10, 170, -10, 10, 0, 10)\nresult = hub.union(end).union(arm)\n# Shaft hole: diameter 20, along the z axis, centre at x = 0, y = 0\nresult = result.cut(rod_z(20, 0, 0, -1, 21))\n# End hole: diameter 10, along the z axis, centre at x = 160, y = 0\nresult = result.cut(rod_z(10, 160, 0, -1, 17))\n```",
+ "code": "# Hub: outer diameter 44, centred on x = 0, y = 0, standing on z = 0\nhub = block(-22, 22, -10, 10, 0, 10)\n# End: outer diameter 28, centred on x = 160, y = 0, standing on z = 0\nend = block(150, 170, -10, 10, 0, 10)\n# Arm: width 10 mm, thickness 10 mm, joining hub and end, standing on z = 0\narm = block(-10, 170, -10, 10, 0, 10)\nresult = hub.union(end).union(arm)\n# Shaft hole: diameter 20, along the z axis, centre at x = 0, y = 0\nresult = result.cut(rod_z(20, 0, 0, -1, 21))\n# End hole: diameter 10, along the z axis, centre at x = 160, y = 0\nresult = result.cut(rod_z(10, 160, 0, -1, 17))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# Hub: outer diameter 44, centred on x = 0, y = 0, standing on z = 0\nhub = block(-22, 22, -10, 10, 0, 10)\n# End: outer diameter 28, centred on x = 160, y = 0, standing on z = 0\nend = block(150, 170, -10, 10, 0, 10)\n# Arm: width 10 mm, thickness 10 mm, joining hub and end, standing on z = 0\narm = block(-10, 170, -10, 10, 0, 10)\nresult = hub.union(end).union(arm)\n# Shaft hole: diameter 20, along the z axis, centre at x = 0, y = 0\nresult = result.cut(rod_z(20, 0, 0, -1, 21))\n# End hole: diameter 10, along the z axis, centre at x = 160, y = 0\nresult = result.cut(rod_z(10, 160, 0, -1, 17))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 16.7
+}

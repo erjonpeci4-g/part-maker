@@ -1,0 +1,113 @@
+{
+ "number": 1,
+ "answer": "Base plate thickness: 10 mm  \nUpright tab width along x: 20 mm  \nUpright tab thickness along y: 5 mm\n\n```python\n# base plate: 10 mm thick, so z from 0 to 10\nbase_plate = block(-45, 45, -30, 30, 0, 10)\n\n# upright tab: 20 mm wide along x and 5 mm thick along y, so x from -10 to 10, y from -2.5 to 2.5, z from 0 to 60\nupright_tab = block(-10, 10, -2.5, 2.5, 0, 60)\n\n# bolt holes: diameter 7, along the z axis\nbolt_hole = rod_z(7, -35, -20, -1, 45)\nbolt_hole = bolt_hole.cut(rod_z(7, -35, 20, -1, 45))\nbolt_hole = bolt_hole.cut(rod_z(7, 35, -20, -1, 45))\nbolt_hole = bolt_hole.cut(rod_z(7, 35, 20, -1, 45))\n\n# lifting hole: diameter 14, along the y axis\nlifting_hole = rod_y(14, 0, 43, -29, 29)\n\nresult = base_plate.union(upright_tab).cut(bolt_hole).cut(lifting_hole)\n```\n\nThe base plate is 10 mm thick, the upright tab is 20 mm wide along x and 5 mm thick along y, and the bolt holes and lifting hole are cut through accordingly. The part is one connected body with all holes cut last.",
+ "code": "# base plate: 10 mm thick, so z from 0 to 10\nbase_plate = block(-45, 45, -30, 30, 0, 10)\n\n# upright tab: 20 mm wide along x and 5 mm thick along y, so x from -10 to 10, y from -2.5 to 2.5, z from 0 to 60\nupright_tab = block(-10, 10, -2.5, 2.5, 0, 60)\n\n# bolt holes: diameter 7, along the z axis\nbolt_hole = rod_z(7, -35, -20, -1, 45)\nbolt_hole = bolt_hole.cut(rod_z(7, -35, 20, -1, 45))\nbolt_hole = bolt_hole.cut(rod_z(7, 35, -20, -1, 45))\nbolt_hole = bolt_hole.cut(rod_z(7, 35, 20, -1, 45))\n\n# lifting hole: diameter 14, along the y axis\nlifting_hole = rod_y(14, 0, 43, -29, 29)\n\nresult = base_plate.union(upright_tab).cut(bolt_hole).cut(lifting_hole)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the bolt hole (diameter 7, along z, at x = -35, y = 20) is missing or blocked",
+     "the bolt hole (diameter 7, along z, at x = 35, y = -20) is missing or blocked",
+     "the bolt hole (diameter 7, along z, at x = 35, y = 20) is missing or blocked"
+    ]
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 156.2 g, but may weigh 130 g at most"
+    ]
+   }
+  },
+  "weight": 156.18,
+  "volume": 57845.5,
+  "box": [
+   [
+    -45.0,
+    45.0
+   ],
+   [
+    -30.0,
+    30.0
+   ],
+   [
+    -0.0,
+    60.0
+   ]
+  ],
+  "seconds": 0.2
+ },
+ "next": [
+  "# base plate: 10 mm thick, so z from 0 to 10\nbase_plate = block(-45, 45, -30, 30, 0, 10)\n\n# upright tab: 20 mm wide along x and 5 mm thick along y, so x from -10 to 10, y from -2.5 to 2.5, z from 0 to 60\nupright_tab = block(-10, 10, -2.5, 2.5, 0, 60)\n\n# bolt holes: diameter 7, along the z axis\nbolt_hole = rod_z(7, -35, -20, -1, 45)\nbolt_hole = bolt_hole.cut(rod_z(7, -35, 20, -1, 45))\nbolt_hole = bolt_hole.cut(rod_z(7, 35, -20, -1, 45))\nbolt_hole = bolt_hole.cut(rod_z(7, 35, 20, -1, 45))\n\n# lifting hole: diameter 14, along the y axis\nlifting_hole = rod_y(14, 0, 43, -29, 29)\n\nresult = base_plate.union(upright_tab).cut(bolt_hole).cut(lifting_hole)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the bolt hole (diameter 7, along z, at x = -35, y = 20) is missing or blocked",
+      "the bolt hole (diameter 7, along z, at x = 35, y = -20) is missing or blocked",
+      "the bolt hole (diameter 7, along z, at x = 35, y = 20) is missing or blocked"
+     ]
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 156.2 g, but may weigh 130 g at most"
+     ]
+    }
+   },
+   "weight": 156.18,
+   "volume": 57845.5,
+   "box": [
+    [
+     -45.0,
+     45.0
+    ],
+    [
+     -30.0,
+     30.0
+    ],
+    [
+     -0.0,
+     60.0
+    ]
+   ],
+   "seconds": 0.2
+  }
+ ],
+ "seconds": 37.5
+}

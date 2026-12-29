@@ -1,0 +1,113 @@
+{
+ "number": 2,
+ "answer": "Change the thicknesses of the base plate and cheeks to 14 mm, and adjust the slot dimensions. Correct the pin hole dimensions and position.\n\n```python\n# Base plate: 14 mm thick, so z from 0 to 14\nbase_plate = block(-45, 45, -17, 17, 0, 14)\n# Upright cheek 1: 14 mm thick, so z from 0 to 14\ncheek1 = block(-20, 20, -17, -8, 0, 14)\n# Upright cheek 2: 14 mm thick, so z from 0 to 14\ncheek2 = block(-20, 20, 8, 17, 0, 14)\n# Screw hole 1: diameter 7, along the z axis, centre at x = -34, y = 0\nscrew_hole1 = rod_z(7, -34, 0, -1, 15)\n# Screw hole 2: diameter 7, along the z axis, centre at x = 34, y = 0\nscrew_hole2 = rod_z(7, 34, 0, -1, 15)\n# Pin hole: diameter 8, along the y axis, centre at x = 0, z = 38\npin_hole = rod_y(8, 0, 38, -1, 51)\n# Slot between the cheeks: x from -45 to 45, y from -8 to 8, z from 14 to 50\nslot = block(-45, 45, -8, 8, 14, 50)\nresult = base_plate.union(cheek1).union(cheek2).cut(screw_hole1).cut(screw_hole2).cut(pin_hole).cut(slot)\n```",
+ "code": "# Base plate: 14 mm thick, so z from 0 to 14\nbase_plate = block(-45, 45, -17, 17, 0, 14)\n# Upright cheek 1: 14 mm thick, so z from 0 to 14\ncheek1 = block(-20, 20, -17, -8, 0, 14)\n# Upright cheek 2: 14 mm thick, so z from 0 to 14\ncheek2 = block(-20, 20, 8, 17, 0, 14)\n# Screw hole 1: diameter 7, along the z axis, centre at x = -34, y = 0\nscrew_hole1 = rod_z(7, -34, 0, -1, 15)\n# Screw hole 2: diameter 7, along the z axis, centre at x = 34, y = 0\nscrew_hole2 = rod_z(7, 34, 0, -1, 15)\n# Pin hole: diameter 8, along the y axis, centre at x = 0, z = 38\npin_hole = rod_y(8, 0, 38, -1, 51)\n# Slot between the cheeks: x from -45 to 45, y from -8 to 8, z from 14 to 50\nslot = block(-45, 45, -8, 8, 14, 50)\nresult = base_plate.union(cheek1).union(cheek2).cut(screw_hole1).cut(screw_hole2).cut(pin_hole).cut(slot)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along z the part covers -0.0 to 14.0, but it must cover 0 to 50"
+    ]
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the pin hole (diameter 8, along y, at x = 0, z = 38) is too large, open at the side or in the wrong place"
+    ]
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 112.8 g, but may weigh 69 g at most"
+    ]
+   }
+  },
+  "weight": 112.76,
+  "volume": 41762.4,
+  "box": [
+   [
+    -45.0,
+    45.0
+   ],
+   [
+    -17.0,
+    17.0
+   ],
+   [
+    -0.0,
+    14.0
+   ]
+  ],
+  "seconds": 0.2
+ },
+ "next": [
+  "# Base plate: 14 mm thick, so z from 0 to 14\nbase_plate = block(-45, 45, -17, 17, 0, 14)\n# Upright cheek 1: 14 mm thick, so z from 0 to 14\ncheek1 = block(-20, 20, -17, -8, 0, 14)\n# Upright cheek 2: 14 mm thick, so z from 0 to 14\ncheek2 = block(-20, 20, 8, 17, 0, 14)\n# Screw hole 1: diameter 7, along the z axis, centre at x = -34, y = 0\nscrew_hole1 = rod_z(7, -34, 0, -1, 15)\n# Screw hole 2: diameter 7, along the z axis, centre at x = 34, y = 0\nscrew_hole2 = rod_z(7, 34, 0, -1, 15)\n# Pin hole: diameter 8, along the y axis, centre at x = 0, z = 38\npin_hole = rod_y(8, 0, 38, -1, 51)\n# Slot between the cheeks: x from -45 to 45, y from -8 to 8, z from 14 to 50\nslot = block(-45, 45, -8, 8, 14, 50)\nresult = base_plate.union(cheek1).union(cheek2).cut(screw_hole1).cut(screw_hole2).cut(pin_hole).cut(slot)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along z the part covers -0.0 to 14.0, but it must cover 0 to 50"
+     ]
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the pin hole (diameter 8, along y, at x = 0, z = 38) is too large, open at the side or in the wrong place"
+     ]
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 112.8 g, but may weigh 69 g at most"
+     ]
+    }
+   },
+   "weight": 112.76,
+   "volume": 41762.4,
+   "box": [
+    [
+     -45.0,
+     45.0
+    ],
+    [
+     -17.0,
+     17.0
+    ],
+    [
+     -0.0,
+     14.0
+    ]
+   ],
+   "seconds": 0.2
+  }
+ ],
+ "seconds": 33.2
+}

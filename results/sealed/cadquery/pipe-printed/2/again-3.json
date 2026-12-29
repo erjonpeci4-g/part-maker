@@ -1,0 +1,39 @@
+{
+ "number": 3,
+ "answer": "A screw foot thickness of 4 mm and a wall thickness of 2 mm.\n\n```python\n# left foot: 4 mm thick, so x from -46 to -42\nleft_foot = block(-46, -42, -15, 15, 0, 4)\n# right foot: 4 mm thick, so x from 42 to 46\nright_foot = block(42, 46, -15, 15, 0, 4)\n# left wall: 2 mm thick, so x from -46 to -14\nleft_wall = block(-46, -14, -15, 15, 0, 34)\n# right wall: 2 mm thick, so x from 14 to 46\nright_wall = block(14, 46, -15, 15, 0, 34)\n# top: 2 mm thick, so z from 34 to 36\ntop = block(-14, 14, -15, 15, 34, 36)\n# tunnel: 2 mm thick, so x from -14 to 14, y from -15 to 15, z from 0 to 22\ntunnel = block(-14, 14, -15, 15, 0, 22)\n\nresult = left_foot.union(right_foot).union(left_wall).union(right_wall).union(top).cut(tunnel)\n\n# screw holes\nscrew_hole = rod_z(5, -34, 0, -1, 26)\nresult = result.cut(screw_hole)\nscrew_hole = rod_z(5, 34, 0, -1, 26)\nresult = result.cut(screw_hole)\n```",
+ "code": "# left foot: 4 mm thick, so x from -46 to -42\nleft_foot = block(-46, -42, -15, 15, 0, 4)\n# right foot: 4 mm thick, so x from 42 to 46\nright_foot = block(42, 46, -15, 15, 0, 4)\n# left wall: 2 mm thick, so x from -46 to -14\nleft_wall = block(-46, -14, -15, 15, 0, 34)\n# right wall: 2 mm thick, so x from 14 to 46\nright_wall = block(14, 46, -15, 15, 0, 34)\n# top: 2 mm thick, so z from 34 to 36\ntop = block(-14, 14, -15, 15, 34, 36)\n# tunnel: 2 mm thick, so x from -14 to 14, y from -15 to 15, z from 0 to 22\ntunnel = block(-14, 14, -15, 15, 0, 22)\n\nresult = left_foot.union(right_foot).union(left_wall).union(right_wall).union(top).cut(tunnel)\n\n# screw holes\nscrew_hole = rod_z(5, -34, 0, -1, 26)\nresult = result.cut(screw_hole)\nscrew_hole = rod_z(5, 34, 0, -1, 26)\nresult = result.cut(screw_hole)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 3 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# left foot: 4 mm thick, so x from -46 to -42\nleft_foot = block(-46, -42, -15, 15, 0, 4)\n# right foot: 4 mm thick, so x from 42 to 46\nright_foot = block(42, 46, -15, 15, 0, 4)\n# left wall: 2 mm thick, so x from -46 to -14\nleft_wall = block(-46, -14, -15, 15, 0, 34)\n# right wall: 2 mm thick, so x from 14 to 46\nright_wall = block(14, 46, -15, 15, 0, 34)\n# top: 2 mm thick, so z from 34 to 36\ntop = block(-14, 14, -15, 15, 34, 36)\n# tunnel: 2 mm thick, so x from -14 to 14, y from -15 to 15, z from 0 to 22\ntunnel = block(-14, 14, -15, 15, 0, 22)\n\nresult = left_foot.union(right_foot).union(left_wall).union(right_wall).union(top).cut(tunnel)\n\n# screw holes\nscrew_hole = rod_z(5, -34, 0, -1, 26)\nresult = result.cut(screw_hole)\nscrew_hole = rod_z(5, 34, 0, -1, 26)\nresult = result.cut(screw_hole)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 3 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 67.5
+}

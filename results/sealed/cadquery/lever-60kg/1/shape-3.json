@@ -1,0 +1,109 @@
+{
+ "number": 3,
+ "answer": "Reduce the thickness of the hub, arm, and end by about 0.86 times their current values. Here is the corrected program:\n\n```python\n# round hub: 44 mm diameter, centered at x = 0, y = 0, standing on z = 0\nhub = rod_z(44 * 0.86, 0, 0, -22.35 * 0.86, 22.35 * 0.86)\n# round end: 28 mm diameter, centered at x = 160, y = 0, standing on z = 0\nend = rod_z(28 * 0.86, 160, 0, -14.3 * 0.86, 14.3 * 0.86)\n# straight arm: 30 mm width, 8.7 mm thickness, connecting hub to end, standing on z = 0\narm = block(-22.35 * 0.86, 174.3 * 0.86, -4.35 * 0.86, 4.35 * 0.86, 0, 8.7 * 0.86)\nresult = hub.union(end).union(arm)\n# shaft hole: 20 mm diameter, along z axis, centre at x = 0, y = 0\nresult = result.cut(rod_z(20, 0, 0, -23.35 * 0.86, 28.7 * 0.86))\n# end hole: 10 mm diameter, along z axis, centre at x = 160, y = 0\nresult = result.cut(rod_z(10, 160, 0, -15.3 * 0.86, 26.7 * 0.86))\n```",
+ "code": "# round hub: 44 mm diameter, centered at x = 0, y = 0, standing on z = 0\nhub = rod_z(44 * 0.86, 0, 0, -22.35 * 0.86, 22.35 * 0.86)\n# round end: 28 mm diameter, centered at x = 160, y = 0, standing on z = 0\nend = rod_z(28 * 0.86, 160, 0, -14.3 * 0.86, 14.3 * 0.86)\n# straight arm: 30 mm width, 8.7 mm thickness, connecting hub to end, standing on z = 0\narm = block(-22.35 * 0.86, 174.3 * 0.86, -4.35 * 0.86, 4.35 * 0.86, 0, 8.7 * 0.86)\nresult = hub.union(end).union(arm)\n# shaft hole: 20 mm diameter, along z axis, centre at x = 0, y = 0\nresult = result.cut(rod_z(20, 0, 0, -23.35 * 0.86, 28.7 * 0.86))\n# end hole: 10 mm diameter, along z axis, centre at x = 160, y = 0\nresult = result.cut(rod_z(10, 160, 0, -15.3 * 0.86, 26.7 * 0.86))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along x the part covers -19.2 to 172.0, but it must cover -22 to 174",
+     "along y the part covers -18.9 to 18.9, but it must cover -22 to 22",
+     "along z the part covers -19.2 to 19.2, but it must start at 0 and end at 30 at most"
+    ]
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 381.51,
+  "volume": 47689.3,
+  "box": [
+   [
+    -19.22,
+    172.04
+   ],
+   [
+    -18.92,
+    18.92
+   ],
+   [
+    -19.23,
+    19.23
+   ]
+  ],
+  "seconds": 0.2
+ },
+ "next": [
+  "# round hub: 44 mm diameter, centered at x = 0, y = 0, standing on z = 0\nhub = rod_z(44 * 0.86, 0, 0, -22.35 * 0.86, 22.35 * 0.86)\n# round end: 28 mm diameter, centered at x = 160, y = 0, standing on z = 0\nend = rod_z(28 * 0.86, 160, 0, -14.3 * 0.86, 14.3 * 0.86)\n# straight arm: 30 mm width, 8.7 mm thickness, connecting hub to end, standing on z = 0\narm = block(-22.35 * 0.86, 174.3 * 0.86, -4.35 * 0.86, 4.35 * 0.86, 0, 8.7 * 0.86)\nresult = hub.union(end).union(arm)\n# shaft hole: 20 mm diameter, along z axis, centre at x = 0, y = 0\nresult = result.cut(rod_z(20, 0, 0, -23.35 * 0.86, 28.7 * 0.86))\n# end hole: 10 mm diameter, along z axis, centre at x = 160, y = 0\nresult = result.cut(rod_z(10, 160, 0, -15.3 * 0.86, 26.7 * 0.86))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along x the part covers -19.2 to 172.0, but it must cover -22 to 174",
+      "along y the part covers -18.9 to 18.9, but it must cover -22 to 22",
+      "along z the part covers -19.2 to 19.2, but it must start at 0 and end at 30 at most"
+     ]
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 381.51,
+   "volume": 47689.3,
+   "box": [
+    [
+     -19.22,
+     172.04
+    ],
+    [
+     -18.92,
+     18.92
+    ],
+    [
+     -19.23,
+     19.23
+    ]
+   ],
+   "seconds": 0.2
+  }
+ ],
+ "seconds": 34.2
+}

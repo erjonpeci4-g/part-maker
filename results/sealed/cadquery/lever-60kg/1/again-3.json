@@ -1,0 +1,117 @@
+{
+ "number": 3,
+ "answer": "The lever will be 30 mm thick for the arm, 10 mm thick for the hub, and 5 mm thick for the end.\n\n```python\n# Hub: 10 mm thick, centred at x = 0, y = 0, z = 0\nhub = block(-2, 2, -5, 5, 0, 10)\n# Arm: 30 mm thick, from x = 0 to x = 160, y = 0, z = 0\narm = block(0, 160, -15, 15, 0, 30)\n# End: 5 mm thick, centred at x = 160, y = 0, z = 0\nend = block(158, 162, -2.5, 2.5, 0, 5)\nresult = hub.union(arm).union(end)\n# Shaft hole: diameter 20, along the z-axis, centre at x = 0, y = 0\nresult = result.cut(rod_z(20, 0, 0, -1, 1))\n# End hole: diameter 10, along the z-axis, centre at x = 160, y = 0\nresult = result.cut(rod_z(10, 160, 0, -1, 1))\n```",
+ "code": "# Hub: 10 mm thick, centred at x = 0, y = 0, z = 0\nhub = block(-2, 2, -5, 5, 0, 10)\n# Arm: 30 mm thick, from x = 0 to x = 160, y = 0, z = 0\narm = block(0, 160, -15, 15, 0, 30)\n# End: 5 mm thick, centred at x = 160, y = 0, z = 0\nend = block(158, 162, -2.5, 2.5, 0, 5)\nresult = hub.union(arm).union(end)\n# Shaft hole: diameter 20, along the z-axis, centre at x = 0, y = 0\nresult = result.cut(rod_z(20, 0, 0, -1, 1))\n# End hole: diameter 10, along the z-axis, centre at x = 160, y = 0\nresult = result.cut(rod_z(10, 160, 0, -1, 1))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along x the part covers -2.0 to 162.0, but it must cover -22 to 174",
+     "along y the part covers -15.0 to 15.0, but it must cover -22 to 22"
+    ]
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the shaft hole (diameter 20, along z, at x = 0, y = 0) is too small, partly blocked or in the wrong place",
+     "the end hole (diameter 10, along z, at x = 160, y = 0) is too small, partly blocked or in the wrong place"
+    ]
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 1152.2 g, but may weigh 570 g at most"
+    ]
+   }
+  },
+  "weight": 1152.19,
+  "volume": 144023.7,
+  "box": [
+   [
+    -2.0,
+    162.0
+   ],
+   [
+    -15.0,
+    15.0
+   ],
+   [
+    -0.0,
+    30.0
+   ]
+  ],
+  "seconds": 0.2
+ },
+ "next": [
+  "# Hub: 10 mm thick, centred at x = 0, y = 0, z = 0\nhub = block(-2, 2, -5, 5, 0, 10)\n# Arm: 30 mm thick, from x = 0 to x = 160, y = 0, z = 0\narm = block(0, 160, -15, 15, 0, 30)\n# End: 5 mm thick, centred at x = 160, y = 0, z = 0\nend = block(158, 162, -2.5, 2.5, 0, 5)\nresult = hub.union(arm).union(end)\n# Shaft hole: diameter 20, along the z-axis, centre at x = 0, y = 0\nresult = result.cut(rod_z(20, 0, 0, -1, 1))\n# End hole: diameter 10, along the z-axis, centre at x = 160, y = 0\nresult = result.cut(rod_z(10, 160, 0, -1, 1))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along x the part covers -2.0 to 162.0, but it must cover -22 to 174",
+      "along y the part covers -15.0 to 15.0, but it must cover -22 to 22"
+     ]
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the shaft hole (diameter 20, along z, at x = 0, y = 0) is too small, partly blocked or in the wrong place",
+      "the end hole (diameter 10, along z, at x = 160, y = 0) is too small, partly blocked or in the wrong place"
+     ]
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 1152.2 g, but may weigh 570 g at most"
+     ]
+    }
+   },
+   "weight": 1152.19,
+   "volume": 144023.7,
+   "box": [
+    [
+     -2.0,
+     162.0
+    ],
+    [
+     -15.0,
+     15.0
+    ],
+    [
+     -0.0,
+     30.0
+    ]
+   ],
+   "seconds": 0.2
+  }
+ ],
+ "seconds": 26.8
+}

@@ -1,0 +1,157 @@
+{
+ "number": 2,
+ "answer": "Change the thicknesses of the foot and shelf to ensure they touch the wall. The corrected program is:\n\n```python\n# foot: 6 mm thick, so z from 0 to 6\nfoot = block(0, 60, -40, 40, 0, 6)\n# wall: 5 mm thick, so x from 55 to 60\nwall = block(55, 60, -40, 40, 0, 70)\n# shelf: 3 mm thick, so z from 67 to 70\nshelf = block(60, 120, -40, 40, 67, 70)\nresult = foot.union(wall).union(shelf)\n\n# screw holes: diameter 8, along the z axis, centre at x = 24, y = -26\nresult = result.cut(rod_z(8, 24, -26, -1, 61))\nresult = result.cut(rod_z(8, 24, 26, -1, 61))\n```",
+ "code": "# foot: 6 mm thick, so z from 0 to 6\nfoot = block(0, 60, -40, 40, 0, 6)\n# wall: 5 mm thick, so x from 55 to 60\nwall = block(55, 60, -40, 40, 0, 70)\n# shelf: 3 mm thick, so z from 67 to 70\nshelf = block(60, 120, -40, 40, 67, 70)\nresult = foot.union(wall).union(shelf)\n\n# screw holes: diameter 8, along the z axis, centre at x = 24, y = -26\nresult = result.cut(rod_z(8, 24, -26, -1, 61))\nresult = result.cut(rod_z(8, 24, 26, -1, 61))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   },
+   "strength": {
+    "ok": false,
+    "problems": [
+     "the highest stress is 236 N/mm2 (at x = 62.2, y = 12.2, z = 70), but only 102 is allowed, so it is 2.30 times too high"
+    ]
+   },
+   "stiffness": {
+    "ok": false,
+    "problems": [
+     "it bends 2.20 mm, but may bend 2 mm at most"
+    ]
+   }
+  },
+  "weight": 545.57,
+  "volume": 68196.8,
+  "box": [
+   [
+    -0.0,
+    120.0
+   ],
+   [
+    -40.0,
+    40.0
+   ],
+   [
+    -0.0,
+    70.0
+   ]
+  ],
+  "sim": {
+   "stress": 235.5131521678041,
+   "at": [
+    62.2,
+    12.2,
+    70.0
+   ],
+   "raw_peak": 235.8423159691269,
+   "bend": 2.204235386735949,
+   "nodes": 19296,
+   "elements": 9941,
+   "size": 4.233127895053666,
+   "force_error": 4.547473508864641e-13,
+   "allowed": 102.5,
+   "factor": 0.8704397105344531
+  },
+  "seconds": 15.1
+ },
+ "next": [
+  "# foot: 6 mm thick, so z from 0 to 6\nfoot = block(0, 60, -40, 40, 0, 6)\n# wall: 5 mm thick, so x from 55 to 60\nwall = block(55, 60, -40, 40, 0, 70)\n# shelf: 3 mm thick, so z from 67 to 70\nshelf = block(60, 120, -40, 40, 67, 70)\nresult = foot.union(wall).union(shelf)\n\n# screw holes: diameter 8, along the z axis, centre at x = 24, y = -26\nresult = result.cut(rod_z(8, 24, -26, -1, 61))\nresult = result.cut(rod_z(8, 24, 26, -1, 61))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    },
+    "strength": {
+     "ok": false,
+     "problems": [
+      "the highest stress is 236 N/mm2 (at x = 62.2, y = 12.2, z = 70), but only 102 is allowed, so it is 2.30 times too high"
+     ]
+    },
+    "stiffness": {
+     "ok": false,
+     "problems": [
+      "it bends 2.20 mm, but may bend 2 mm at most"
+     ]
+    }
+   },
+   "weight": 545.57,
+   "volume": 68196.8,
+   "box": [
+    [
+     -0.0,
+     120.0
+    ],
+    [
+     -40.0,
+     40.0
+    ],
+    [
+     -0.0,
+     70.0
+    ]
+   ],
+   "sim": {
+    "stress": 235.5131521678041,
+    "at": [
+     62.2,
+     12.2,
+     70.0
+    ],
+    "raw_peak": 235.8423159691269,
+    "bend": 2.204235386735949,
+    "nodes": 19296,
+    "elements": 9941,
+    "size": 4.233127895053666,
+    "force_error": 4.547473508864641e-13,
+    "allowed": 102.5,
+    "factor": 0.8704397105344531
+   },
+   "seconds": 15.1
+  }
+ ],
+ "seconds": 41.2
+}

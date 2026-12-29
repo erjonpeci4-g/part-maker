@@ -1,0 +1,111 @@
+{
+ "number": 2,
+ "answer": "Hub and end are 12 mm thick, arm is 10 mm thick.\n\n```python\n# Hub\nhub = block(-18, 18, -12, 12, 0, 12)\n\n# End\nend = block(108, 132, -11, 11, 0, 11)\n\n# Arm\narm = block(-18, 132, -10, 10, 0, 10)\n\nresult = hub.union(end).union(arm)\n\n# Shaft hole\nresult = result.cut(rod_z(16, 0, 0, -1, 18))\n\n# End hole\nresult = result.cut(rod_z(8, 120, 0, -1, 11))\n```",
+ "code": "# Hub\nhub = block(-18, 18, -12, 12, 0, 12)\n\n# End\nend = block(108, 132, -11, 11, 0, 11)\n\n# Arm\narm = block(-18, 132, -10, 10, 0, 10)\n\nresult = hub.union(end).union(arm)\n\n# Shaft hole\nresult = result.cut(rod_z(16, 0, 0, -1, 18))\n\n# End hole\nresult = result.cut(rod_z(8, 120, 0, -1, 11))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along x the part covers -18.0 to 132.0, but it must cover -18 to 131",
+     "along y the part covers -12.0 to 12.0, but it must cover -18 to 18"
+    ]
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 245.0 g, but may weigh 230 g at most"
+    ]
+   }
+  },
+  "weight": 245.0,
+  "volume": 31210.3,
+  "box": [
+   [
+    -18.0,
+    132.0
+   ],
+   [
+    -12.0,
+    12.0
+   ],
+   [
+    -0.0,
+    12.0
+   ]
+  ],
+  "seconds": 0.2
+ },
+ "next": [
+  "# Hub\nhub = block(-18, 18, -12, 12, 0, 12)\n\n# End\nend = block(108, 132, -11, 11, 0, 11)\n\n# Arm\narm = block(-18, 132, -10, 10, 0, 10)\n\nresult = hub.union(end).union(arm)\n\n# Shaft hole\nresult = result.cut(rod_z(16, 0, 0, -1, 18))\n\n# End hole\nresult = result.cut(rod_z(8, 120, 0, -1, 11))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along x the part covers -18.0 to 132.0, but it must cover -18 to 131",
+      "along y the part covers -12.0 to 12.0, but it must cover -18 to 18"
+     ]
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 245.0 g, but may weigh 230 g at most"
+     ]
+    }
+   },
+   "weight": 245.0,
+   "volume": 31210.3,
+   "box": [
+    [
+     -18.0,
+     132.0
+    ],
+    [
+     -12.0,
+     12.0
+    ],
+    [
+     -0.0,
+     12.0
+    ]
+   ],
+   "seconds": 0.2
+  }
+ ],
+ "seconds": 32.4
+}

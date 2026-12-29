@@ -1,0 +1,39 @@
+{
+ "number": 1,
+ "answer": "Change the thickness of the feet to 12 mm and the top to 4 mm. The walls and tunnel are already correct.\n\n```python\n# Feet\nleft_foot = block(-42, -30, -15, 15, 0, 12)  # Feet are 12 mm thick\nright_foot = block(30, 42, -15, 15, 0, 12)\nresult = left_foot.union(right_foot)\n\n# Walls\nleft_wall = block(-42, -14, -15, 15, 0, 22)\nright_wall = block(14, 42, -15, 15, 0, 22)\nresult = result.union(left_wall).union(right_wall)\n\n# Top\ntop = block(-14, 14, -15, 15, 30, 34)  # Top is 4 mm thick\nresult = result.union(top)\n\n# Screw holes\nscrew_hole_left = rod_z(5, -34, 0, -1, 43)\nscrew_hole_right = rod_z(5, 34, 0, -1, 43)\nresult = result.cut(screw_hole_left).cut(screw_hole_right)\n\n# Tunnel\ntunnel = block(-14, 14, -15, 15, 0, 22)\nresult = result.cut(tunnel)\n```",
+ "code": "# Feet\nleft_foot = block(-42, -30, -15, 15, 0, 12)  # Feet are 12 mm thick\nright_foot = block(30, 42, -15, 15, 0, 12)\nresult = left_foot.union(right_foot)\n\n# Walls\nleft_wall = block(-42, -14, -15, 15, 0, 22)\nright_wall = block(14, 42, -15, 15, 0, 22)\nresult = result.union(left_wall).union(right_wall)\n\n# Top\ntop = block(-14, 14, -15, 15, 30, 34)  # Top is 4 mm thick\nresult = result.union(top)\n\n# Screw holes\nscrew_hole_left = rod_z(5, -34, 0, -1, 43)\nscrew_hole_right = rod_z(5, 34, 0, -1, 43)\nresult = result.cut(screw_hole_left).cut(screw_hole_right)\n\n# Tunnel\ntunnel = block(-14, 14, -15, 15, 0, 22)\nresult = result.cut(tunnel)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 3 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# Feet\nleft_foot = block(-42, -30, -15, 15, 0, 12)  # Feet are 12 mm thick\nright_foot = block(30, 42, -15, 15, 0, 12)\nresult = left_foot.union(right_foot)\n\n# Walls\nleft_wall = block(-42, -14, -15, 15, 0, 22)\nright_wall = block(14, 42, -15, 15, 0, 22)\nresult = result.union(left_wall).union(right_wall)\n\n# Top\ntop = block(-14, 14, -15, 15, 30, 34)  # Top is 4 mm thick\nresult = result.union(top)\n\n# Screw holes\nscrew_hole_left = rod_z(5, -34, 0, -1, 43)\nscrew_hole_right = rod_z(5, 34, 0, -1, 43)\nresult = result.cut(screw_hole_left).cut(screw_hole_right)\n\n# Tunnel\ntunnel = block(-14, 14, -15, 15, 0, 22)\nresult = result.cut(tunnel)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 3 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 18.0
+}

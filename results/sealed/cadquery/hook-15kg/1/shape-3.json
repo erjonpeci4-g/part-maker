@@ -1,0 +1,39 @@
+{
+ "number": 3,
+ "answer": "Change the wall plate thickness to 30 mm and the peg diameter to 12 mm. The part must be one connected body.\n\n```python\n# wall plate: 30 mm thick, so x from 0 to 30\nwall_plate = block(0, 30, -20, 20, -40, 40)\n# peg: 12 mm diameter, so radius 6 mm, from x = 70 to x = 80\npeg = rod_x(12, 0, 0, 70, 80)\nresult = wall_plate.union(peg)\n# screw hole along x through the wall plate, cut from below to above\nresult = result.cut(rod_x(5, 0, -30, -1, 11))\n# screw hole along x through the wall plate, cut from below to above\nresult = result.cut(rod_x(5, 0, 30, -1, 11))\n```",
+ "code": "# wall plate: 30 mm thick, so x from 0 to 30\nwall_plate = block(0, 30, -20, 20, -40, 40)\n# peg: 12 mm diameter, so radius 6 mm, from x = 70 to x = 80\npeg = rod_x(12, 0, 0, 70, 80)\nresult = wall_plate.union(peg)\n# screw hole along x through the wall plate, cut from below to above\nresult = result.cut(rod_x(5, 0, -30, -1, 11))\n# screw hole along x through the wall plate, cut from below to above\nresult = result.cut(rod_x(5, 0, 30, -1, 11))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# wall plate: 30 mm thick, so x from 0 to 30\nwall_plate = block(0, 30, -20, 20, -40, 40)\n# peg: 12 mm diameter, so radius 6 mm, from x = 70 to x = 80\npeg = rod_x(12, 0, 0, 70, 80)\nresult = wall_plate.union(peg)\n# screw hole along x through the wall plate, cut from below to above\nresult = result.cut(rod_x(5, 0, -30, -1, 11))\n# screw hole along x through the wall plate, cut from below to above\nresult = result.cut(rod_x(5, 0, 30, -1, 11))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 21.1
+}

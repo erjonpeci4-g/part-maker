@@ -1,0 +1,119 @@
+{
+ "number": 1,
+ "answer": "Wall plate thickness: 10 mm  \nPeg diameter: 10 mm\n\n```python\n# wall plate: 10 mm thick, so x from -5 to 5\nwall_plate = block(-5, 5, -20, 20, -40, 40)\n# peg: 10 mm diameter, so r = 5 mm, x from 5 to 70\npeg = rod_x(10, 0, 0, 5, 70)\nresult = wall_plate.union(peg)\n# screw hole along x through the wall plate, cut from below to above\nresult = result.cut(rod_x(5, 0, -30, -1, 11))\n# screw hole along x through the wall plate, cut from below to above\nresult = result.cut(rod_x(5, 0, 30, -1, 11))\n```",
+ "code": "# wall plate: 10 mm thick, so x from -5 to 5\nwall_plate = block(-5, 5, -20, 20, -40, 40)\n# peg: 10 mm diameter, so r = 5 mm, x from 5 to 70\npeg = rod_x(10, 0, 0, 5, 70)\nresult = wall_plate.union(peg)\n# screw hole along x through the wall plate, cut from below to above\nresult = result.cut(rod_x(5, 0, -30, -1, 11))\n# screw hole along x through the wall plate, cut from below to above\nresult = result.cut(rod_x(5, 0, 30, -1, 11))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along x the part covers -5.0 to 70.0, but it must cover 0 to 70"
+    ]
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the screw hole (diameter 5, along x, at y = 0, z = -30) is missing or blocked",
+     "the screw hole (diameter 5, along x, at y = 0, z = 30) is missing or blocked"
+    ]
+   },
+   "shape": {
+    "ok": false,
+    "problems": [
+     "the back face against the wall must be a full flat face at x = 0 covering y from -20 to 20 and z from -40 to 40, but only 0% of it is there"
+    ]
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 289.4 g, but may weigh 196 g at most"
+    ]
+   }
+  },
+  "weight": 289.43,
+  "volume": 36869.5,
+  "box": [
+   [
+    -5.0,
+    70.0
+   ],
+   [
+    -20.0,
+    20.0
+   ],
+   [
+    -40.0,
+    40.0
+   ]
+  ],
+  "seconds": 0.2
+ },
+ "next": [
+  "# wall plate: 10 mm thick, so x from -5 to 5\nwall_plate = block(-5, 5, -20, 20, -40, 40)\n# peg: 10 mm diameter, so r = 5 mm, x from 5 to 70\npeg = rod_x(10, 0, 0, 5, 70)\nresult = wall_plate.union(peg)\n# screw hole along x through the wall plate, cut from below to above\nresult = result.cut(rod_x(5, 0, -30, -1, 11))\n# screw hole along x through the wall plate, cut from below to above\nresult = result.cut(rod_x(5, 0, 30, -1, 11))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along x the part covers -5.0 to 70.0, but it must cover 0 to 70"
+     ]
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the screw hole (diameter 5, along x, at y = 0, z = -30) is missing or blocked",
+      "the screw hole (diameter 5, along x, at y = 0, z = 30) is missing or blocked"
+     ]
+    },
+    "shape": {
+     "ok": false,
+     "problems": [
+      "the back face against the wall must be a full flat face at x = 0 covering y from -20 to 20 and z from -40 to 40, but only 0% of it is there"
+     ]
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 289.4 g, but may weigh 196 g at most"
+     ]
+    }
+   },
+   "weight": 289.43,
+   "volume": 36869.5,
+   "box": [
+    [
+     -5.0,
+     70.0
+    ],
+    [
+     -20.0,
+     20.0
+    ],
+    [
+     -40.0,
+     40.0
+    ]
+   ],
+   "seconds": 0.2
+  }
+ ],
+ "seconds": 29.5
+}

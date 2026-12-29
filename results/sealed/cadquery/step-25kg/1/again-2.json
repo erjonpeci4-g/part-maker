@@ -1,0 +1,39 @@
+{
+ "number": 2,
+ "answer": "The foot is 10 mm thick, the upright wall is 5 mm thick, and the raised shelf is 5 mm thick.\n\n```python\n# Foot: 10 mm thick, so z from 0 to 10\nfoot = block(0, 50, -30, 30, 0, 10)\n# Wall: 5 mm thick, so x from 45 to 50\nwall = block(45, 50, -30, 30, 0, 50)\n# Shelf: 5 mm thick, so z from 50 to 55\nshelf = block(51, 110, -30, 30, 50, 55)\nresult = foot.union(wall).union(shelf)\n# Screw holes along z through the foot, cut from below to above\nresult = result.cut(rod_z(6, 20, -18, -1, 51))\nresult = result.cut(rod_z(6, 20, 18, -1, 51))\n# Space under the raised shelf, x from 51 to 110, y from -30 to 30, z from 0 to 30\nspace = block(51, 110, -30, 30, 0, 30)\nresult = result.union(space)\n```",
+ "code": "# Foot: 10 mm thick, so z from 0 to 10\nfoot = block(0, 50, -30, 30, 0, 10)\n# Wall: 5 mm thick, so x from 45 to 50\nwall = block(45, 50, -30, 30, 0, 50)\n# Shelf: 5 mm thick, so z from 50 to 55\nshelf = block(51, 110, -30, 30, 50, 55)\nresult = foot.union(wall).union(shelf)\n# Screw holes along z through the foot, cut from below to above\nresult = result.cut(rod_z(6, 20, -18, -1, 51))\nresult = result.cut(rod_z(6, 20, 18, -1, 51))\n# Space under the raised shelf, x from 51 to 110, y from -30 to 30, z from 0 to 30\nspace = block(51, 110, -30, 30, 0, 30)\nresult = result.union(space)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 3 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# Foot: 10 mm thick, so z from 0 to 10\nfoot = block(0, 50, -30, 30, 0, 10)\n# Wall: 5 mm thick, so x from 45 to 50\nwall = block(45, 50, -30, 30, 0, 50)\n# Shelf: 5 mm thick, so z from 50 to 55\nshelf = block(51, 110, -30, 30, 50, 55)\nresult = foot.union(wall).union(shelf)\n# Screw holes along z through the foot, cut from below to above\nresult = result.cut(rod_z(6, 20, -18, -1, 51))\nresult = result.cut(rod_z(6, 20, 18, -1, 51))\n# Space under the raised shelf, x from 51 to 110, y from -30 to 30, z from 0 to 30\nspace = block(51, 110, -30, 30, 0, 30)\nresult = result.union(space)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 3 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 31.2
+}

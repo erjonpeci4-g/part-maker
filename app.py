@@ -52,7 +52,7 @@ def about(spec):
         spot = [0, 0, 0]
         for i, v in zip([i for i in range(3) if 'xyz'[i] != h['axis']], h['at']):
             spot[i] = v
-    return dict(says=spec['says'], title=spec['title'], kg=spec['kg'], material=MATERIALS[spec['material']]['name'], size=spec['size'], free=list(spec['free']),
+    return dict(says=re.sub(r'^A (?=[aeio])', 'An ', spec['says']), title=spec['title'], kg=spec['kg'], material=MATERIALS[spec['material']]['name'], size=spec['size'], free=list(spec['free']),
                 holes=len(spec['holes']), safety=spec['safety'], bend=spec['bend'], limit=spec['weight'], spot=spot, force=spec['force'], text=request_text(spec), **where)
 
 

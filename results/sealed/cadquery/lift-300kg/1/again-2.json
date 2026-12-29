@@ -1,0 +1,111 @@
+{
+ "number": 2,
+ "answer": "Base plate thickness: 5 mm  \nUpright tab width: 10 mm  \nUpright tab thickness: 2 mm  \n\n```python\n# Base plate\nbase_plate = block(-55, 55, -35, 35, 0, 5)\n\n# Upright tab\nupright_tab = block(-5, 5, 0, 70, 0, 2)\n\n# Bolt holes\nbolt_hole1 = rod_z(9, -43, -24, -1, 55)\nbolt_hole2 = rod_z(9, -43, 24, -1, 55)\nbolt_hole3 = rod_z(9, 43, -24, -1, 55)\nbolt_hole4 = rod_z(9, 43, 24, -1, 55)\n\n# Lifting hole\nlifting_hole = rod_y(16, 0, 50, -35, 35)\n\nresult = base_plate.union(upright_tab).cut(bolt_hole1).cut(bolt_hole2).cut(bolt_hole3).cut(bolt_hole4).cut(lifting_hole)\n```\n\n**Explanation:**\n- The base plate is a flat block from x = -55 to 55, y = -35 to 35, and z = 0 to 5.\n- The upright tab is a rectangular block from x = -5 to 5, y = 0 to 70, and z = 0 to 2.\n- Four bolt holes are cut through the base plate along the z-axis at the specified coordinates.\n- A lifting hole is cut through the upright tab along the y-axis at the specified coordinates.",
+ "code": "# Base plate\nbase_plate = block(-55, 55, -35, 35, 0, 5)\n\n# Upright tab\nupright_tab = block(-5, 5, 0, 70, 0, 2)\n\n# Bolt holes\nbolt_hole1 = rod_z(9, -43, -24, -1, 55)\nbolt_hole2 = rod_z(9, -43, 24, -1, 55)\nbolt_hole3 = rod_z(9, 43, -24, -1, 55)\nbolt_hole4 = rod_z(9, 43, 24, -1, 55)\n\n# Lifting hole\nlifting_hole = rod_y(16, 0, 50, -35, 35)\n\nresult = base_plate.union(upright_tab).cut(bolt_hole1).cut(bolt_hole2).cut(bolt_hole3).cut(bolt_hole4).cut(lifting_hole)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along y the part covers -35.0 to 70.0, but it must cover -35 to 35",
+     "along z the part covers -0.0 to 5.0, but it must cover 0 to 70"
+    ]
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the lifting hole (diameter 16, along y, at x = 0, z = 50) is too large, open at the side or in the wrong place"
+    ]
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 297.73,
+  "volume": 37927.7,
+  "box": [
+   [
+    -55.0,
+    55.0
+   ],
+   [
+    -35.0,
+    70.0
+   ],
+   [
+    -0.0,
+    5.0
+   ]
+  ],
+  "seconds": 0.5
+ },
+ "next": [
+  "# Base plate\nbase_plate = block(-55, 55, -35, 35, 0, 5)\n\n# Upright tab\nupright_tab = block(-5, 5, 0, 70, 0, 2)\n\n# Bolt holes\nbolt_hole1 = rod_z(9, -43, -24, -1, 55)\nbolt_hole2 = rod_z(9, -43, 24, -1, 55)\nbolt_hole3 = rod_z(9, 43, -24, -1, 55)\nbolt_hole4 = rod_z(9, 43, 24, -1, 55)\n\n# Lifting hole\nlifting_hole = rod_y(16, 0, 50, -35, 35)\n\nresult = base_plate.union(upright_tab).cut(bolt_hole1).cut(bolt_hole2).cut(bolt_hole3).cut(bolt_hole4).cut(lifting_hole)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along y the part covers -35.0 to 70.0, but it must cover -35 to 35",
+      "along z the part covers -0.0 to 5.0, but it must cover 0 to 70"
+     ]
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the lifting hole (diameter 16, along y, at x = 0, z = 50) is too large, open at the side or in the wrong place"
+     ]
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 297.73,
+   "volume": 37927.7,
+   "box": [
+    [
+     -55.0,
+     55.0
+    ],
+    [
+     -35.0,
+     70.0
+    ],
+    [
+     -0.0,
+     5.0
+    ]
+   ],
+   "seconds": 0.5
+  }
+ ],
+ "seconds": 31.8
+}
