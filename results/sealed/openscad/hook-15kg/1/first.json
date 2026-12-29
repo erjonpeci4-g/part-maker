@@ -1,0 +1,115 @@
+{
+ "number": 0,
+ "answer": "Wall plate thickness: 10 mm, peg diameter: 15 mm.\n\n```openscad\ndifference() {\n  // wall plate: 10 mm thick, so x from 0 to 10\n  block(0, 10, -20, 20, -40, 40);\n  // peg: 15 mm diameter, along x, from 0 to 70\n  rod_x(15, 0, 0, 0, 70);\n  // screw hole: diameter 5, along x, centre at y = 0, z = -30\n  rod_x(5, 0, 0, -30, -25);\n  // screw hole: diameter 5, along x, centre at y = 0, z = 30\n  rod_x(5, 0, 0, 30, 35);\n}\n```",
+ "code": "difference() {\n  // wall plate: 10 mm thick, so x from 0 to 10\n  block(0, 10, -20, 20, -40, 40);\n  // peg: 15 mm diameter, along x, from 0 to 70\n  rod_x(15, 0, 0, 0, 70);\n  // screw hole: diameter 5, along x, centre at y = 0, z = -30\n  rod_x(5, 0, 0, -30, -25);\n  // screw hole: diameter 5, along x, centre at y = 0, z = 30\n  rod_x(5, 0, 0, 30, 35);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along x the part covers -0.0 to 10.0, but it must cover 0 to 70"
+    ]
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the screw hole (diameter 5, along x, at y = 0, z = -30) is missing or blocked",
+     "the screw hole (diameter 5, along x, at y = 0, z = 30) is missing or blocked"
+    ]
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 237.4 g, but may weigh 196 g at most"
+    ]
+   }
+  },
+  "weight": 237.37,
+  "volume": 30238.6,
+  "box": [
+   [
+    -0.0,
+    10.0
+   ],
+   [
+    -20.0,
+    20.0
+   ],
+   [
+    -40.0,
+    40.0
+   ]
+  ],
+  "seconds": 1.9
+ },
+ "next": [
+  "difference() {\n  // wall plate: 10 mm thick, so x from 0 to 10\n  block(0, 10, -20, 20, -40, 40);\n  // peg: 15 mm diameter, along x, from 0 to 70\n  rod_x(15, 0, 0, 0, 70);\n  // screw hole: diameter 5, along x, centre at y = 0, z = -30\n  rod_x(5, 0, 0, -30, -25);\n  // screw hole: diameter 5, along x, centre at y = 0, z = 30\n  rod_x(5, 0, 0, 30, 35);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along x the part covers -0.0 to 10.0, but it must cover 0 to 70"
+     ]
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the screw hole (diameter 5, along x, at y = 0, z = -30) is missing or blocked",
+      "the screw hole (diameter 5, along x, at y = 0, z = 30) is missing or blocked"
+     ]
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 237.4 g, but may weigh 196 g at most"
+     ]
+    }
+   },
+   "weight": 237.37,
+   "volume": 30238.6,
+   "box": [
+    [
+     -0.0,
+     10.0
+    ],
+    [
+     -20.0,
+     20.0
+    ],
+    [
+     -40.0,
+     40.0
+    ]
+   ],
+   "seconds": 1.9
+  }
+ ],
+ "seconds": 26.7
+}

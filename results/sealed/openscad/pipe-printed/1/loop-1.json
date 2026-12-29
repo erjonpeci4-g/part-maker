@@ -1,0 +1,39 @@
+{
+ "number": 1,
+ "answer": "Change the thickness of the feet to 6 mm and the top to 3 mm. The corrected program is:\n\n```openscad\ndifference() {\n  union() {\n    // left foot: 6 mm thick, so x from -48 to -42\n    block(-48, -42, -15, 15, 0, 6);\n    // right foot: 6 mm thick, so x from 42 to 48\n    block(42, 48, -15, 15, 0, 6);\n    // left wall: 6 mm thick, so x from -48 to -14\n    block(-48, -14, -15, 15, 0, 6);\n    // right wall: 6 mm thick, so x from 14 to 48\n    block(14, 48, -15, 15, 0, 6);\n    // top: 3 mm thick, so z from 31 to 34\n    block(-14, 14, -15, 15, 31, 34);\n  }\n  // hole for screw on the left foot, cut from below to above\n  rod_z(5, -34, 0, -1, 48);\n  // hole for screw on the right foot, cut from below to above\n  rod_z(5, 34, 0, -1, 48);\n  // tunnel for the pipe, cut from below to above\n  block(-14, 14, -15, 15, 0, 22);\n}\n```",
+ "code": "difference() {\n  union() {\n    // left foot: 6 mm thick, so x from -48 to -42\n    block(-48, -42, -15, 15, 0, 6);\n    // right foot: 6 mm thick, so x from 42 to 48\n    block(42, 48, -15, 15, 0, 6);\n    // left wall: 6 mm thick, so x from -48 to -14\n    block(-48, -14, -15, 15, 0, 6);\n    // right wall: 6 mm thick, so x from 14 to 48\n    block(14, 48, -15, 15, 0, 6);\n    // top: 3 mm thick, so z from 31 to 34\n    block(-14, 14, -15, 15, 31, 34);\n  }\n  // hole for screw on the left foot, cut from below to above\n  rod_z(5, -34, 0, -1, 48);\n  // hole for screw on the right foot, cut from below to above\n  rod_z(5, 34, 0, -1, 48);\n  // tunnel for the pipe, cut from below to above\n  block(-14, 14, -15, 15, 0, 22);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 3 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "difference() {\n  union() {\n    // left foot: 6 mm thick, so x from -48 to -42\n    block(-48, -42, -15, 15, 0, 6);\n    // right foot: 6 mm thick, so x from 42 to 48\n    block(42, 48, -15, 15, 0, 6);\n    // left wall: 6 mm thick, so x from -48 to -14\n    block(-48, -14, -15, 15, 0, 6);\n    // right wall: 6 mm thick, so x from 14 to 48\n    block(14, 48, -15, 15, 0, 6);\n    // top: 3 mm thick, so z from 31 to 34\n    block(-14, 14, -15, 15, 31, 34);\n  }\n  // hole for screw on the left foot, cut from below to above\n  rod_z(5, -34, 0, -1, 48);\n  // hole for screw on the right foot, cut from below to above\n  rod_z(5, 34, 0, -1, 48);\n  // tunnel for the pipe, cut from below to above\n  block(-14, 14, -15, 15, 0, 22);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 3 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 42.6
+}

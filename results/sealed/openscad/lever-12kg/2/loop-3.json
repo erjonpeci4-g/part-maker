@@ -1,0 +1,39 @@
+{
+ "number": 3,
+ "answer": "Change the arm width to 12 mm. Here is the corrected program:\n\n```openscad\ndifference() {\n  union() {\n    // Hub: outer diameter 30, inner diameter 24, height 10\n    block(-15, 15, -15, 15, 0, 10);\n    // Arm: width 12, height 5\n    block(-6, 6, -15, 15, 0, 5);\n    // End: outer diameter 18, inner diameter 12, height 10\n    block(75, 85, -15, 15, 0, 10);\n  }\n  // Shaft hole: diameter 12, along the z axis, centre at x = 0, y = 0\n  rod_z(12, 0, 0, -1, 15);\n  // End hole: diameter 6, along the z axis, centre at x = 90, y = 0\n  rod_z(6, 90, 0, -1, 15);\n}\n```",
+ "code": "difference() {\n  union() {\n    // Hub: outer diameter 30, inner diameter 24, height 10\n    block(-15, 15, -15, 15, 0, 10);\n    // Arm: width 12, height 5\n    block(-6, 6, -15, 15, 0, 5);\n    // End: outer diameter 18, inner diameter 12, height 10\n    block(75, 85, -15, 15, 0, 10);\n  }\n  // Shaft hole: diameter 12, along the z axis, centre at x = 0, y = 0\n  rod_z(12, 0, 0, -1, 15);\n  // End hole: diameter 6, along the z axis, centre at x = 90, y = 0\n  rod_z(6, 90, 0, -1, 15);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "difference() {\n  union() {\n    // Hub: outer diameter 30, inner diameter 24, height 10\n    block(-15, 15, -15, 15, 0, 10);\n    // Arm: width 12, height 5\n    block(-6, 6, -15, 15, 0, 5);\n    // End: outer diameter 18, inner diameter 12, height 10\n    block(75, 85, -15, 15, 0, 10);\n  }\n  // Shaft hole: diameter 12, along the z axis, centre at x = 0, y = 0\n  rod_z(12, 0, 0, -1, 15);\n  // End hole: diameter 6, along the z axis, centre at x = 90, y = 0\n  rod_z(6, 90, 0, -1, 15);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 25.5
+}

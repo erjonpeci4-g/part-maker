@@ -1,0 +1,111 @@
+{
+ "number": 1,
+ "answer": "Change the thicknesses to 22.5 mm for the hub, 21 mm for the arm, and 15 mm for the end. Here is the corrected program:\n\n```python\n# round hub: 44 mm diameter, centered at x = 0, y = 0, standing on z = 0\nhub = rod_z(44, 0, 0, -22.5, 22.5)\n# round end: 28 mm diameter, centered at x = 160, y = 0, standing on z = 0\nend = rod_z(28, 160, 0, -15, 15)\n# straight arm: 30 mm width, 10 mm thickness, connecting hub to end, standing on z = 0\narm = block(-22.5, 190, -2.5, 2.5, 0, 10)\nresult = hub.union(end).union(arm)\n# shaft hole: 20 mm diameter, along z axis, centre at x = 0, y = 0\nresult = result.cut(rod_z(20, 0, 0, -23, 28))\n# end hole: 10 mm diameter, along z axis, centre at x = 160, y = 0\nresult = result.cut(rod_z(10, 160, 0, -16, 26))\n```",
+ "code": "# round hub: 44 mm diameter, centered at x = 0, y = 0, standing on z = 0\nhub = rod_z(44, 0, 0, -22.5, 22.5)\n# round end: 28 mm diameter, centered at x = 160, y = 0, standing on z = 0\nend = rod_z(28, 160, 0, -15, 15)\n# straight arm: 30 mm width, 10 mm thickness, connecting hub to end, standing on z = 0\narm = block(-22.5, 190, -2.5, 2.5, 0, 10)\nresult = hub.union(end).union(arm)\n# shaft hole: 20 mm diameter, along z axis, centre at x = 0, y = 0\nresult = result.cut(rod_z(20, 0, 0, -23, 28))\n# end hole: 10 mm diameter, along z axis, centre at x = 160, y = 0\nresult = result.cut(rod_z(10, 160, 0, -16, 26))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along x the part covers -22.5 to 190.0, but it must cover -22 to 174",
+     "along z the part covers -22.5 to 22.5, but it must start at 0 and end at 30 at most"
+    ]
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 619.5 g, but may weigh 570 g at most"
+    ]
+   }
+  },
+  "weight": 619.52,
+  "volume": 77440.3,
+  "box": [
+   [
+    -22.5,
+    190.0
+   ],
+   [
+    -22.0,
+    22.0
+   ],
+   [
+    -22.51,
+    22.51
+   ]
+  ],
+  "seconds": 0.3
+ },
+ "next": [
+  "# round hub: 44 mm diameter, centered at x = 0, y = 0, standing on z = 0\nhub = rod_z(44, 0, 0, -22.5, 22.5)\n# round end: 28 mm diameter, centered at x = 160, y = 0, standing on z = 0\nend = rod_z(28, 160, 0, -15, 15)\n# straight arm: 30 mm width, 10 mm thickness, connecting hub to end, standing on z = 0\narm = block(-22.5, 190, -2.5, 2.5, 0, 10)\nresult = hub.union(end).union(arm)\n# shaft hole: 20 mm diameter, along z axis, centre at x = 0, y = 0\nresult = result.cut(rod_z(20, 0, 0, -23, 28))\n# end hole: 10 mm diameter, along z axis, centre at x = 160, y = 0\nresult = result.cut(rod_z(10, 160, 0, -16, 26))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along x the part covers -22.5 to 190.0, but it must cover -22 to 174",
+      "along z the part covers -22.5 to 22.5, but it must start at 0 and end at 30 at most"
+     ]
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 619.5 g, but may weigh 570 g at most"
+     ]
+    }
+   },
+   "weight": 619.52,
+   "volume": 77440.3,
+   "box": [
+    [
+     -22.5,
+     190.0
+    ],
+    [
+     -22.0,
+     22.0
+    ],
+    [
+     -22.51,
+     22.51
+    ]
+   ],
+   "seconds": 0.3
+  }
+ ],
+ "seconds": 30.6
+}

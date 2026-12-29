@@ -1,0 +1,39 @@
+{
+ "number": 2,
+ "answer": "Change the foot block to cover the entire bottom and sides of the post. The post should extend through the foot.\n\n```openscad\ndifference() {\n  union() {\n    // Foot: 5.5 mm thick, so z from 0 to 5.5, extending to cover the post\n    block(-45, 45, -45, 45, 0, 5.5);\n    // Post: 14 mm diameter, so diameter from 7 to 21, extending through the foot\n    rod_z(14, 0, 0, 7, 127);\n  }\n  // Screw holes straight through the post and foot\n  rod_z(7, -25, -25, -1, 127);\n  rod_z(7, -25, 25, -1, 127);\n  rod_z(7, 25, -25, -1, 127);\n  rod_z(7, 25, 25, -1, 127);\n}\n```",
+ "code": "difference() {\n  union() {\n    // Foot: 5.5 mm thick, so z from 0 to 5.5, extending to cover the post\n    block(-45, 45, -45, 45, 0, 5.5);\n    // Post: 14 mm diameter, so diameter from 7 to 21, extending through the foot\n    rod_z(14, 0, 0, 7, 127);\n  }\n  // Screw holes straight through the post and foot\n  rod_z(7, -25, -25, -1, 127);\n  rod_z(7, -25, 25, -1, 127);\n  rod_z(7, 25, -25, -1, 127);\n  rod_z(7, 25, 25, -1, 127);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "difference() {\n  union() {\n    // Foot: 5.5 mm thick, so z from 0 to 5.5, extending to cover the post\n    block(-45, 45, -45, 45, 0, 5.5);\n    // Post: 14 mm diameter, so diameter from 7 to 21, extending through the foot\n    rod_z(14, 0, 0, 7, 127);\n  }\n  // Screw holes straight through the post and foot\n  rod_z(7, -25, -25, -1, 127);\n  rod_z(7, -25, 25, -1, 127);\n  rod_z(7, 25, -25, -1, 127);\n  rod_z(7, 25, 25, -1, 127);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 13.3
+}

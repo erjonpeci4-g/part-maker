@@ -1,0 +1,105 @@
+{
+ "number": 3,
+ "answer": "Reduce the thickness of the post and foot to 0.4 times their current values. Here is the corrected program:\n\n```python\n# round post: diameter 50 mm, z from 0 to 60 (0.4 * 150)\npost = block(-25, 25, -25, 25, 0, 60)\n# round foot: diameter 120 mm, z from 0 to 1.6 (0.4 * 4)\nfoot = block(-60, 60, -60, 60, 0, 1.6)\nresult = post.union(foot)\n# screw holes: diameter 9 mm, along the z axis\nresult = result.cut(rod_z(9, -34, -34, -1, 1.7))\nresult = result.cut(rod_z(9, -34, 34, -1, 1.7))\nresult = result.cut(rod_z(9, 34, -34, -1, 1.7))\nresult = result.cut(rod_z(9, 34, 34, -1, 1.7))\n```",
+ "code": "# round post: diameter 50 mm, z from 0 to 60 (0.4 * 150)\npost = block(-25, 25, -25, 25, 0, 60)\n# round foot: diameter 120 mm, z from 0 to 1.6 (0.4 * 4)\nfoot = block(-60, 60, -60, 60, 0, 1.6)\nresult = post.union(foot)\n# screw holes: diameter 9 mm, along the z axis\nresult = result.cut(rod_z(9, -34, -34, -1, 1.7))\nresult = result.cut(rod_z(9, -34, 34, -1, 1.7))\nresult = result.cut(rod_z(9, 34, -34, -1, 1.7))\nresult = result.cut(rod_z(9, 34, 34, -1, 1.7))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along z the part covers -0.0 to 60.0, but it must cover 0 to 150"
+    ]
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 1349.06,
+  "volume": 168632.8,
+  "box": [
+   [
+    -60.0,
+    60.0
+   ],
+   [
+    -60.0,
+    60.0
+   ],
+   [
+    -0.0,
+    60.0
+   ]
+  ],
+  "seconds": 0.4
+ },
+ "next": [
+  "# round post: diameter 50 mm, z from 0 to 60 (0.4 * 150)\npost = block(-25, 25, -25, 25, 0, 60)\n# round foot: diameter 120 mm, z from 0 to 1.6 (0.4 * 4)\nfoot = block(-60, 60, -60, 60, 0, 1.6)\nresult = post.union(foot)\n# screw holes: diameter 9 mm, along the z axis\nresult = result.cut(rod_z(9, -34, -34, -1, 1.7))\nresult = result.cut(rod_z(9, -34, 34, -1, 1.7))\nresult = result.cut(rod_z(9, 34, -34, -1, 1.7))\nresult = result.cut(rod_z(9, 34, 34, -1, 1.7))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along z the part covers -0.0 to 60.0, but it must cover 0 to 150"
+     ]
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 1349.06,
+   "volume": 168632.8,
+   "box": [
+    [
+     -60.0,
+     60.0
+    ],
+    [
+     -60.0,
+     60.0
+    ],
+    [
+     -0.0,
+     60.0
+    ]
+   ],
+   "seconds": 0.4
+  }
+ ],
+ "seconds": 18.6
+}

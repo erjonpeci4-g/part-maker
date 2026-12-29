@@ -1,0 +1,348 @@
+{
+ "cadquery": {
+  "first": {
+   "met": 0,
+   "of": 40,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "requests_ever": 0
+  },
+  "loop": {
+   "met": 6,
+   "of": 40,
+   "share": 0.15,
+   "low": 0.025,
+   "high": 0.3,
+   "requests_ever": 4
+  },
+  "loop minus first": {
+   "points": 0.15,
+   "low": 0.025,
+   "high": 0.3
+  },
+  "after each try": {
+   "loop": [
+    0.0,
+    0.075,
+    0.1,
+    0.15
+   ]
+  },
+  "failed checks": {
+   "end: solid": 16,
+   "first: solid": 14,
+   "first: weight": 14,
+   "end: size": 9,
+   "first: size": 8,
+   "end: holes": 8,
+   "first: runs": 7,
+   "first: holes": 7,
+   "first: shape": 4,
+   "end: runs": 3,
+   "end: strength": 2,
+   "end: shape": 2,
+   "end: weight": 1
+  },
+  "shape right on the first try": 0.175,
+  "per request": {
+   "hook-15kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "hook-5kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "hook-printed": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "lift-300kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "lift-100kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "lift-800kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "lever-30kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "lever-12kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "lever-60kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "post-20kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "post-8kg": {
+    "first": 0,
+    "loop": 2,
+    "again": 0,
+    "of": 2
+   },
+   "post-45kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "pipe-150kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "pipe-40kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "pipe-printed": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "step-25kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "step-8kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "step-60kg": {
+    "first": 0,
+    "loop": 1,
+    "again": 0,
+    "of": 2
+   },
+   "fork-200kg": {
+    "first": 0,
+    "loop": 2,
+    "again": 0,
+    "of": 2
+   },
+   "fork-60kg": {
+    "first": 0,
+    "loop": 1,
+    "again": 0,
+    "of": 2
+   }
+  }
+ },
+ "openscad": {
+  "first": {
+   "met": 0,
+   "of": 37,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "requests_ever": 0
+  },
+  "loop": {
+   "met": 2,
+   "of": 37,
+   "share": 0.054,
+   "low": 0.0,
+   "high": 0.132,
+   "requests_ever": 2
+  },
+  "shape": {
+   "met": 0,
+   "of": 1,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "requests_ever": 0
+  },
+  "loop minus first": {
+   "points": 0.054,
+   "low": 0.0,
+   "high": 0.132
+  },
+  "after each try": {
+   "loop": [
+    0.0,
+    0.027,
+    0.054,
+    0.054
+   ]
+  },
+  "failed checks": {
+   "first: solid": 18,
+   "end: solid": 16,
+   "first: size": 14,
+   "end: size": 13,
+   "first: holes": 9,
+   "first: weight": 9,
+   "end: shape": 9,
+   "end: holes": 8,
+   "end: weight": 7,
+   "first: shape": 6,
+   "end: runs": 2,
+   "first: strength": 1,
+   "end: strength": 1
+  },
+  "shape right on the first try": 0.081,
+  "per request": {
+   "hook-15kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "hook-5kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "hook-printed": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "lift-300kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "lift-100kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "lift-800kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "lever-30kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "lever-12kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "lever-60kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "post-20kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "post-8kg": {
+    "first": 0,
+    "loop": 1,
+    "again": 0,
+    "of": 2
+   },
+   "post-45kg": {
+    "first": 0,
+    "loop": 1,
+    "again": 0,
+    "of": 2
+   },
+   "pipe-150kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "pipe-40kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "pipe-printed": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "step-25kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "step-8kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "step-60kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 1
+   },
+   "fork-200kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 1
+   },
+   "fork-60kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 1
+   }
+  }
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "number": 1,
+ "answer": "Change the thickness of the base plate to 12 mm, so z from 0 to 12. Change the width of the upright tab to 22 mm along x, so x from -11 to 11. Change the thickness of the upright tab to 12 mm along y, so y from -6 to 6. Change the height of the upright tab to 92 mm, so z from 0 to 92.\n\n```python\n# base plate: 12 mm thick, so z from 0 to 12\nbase_plate = block(-70, 70, -45, 45, 0, 12)\n\n# upright tab: 22 mm wide along x, 12 mm thick along y, so x from -11 to 11, y from -6 to 6, z from 0 to 92\nupright_tab = block(-11, 11, -6, 6, 0, 92)\n\n# bolt holes: diameter 11, along the z axis\nbolt_hole1 = rod_z(11, -56, -32, -1, 26)\nbolt_hole2 = rod_z(11, -56, 32, -1, 26)\nbolt_hole3 = rod_z(11, 56, -32, -1, 26)\nbolt_hole4 = rod_z(11, 56, 32, -1, 26)\n\n# lifting hole: diameter 22, along the y axis, centre at x = 0, z = 64\nlifting_hole = rod_y(22, 0, 64, -10, 10)\n\n# combine the base plate and the upright tab\nresult = base_plate.union(upright_tab)\n\n# cut the bolt holes and the lifting hole\nresult = result.cut(bolt_hole1).cut(bolt_hole2).cut(bolt_hole3).cut(bolt_hole4).cut(lifting_hole)\n```",
+ "code": "# base plate: 12 mm thick, so z from 0 to 12\nbase_plate = block(-70, 70, -45, 45, 0, 12)\n\n# upright tab: 22 mm wide along x, 12 mm thick along y, so x from -11 to 11, y from -6 to 6, z from 0 to 92\nupright_tab = block(-11, 11, -6, 6, 0, 92)\n\n# bolt holes: diameter 11, along the z axis\nbolt_hole1 = rod_z(11, -56, -32, -1, 26)\nbolt_hole2 = rod_z(11, -56, 32, -1, 26)\nbolt_hole3 = rod_z(11, 56, -32, -1, 26)\nbolt_hole4 = rod_z(11, 56, 32, -1, 26)\n\n# lifting hole: diameter 22, along the y axis, centre at x = 0, z = 64\nlifting_hole = rod_y(22, 0, 64, -10, 10)\n\n# combine the base plate and the upright tab\nresult = base_plate.union(upright_tab)\n\n# cut the bolt holes and the lifting hole\nresult = result.cut(bolt_hole1).cut(bolt_hole2).cut(bolt_hole3).cut(bolt_hole4).cut(lifting_hole)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# base plate: 12 mm thick, so z from 0 to 12\nbase_plate = block(-70, 70, -45, 45, 0, 12)\n\n# upright tab: 22 mm wide along x, 12 mm thick along y, so x from -11 to 11, y from -6 to 6, z from 0 to 92\nupright_tab = block(-11, 11, -6, 6, 0, 92)\n\n# bolt holes: diameter 11, along the z axis\nbolt_hole1 = rod_z(11, -56, -32, -1, 26)\nbolt_hole2 = rod_z(11, -56, 32, -1, 26)\nbolt_hole3 = rod_z(11, 56, -32, -1, 26)\nbolt_hole4 = rod_z(11, 56, 32, -1, 26)\n\n# lifting hole: diameter 22, along the y axis, centre at x = 0, z = 64\nlifting_hole = rod_y(22, 0, 64, -10, 10)\n\n# combine the base plate and the upright tab\nresult = base_plate.union(upright_tab)\n\n# cut the bolt holes and the lifting hole\nresult = result.cut(bolt_hole1).cut(bolt_hole2).cut(bolt_hole3).cut(bolt_hole4).cut(lifting_hole)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 43.6
+}

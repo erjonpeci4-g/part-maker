@@ -1,0 +1,113 @@
+{
+ "number": 0,
+ "answer": "I choose a thickness of 6 mm for the feet, 4 mm for the walls, and 2 mm for the top.\n\n```python\n# feet: 6 mm thick, so x from -45 to -40 and from 40 to 45\nfoot_left = block(-45, -40, -15, 15, 0, 6)\nfoot_right = block(40, 45, -15, 15, 0, 6)\nresult = foot_left.union(foot_right)\n\n# walls: 4 mm thick, so x from -40 to 40 and z from 0 to 34\nwall_left = block(-40, 40, -15, 15, 0, 34)\nwall_right = block(-40, 40, -15, 15, 0, 34)\nresult = result.union(wall_left).union(wall_right)\n\n# top: 2 mm thick, so z from 34 to 36\ntop = block(-40, 40, -15, 15, 34, 36)\nresult = result.union(top)\n\n# tunnel: x from -17 to 17, y from -15 to 15, z from 0 to 26\ntunnel = block(-17, 17, -15, 15, 0, 26)\nresult = result.cut(tunnel)\n\n# screw holes: diameter 5, along the z axis\nscrew_hole_left = rod_z(5, -37, 0, -1, 41)\nscrew_hole_right = rod_z(5, 37, 0, -1, 41)\nresult = result.cut(screw_hole_left).cut(screw_hole_right)\n```",
+ "code": "# feet: 6 mm thick, so x from -45 to -40 and from 40 to 45\nfoot_left = block(-45, -40, -15, 15, 0, 6)\nfoot_right = block(40, 45, -15, 15, 0, 6)\nresult = foot_left.union(foot_right)\n\n# walls: 4 mm thick, so x from -40 to 40 and z from 0 to 34\nwall_left = block(-40, 40, -15, 15, 0, 34)\nwall_right = block(-40, 40, -15, 15, 0, 34)\nresult = result.union(wall_left).union(wall_right)\n\n# top: 2 mm thick, so z from 34 to 36\ntop = block(-40, 40, -15, 15, 34, 36)\nresult = result.union(top)\n\n# tunnel: x from -17 to 17, y from -15 to 15, z from 0 to 26\ntunnel = block(-17, 17, -15, 15, 0, 26)\nresult = result.cut(tunnel)\n\n# screw holes: diameter 5, along the z axis\nscrew_hole_left = rod_z(5, -37, 0, -1, 41)\nscrew_hole_right = rod_z(5, 37, 0, -1, 41)\nresult = result.cut(screw_hole_left).cut(screw_hole_right)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along z the part covers -0.0 to 36.0, but it must cover 0 to 34"
+    ]
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": false,
+    "problems": [
+     "the flat top must be a full flat face at z = 34 covering x from -17 to 17 and y from -15 to 15, but only 0% of it is there"
+    ]
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 162.7 g, but may weigh 43 g at most"
+    ]
+   }
+  },
+  "weight": 162.72,
+  "volume": 60266.3,
+  "box": [
+   [
+    -45.0,
+    45.0
+   ],
+   [
+    -15.0,
+    15.0
+   ],
+   [
+    -0.0,
+    36.0
+   ]
+  ],
+  "seconds": 0.3
+ },
+ "next": [
+  "# feet: 6 mm thick, so x from -45 to -40 and from 40 to 45\nfoot_left = block(-45, -40, -15, 15, 0, 6)\nfoot_right = block(40, 45, -15, 15, 0, 6)\nresult = foot_left.union(foot_right)\n\n# walls: 4 mm thick, so x from -40 to 40 and z from 0 to 34\nwall_left = block(-40, 40, -15, 15, 0, 34)\nwall_right = block(-40, 40, -15, 15, 0, 34)\nresult = result.union(wall_left).union(wall_right)\n\n# top: 2 mm thick, so z from 34 to 36\ntop = block(-40, 40, -15, 15, 34, 36)\nresult = result.union(top)\n\n# tunnel: x from -17 to 17, y from -15 to 15, z from 0 to 26\ntunnel = block(-17, 17, -15, 15, 0, 26)\nresult = result.cut(tunnel)\n\n# screw holes: diameter 5, along the z axis\nscrew_hole_left = rod_z(5, -37, 0, -1, 41)\nscrew_hole_right = rod_z(5, 37, 0, -1, 41)\nresult = result.cut(screw_hole_left).cut(screw_hole_right)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along z the part covers -0.0 to 36.0, but it must cover 0 to 34"
+     ]
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": false,
+     "problems": [
+      "the flat top must be a full flat face at z = 34 covering x from -17 to 17 and y from -15 to 15, but only 0% of it is there"
+     ]
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 162.7 g, but may weigh 43 g at most"
+     ]
+    }
+   },
+   "weight": 162.72,
+   "volume": 60266.3,
+   "box": [
+    [
+     -45.0,
+     45.0
+    ],
+    [
+     -15.0,
+     15.0
+    ],
+    [
+     -0.0,
+     36.0
+    ]
+   ],
+   "seconds": 0.3
+  }
+ ],
+ "seconds": 46.0
+}

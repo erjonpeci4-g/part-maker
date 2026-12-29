@@ -1,0 +1,109 @@
+{
+ "number": 1,
+ "answer": "Change the wall plate thickness to 4.62 mm and the peg diameter to 11.34 mm. Here is the corrected program:\n\n```openscad\ndifference() {\n  // wall plate: 4.62 mm thick, so x from -2.31 to 2.31\n  block(-2.31, 2.31, -15, 15, -30, 30);\n  // peg: 11.34 mm diameter, sticks out 50 mm\n  rod_x(11.34, 0, 0, -2.31, 50);\n  // screw hole 1: diameter 4, along x axis, centre at y = 0, z = -22\n  rod_x(4, 0, -22, -2.31, 2.31);\n  // screw hole 2: diameter 4, along x axis, centre at y = 0, z = 22\n  rod_x(4, 0, 22, -2.31, 2.31);\n}\n```",
+ "code": "difference() {\n  // wall plate: 4.62 mm thick, so x from -2.31 to 2.31\n  block(-2.31, 2.31, -15, 15, -30, 30);\n  // peg: 11.34 mm diameter, sticks out 50 mm\n  rod_x(11.34, 0, 0, -2.31, 50);\n  // screw hole 1: diameter 4, along x axis, centre at y = 0, z = -22\n  rod_x(4, 0, -22, -2.31, 2.31);\n  // screw hole 2: diameter 4, along x axis, centre at y = 0, z = 22\n  rod_x(4, 0, 22, -2.31, 2.31);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along x the part covers -2.3 to 2.3, but it must cover 0 to 50"
+    ]
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": false,
+    "problems": [
+     "the back face against the wall must be a full flat face at x = 0 covering y from -15 to 15 and z from -30 to 30, but only 0% of it is there"
+    ]
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 20.9,
+  "volume": 7740.1,
+  "box": [
+   [
+    -2.31,
+    2.31
+   ],
+   [
+    -15.0,
+    15.0
+   ],
+   [
+    -30.0,
+    30.0
+   ]
+  ],
+  "seconds": 0.7
+ },
+ "next": [
+  "difference() {\n  // wall plate: 4.62 mm thick, so x from -2.31 to 2.31\n  block(-2.31, 2.31, -15, 15, -30, 30);\n  // peg: 11.34 mm diameter, sticks out 50 mm\n  rod_x(11.34, 0, 0, -2.31, 50);\n  // screw hole 1: diameter 4, along x axis, centre at y = 0, z = -22\n  rod_x(4, 0, -22, -2.31, 2.31);\n  // screw hole 2: diameter 4, along x axis, centre at y = 0, z = 22\n  rod_x(4, 0, 22, -2.31, 2.31);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along x the part covers -2.3 to 2.3, but it must cover 0 to 50"
+     ]
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": false,
+     "problems": [
+      "the back face against the wall must be a full flat face at x = 0 covering y from -15 to 15 and z from -30 to 30, but only 0% of it is there"
+     ]
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 20.9,
+   "volume": 7740.1,
+   "box": [
+    [
+     -2.31,
+     2.31
+    ],
+    [
+     -15.0,
+     15.0
+    ],
+    [
+     -30.0,
+     30.0
+    ]
+   ],
+   "seconds": 0.7
+  }
+ ],
+ "seconds": 21.5
+}

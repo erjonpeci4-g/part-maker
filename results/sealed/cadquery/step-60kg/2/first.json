@@ -1,0 +1,39 @@
+{
+ "number": 0,
+ "answer": "I choose a thickness of 6 mm for the foot, 4 mm for the upright wall, and 3 mm for the raised shelf.\n\n```python\n# foot: 6 mm thick, so z from 0 to 6\nfoot = block(0, 60, -40, 40, 0, 6)\n# upright wall: 4 mm thick, so x from 56 to 60\nwall = block(56, 60, -40, 40, 0, 70)\n# raised shelf: 3 mm thick, so z from 67 to 70\nshelf = block(61, 120, -40, 40, 67, 70)\nresult = foot.union(wall).union(shelf)\n# screw hole along z through the foot, cut from below to above\nresult = result.cut(rod_z(8, 24, -26, -1, 61))\n# screw hole along z through the foot, cut from below to above\nresult = result.cut(rod_z(8, 24, 26, -1, 61))\n# space under the raised shelf\nspace = block(61, 120, -40, 40, 0, 42)\nresult = result.cut(space)\n```",
+ "code": "# foot: 6 mm thick, so z from 0 to 6\nfoot = block(0, 60, -40, 40, 0, 6)\n# upright wall: 4 mm thick, so x from 56 to 60\nwall = block(56, 60, -40, 40, 0, 70)\n# raised shelf: 3 mm thick, so z from 67 to 70\nshelf = block(61, 120, -40, 40, 67, 70)\nresult = foot.union(wall).union(shelf)\n# screw hole along z through the foot, cut from below to above\nresult = result.cut(rod_z(8, 24, -26, -1, 61))\n# screw hole along z through the foot, cut from below to above\nresult = result.cut(rod_z(8, 24, 26, -1, 61))\n# space under the raised shelf\nspace = block(61, 120, -40, 40, 0, 42)\nresult = result.cut(space)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# foot: 6 mm thick, so z from 0 to 6\nfoot = block(0, 60, -40, 40, 0, 6)\n# upright wall: 4 mm thick, so x from 56 to 60\nwall = block(56, 60, -40, 40, 0, 70)\n# raised shelf: 3 mm thick, so z from 67 to 70\nshelf = block(61, 120, -40, 40, 67, 70)\nresult = foot.union(wall).union(shelf)\n# screw hole along z through the foot, cut from below to above\nresult = result.cut(rod_z(8, 24, -26, -1, 61))\n# screw hole along z through the foot, cut from below to above\nresult = result.cut(rod_z(8, 24, 26, -1, 61))\n# space under the raised shelf\nspace = block(61, 120, -40, 40, 0, 42)\nresult = result.cut(space)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 29.5
+}

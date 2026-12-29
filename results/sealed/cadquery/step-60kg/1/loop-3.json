@@ -1,0 +1,149 @@
+{
+ "number": 3,
+ "answer": "Increase the thickness of the foot and the shelf to 9 mm and 6 mm, respectively. Here is the corrected program:\n\n```python\n# foot: 9 mm thick, so z from 0 to 9\nfoot = block(0, 60, -40, 40, 0, 9)\n# wall: 5 mm thick, so x from 55 to 60\nwall = block(55, 60, -40, 40, 0, 70)\n# shelf: 6 mm thick, so z from 64 to 70\nshelf = block(60, 120, -40, 40, 64, 70)\nresult = foot.union(wall).union(shelf)\n\n# screw holes: diameter 8, along the z axis, centre at x = 24, y = -26\nresult = result.cut(rod_z(8, 24, -26, -1, 61))\nresult = result.cut(rod_z(8, 24, 26, -1, 61))\n```",
+ "code": "# foot: 9 mm thick, so z from 0 to 9\nfoot = block(0, 60, -40, 40, 0, 9)\n# wall: 5 mm thick, so x from 55 to 60\nwall = block(55, 60, -40, 40, 0, 70)\n# shelf: 6 mm thick, so z from 64 to 70\nshelf = block(60, 120, -40, 40, 64, 70)\nresult = foot.union(wall).union(shelf)\n\n# screw holes: diameter 8, along the z axis, centre at x = 24, y = -26\nresult = result.cut(rod_z(8, 24, -26, -1, 61))\nresult = result.cut(rod_z(8, 24, 26, -1, 61))\n",
+ "report": {
+  "passed": true,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   },
+   "strength": {
+    "ok": true,
+    "problems": []
+   },
+   "stiffness": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 763.96,
+  "volume": 95495.2,
+  "box": [
+   [
+    -0.0,
+    120.0
+   ],
+   [
+    -40.0,
+    40.0
+   ],
+   [
+    -0.0,
+    70.0
+   ]
+  ],
+  "sim": {
+   "stress": 101.25141324710815,
+   "at": [
+    60.0,
+    -40.0,
+    29.3
+   ],
+   "raw_peak": 114.5589487812122,
+   "bend": 1.0220603338662944,
+   "nodes": 13506,
+   "elements": 7157,
+   "size": 5.7768534290777165,
+   "force_error": 1.1368683772161603e-13,
+   "allowed": 102.5,
+   "factor": 2.0246630977850084
+  },
+  "seconds": 11.9
+ },
+ "next": [
+  "# foot: 9 mm thick, so z from 0 to 9\nfoot = block(0, 60, -40, 40, 0, 9)\n# wall: 5 mm thick, so x from 55 to 60\nwall = block(55, 60, -40, 40, 0, 70)\n# shelf: 6 mm thick, so z from 64 to 70\nshelf = block(60, 120, -40, 40, 64, 70)\nresult = foot.union(wall).union(shelf)\n\n# screw holes: diameter 8, along the z axis, centre at x = 24, y = -26\nresult = result.cut(rod_z(8, 24, -26, -1, 61))\nresult = result.cut(rod_z(8, 24, 26, -1, 61))\n",
+  {
+   "passed": true,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    },
+    "strength": {
+     "ok": true,
+     "problems": []
+    },
+    "stiffness": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 763.96,
+   "volume": 95495.2,
+   "box": [
+    [
+     -0.0,
+     120.0
+    ],
+    [
+     -40.0,
+     40.0
+    ],
+    [
+     -0.0,
+     70.0
+    ]
+   ],
+   "sim": {
+    "stress": 101.25141324710815,
+    "at": [
+     60.0,
+     -40.0,
+     29.3
+    ],
+    "raw_peak": 114.5589487812122,
+    "bend": 1.0220603338662944,
+    "nodes": 13506,
+    "elements": 7157,
+    "size": 5.7768534290777165,
+    "force_error": 1.1368683772161603e-13,
+    "allowed": 102.5,
+    "factor": 2.0246630977850084
+   },
+   "seconds": 11.9
+  }
+ ],
+ "seconds": 42.4
+}

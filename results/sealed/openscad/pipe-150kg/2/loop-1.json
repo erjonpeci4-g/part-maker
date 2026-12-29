@@ -1,0 +1,39 @@
+{
+ "number": 1,
+ "answer": "Change the thickness of the feet to 12 mm to ensure the part is one connected body. Here is the corrected program:\n\n```openscad\ndifference() {\n  union() {\n    // left foot: x from -60 to -6, z from 0 to 12\n    block(-60, -6, -20, 20, 0, 12);\n    // right foot: x from 6 to 60, z from 0 to 12\n    block(6, 60, -20, 20, 0, 12);\n    // left wall: x from -60 to -25, z from 0 to 45\n    block(-60, -25, -20, 20, 0, 45);\n    // right wall: x from 25 to 60, z from 0 to 45\n    block(25, 60, -20, 20, 0, 45);\n    // top: x from -25 to 25, z from 45 to 48\n    block(-25, 25, -20, 20, 45, 48);\n  }\n  // screw holes: diameter 7, along the z axis, centre at x = -48, y = 0\n  rod_z(7, -48, 0, -1, 60);\n  // screw holes: diameter 7, along the z axis, centre at x = 48, y = 0\n  rod_z(7, 48, 0, -1, 60);\n  // tunnel: x from -25 to 25, y from -20 to 20, z from 0 to 36\n  block(-25, 25, -20, 20, 0, 36);\n}\n```",
+ "code": "difference() {\n  union() {\n    // left foot: x from -60 to -6, z from 0 to 12\n    block(-60, -6, -20, 20, 0, 12);\n    // right foot: x from 6 to 60, z from 0 to 12\n    block(6, 60, -20, 20, 0, 12);\n    // left wall: x from -60 to -25, z from 0 to 45\n    block(-60, -25, -20, 20, 0, 45);\n    // right wall: x from 25 to 60, z from 0 to 45\n    block(25, 60, -20, 20, 0, 45);\n    // top: x from -25 to 25, z from 45 to 48\n    block(-25, 25, -20, 20, 45, 48);\n  }\n  // screw holes: diameter 7, along the z axis, centre at x = -48, y = 0\n  rod_z(7, -48, 0, -1, 60);\n  // screw holes: diameter 7, along the z axis, centre at x = 48, y = 0\n  rod_z(7, 48, 0, -1, 60);\n  // tunnel: x from -25 to 25, y from -20 to 20, z from 0 to 36\n  block(-25, 25, -20, 20, 0, 36);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 3 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "difference() {\n  union() {\n    // left foot: x from -60 to -6, z from 0 to 12\n    block(-60, -6, -20, 20, 0, 12);\n    // right foot: x from 6 to 60, z from 0 to 12\n    block(6, 60, -20, 20, 0, 12);\n    // left wall: x from -60 to -25, z from 0 to 45\n    block(-60, -25, -20, 20, 0, 45);\n    // right wall: x from 25 to 60, z from 0 to 45\n    block(25, 60, -20, 20, 0, 45);\n    // top: x from -25 to 25, z from 45 to 48\n    block(-25, 25, -20, 20, 45, 48);\n  }\n  // screw holes: diameter 7, along the z axis, centre at x = -48, y = 0\n  rod_z(7, -48, 0, -1, 60);\n  // screw holes: diameter 7, along the z axis, centre at x = 48, y = 0\n  rod_z(7, 48, 0, -1, 60);\n  // tunnel: x from -25 to 25, y from -20 to 20, z from 0 to 36\n  block(-25, 25, -20, 20, 0, 36);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 3 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 34.8
+}

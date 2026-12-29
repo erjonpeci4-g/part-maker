@@ -1,0 +1,109 @@
+{
+ "number": 0,
+ "answer": "Base plate thickness: 10 mm, tab width along x: 10 mm, tab thickness along y: 10 mm.\n\n```openscad\ndifference() {\n  union() {\n    // base plate: 10 mm thick, so z from 0 to 10\n    block(-45, 45, -30, 30, 0, 10);\n    // upright tab: 10 mm thick along y, 10 mm wide along x, so x from -5 to 5, y from -20 to 20\n    block(-5, 5, -20, 20, 10, 60);\n  }\n  // bolt holes: diameter 7, along the z axis\n  rod_z(7, -35, -20, -1, 45);\n  rod_z(7, -35, 20, -1, 45);\n  rod_z(7, 35, -20, -1, 45);\n  rod_z(7, 35, 20, -1, 45);\n  // lifting hole: diameter 14, along the y axis\n  rod_y(14, 0, 43, -1, 61);\n}\n```",
+ "code": "difference() {\n  union() {\n    // base plate: 10 mm thick, so z from 0 to 10\n    block(-45, 45, -30, 30, 0, 10);\n    // upright tab: 10 mm thick along y, 10 mm wide along x, so x from -5 to 5, y from -20 to 20\n    block(-5, 5, -20, 20, 10, 60);\n  }\n  // bolt holes: diameter 7, along the z axis\n  rod_z(7, -35, -20, -1, 45);\n  rod_z(7, -35, 20, -1, 45);\n  rod_z(7, 35, -20, -1, 45);\n  rod_z(7, 35, 20, -1, 45);\n  // lifting hole: diameter 14, along the y axis\n  rod_y(14, 0, 43, -1, 61);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the lifting hole (diameter 14, along y, at x = 0, z = 43) is too small, partly blocked or in the wrong place"
+    ]
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 188.5 g, but may weigh 130 g at most"
+    ]
+   }
+  },
+  "weight": 188.52,
+  "volume": 69820.9,
+  "box": [
+   [
+    -45.0,
+    45.0
+   ],
+   [
+    -30.0,
+    30.0
+   ],
+   [
+    -0.0,
+    60.0
+   ]
+  ],
+  "seconds": 1.2
+ },
+ "next": [
+  "difference() {\n  union() {\n    // base plate: 10 mm thick, so z from 0 to 10\n    block(-45, 45, -30, 30, 0, 10);\n    // upright tab: 10 mm thick along y, 10 mm wide along x, so x from -5 to 5, y from -20 to 20\n    block(-5, 5, -20, 20, 10, 60);\n  }\n  // bolt holes: diameter 7, along the z axis\n  rod_z(7, -35, -20, -1, 45);\n  rod_z(7, -35, 20, -1, 45);\n  rod_z(7, 35, -20, -1, 45);\n  rod_z(7, 35, 20, -1, 45);\n  // lifting hole: diameter 14, along the y axis\n  rod_y(14, 0, 43, -1, 61);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the lifting hole (diameter 14, along y, at x = 0, z = 43) is too small, partly blocked or in the wrong place"
+     ]
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 188.5 g, but may weigh 130 g at most"
+     ]
+    }
+   },
+   "weight": 188.52,
+   "volume": 69820.9,
+   "box": [
+    [
+     -45.0,
+     45.0
+    ],
+    [
+     -30.0,
+     30.0
+    ],
+    [
+     -0.0,
+     60.0
+    ]
+   ],
+   "seconds": 1.2
+  }
+ ],
+ "seconds": 32.4
+}

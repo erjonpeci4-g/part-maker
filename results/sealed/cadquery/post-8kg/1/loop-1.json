@@ -1,0 +1,115 @@
+{
+ "number": 1,
+ "answer": "Reduce the thicknesses to 1.3 times the original values. The post should be 52 mm diameter and the foot 13 mm thick. Here is the corrected program:\n\n```python\n# foot: 13 mm thick, so z from 0 to 13\nfoot = block(-35, 35, -35, 35, 0, 13)\n# post: 52 mm diameter, so x from -26 to 26, y from -26 to 26, z from 0 to 100\npost = block(-26, 26, -26, 26, 0, 100)\nresult = foot.union(post)\n# screw holes, each straight through\nresult = result.cut(rod_z(5, -19, -19, -1, 53))\nresult = result.cut(rod_z(5, -19, 19, -1, 53))\nresult = result.cut(rod_z(5, 19, -19, -1, 53))\nresult = result.cut(rod_z(5, 19, 19, -1, 53))\n```",
+ "code": "# foot: 13 mm thick, so z from 0 to 13\nfoot = block(-35, 35, -35, 35, 0, 13)\n# post: 52 mm diameter, so x from -26 to 26, y from -26 to 26, z from 0 to 100\npost = block(-26, 26, -26, 26, 0, 100)\nresult = foot.union(post)\n# screw holes, each straight through\nresult = result.cut(rod_z(5, -19, -19, -1, 53))\nresult = result.cut(rod_z(5, -19, 19, -1, 53))\nresult = result.cut(rod_z(5, 19, -19, -1, 53))\nresult = result.cut(rod_z(5, 19, 19, -1, 53))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the screw hole (diameter 5, along z, at x = -19, y = -19) is missing or blocked",
+     "the screw hole (diameter 5, along z, at x = -19, y = 19) is missing or blocked",
+     "the screw hole (diameter 5, along z, at x = 19, y = -19) is missing or blocked",
+     "the screw hole (diameter 5, along z, at x = 19, y = 19) is missing or blocked"
+    ]
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 795.9 g, but may weigh 73 g at most"
+    ]
+   }
+  },
+  "weight": 795.92,
+  "volume": 294785.4,
+  "box": [
+   [
+    -35.0,
+    35.0
+   ],
+   [
+    -35.0,
+    35.0
+   ],
+   [
+    -0.0,
+    100.0
+   ]
+  ],
+  "seconds": 0.2
+ },
+ "next": [
+  "# foot: 13 mm thick, so z from 0 to 13\nfoot = block(-35, 35, -35, 35, 0, 13)\n# post: 52 mm diameter, so x from -26 to 26, y from -26 to 26, z from 0 to 100\npost = block(-26, 26, -26, 26, 0, 100)\nresult = foot.union(post)\n# screw holes, each straight through\nresult = result.cut(rod_z(5, -19, -19, -1, 53))\nresult = result.cut(rod_z(5, -19, 19, -1, 53))\nresult = result.cut(rod_z(5, 19, -19, -1, 53))\nresult = result.cut(rod_z(5, 19, 19, -1, 53))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the screw hole (diameter 5, along z, at x = -19, y = -19) is missing or blocked",
+      "the screw hole (diameter 5, along z, at x = -19, y = 19) is missing or blocked",
+      "the screw hole (diameter 5, along z, at x = 19, y = -19) is missing or blocked",
+      "the screw hole (diameter 5, along z, at x = 19, y = 19) is missing or blocked"
+     ]
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 795.9 g, but may weigh 73 g at most"
+     ]
+    }
+   },
+   "weight": 795.92,
+   "volume": 294785.4,
+   "box": [
+    [
+     -35.0,
+     35.0
+    ],
+    [
+     -35.0,
+     35.0
+    ],
+    [
+     -0.0,
+     100.0
+    ]
+   ],
+   "seconds": 0.2
+  }
+ ],
+ "seconds": 14.9
+}

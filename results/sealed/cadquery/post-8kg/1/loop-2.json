@@ -1,0 +1,157 @@
+{
+ "number": 2,
+ "answer": "Reduce the thickness of the foot to 1.17 mm and the post to 4.68 mm. Here is the corrected program:\n\n```python\n# foot: 1.17 mm thick, so z from 0 to 1.17\nfoot = block(-35, 35, -35, 35, 0, 1.17)\n# post: 4.68 mm diameter, so x from -2.34 to 2.34, y from -2.34 to 2.34, z from 0 to 100\npost = block(-2.34, 2.34, -2.34, 2.34, 0, 100)\nresult = foot.union(post)\n# screw holes, each straight through\nresult = result.cut(rod_z(5, -19, -19, -10, 33.42))\nresult = result.cut(rod_z(5, -19, 19, -10, 33.42))\nresult = result.cut(rod_z(5, 19, -19, -10, 33.42))\nresult = result.cut(rod_z(5, 19, 19, -10, 33.42))\n```",
+ "code": "# foot: 1.17 mm thick, so z from 0 to 1.17\nfoot = block(-35, 35, -35, 35, 0, 1.17)\n# post: 4.68 mm diameter, so x from -2.34 to 2.34, y from -2.34 to 2.34, z from 0 to 100\npost = block(-2.34, 2.34, -2.34, 2.34, 0, 100)\nresult = foot.union(post)\n# screw holes, each straight through\nresult = result.cut(rod_z(5, -19, -19, -10, 33.42))\nresult = result.cut(rod_z(5, -19, 19, -10, 33.42))\nresult = result.cut(rod_z(5, 19, -19, -10, 33.42))\nresult = result.cut(rod_z(5, 19, 19, -10, 33.42))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   },
+   "strength": {
+    "ok": false,
+    "problems": [
+     "the highest stress is 744 N/mm2 (at x = -4, y = -0.2, z = 0), but only 120 is allowed, so it is 6.20 times too high"
+    ]
+   },
+   "stiffness": {
+    "ok": false,
+    "problems": [
+     "it bends 16.25 mm, but may bend 1.5 mm at most"
+    ]
+   }
+  },
+  "weight": 21.08,
+  "volume": 7805.7,
+  "box": [
+   [
+    -35.0,
+    35.0
+   ],
+   [
+    -35.0,
+    35.0
+   ],
+   [
+    -0.0,
+    100.0
+   ]
+  ],
+  "sim": {
+   "stress": 743.751639357788,
+   "at": [
+    -4.0,
+    -0.2,
+    0.0
+   ],
+   "raw_peak": 1002.6837662817624,
+   "bend": 16.253544697236006,
+   "nodes": 44759,
+   "elements": 22076,
+   "size": 1.706293496869026,
+   "force_error": 4.263256414560601e-14,
+   "allowed": 120.0,
+   "factor": 0.3226883643674847
+  },
+  "seconds": 36.9
+ },
+ "next": [
+  "# foot: 1.17 mm thick, so z from 0 to 1.17\nfoot = block(-35, 35, -35, 35, 0, 1.17)\n# post: 4.68 mm diameter, so x from -2.34 to 2.34, y from -2.34 to 2.34, z from 0 to 100\npost = block(-2.34, 2.34, -2.34, 2.34, 0, 100)\nresult = foot.union(post)\n# screw holes, each straight through\nresult = result.cut(rod_z(5, -19, -19, -10, 33.42))\nresult = result.cut(rod_z(5, -19, 19, -10, 33.42))\nresult = result.cut(rod_z(5, 19, -19, -10, 33.42))\nresult = result.cut(rod_z(5, 19, 19, -10, 33.42))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    },
+    "strength": {
+     "ok": false,
+     "problems": [
+      "the highest stress is 744 N/mm2 (at x = -4, y = -0.2, z = 0), but only 120 is allowed, so it is 6.20 times too high"
+     ]
+    },
+    "stiffness": {
+     "ok": false,
+     "problems": [
+      "it bends 16.25 mm, but may bend 1.5 mm at most"
+     ]
+    }
+   },
+   "weight": 21.08,
+   "volume": 7805.7,
+   "box": [
+    [
+     -35.0,
+     35.0
+    ],
+    [
+     -35.0,
+     35.0
+    ],
+    [
+     -0.0,
+     100.0
+    ]
+   ],
+   "sim": {
+    "stress": 743.751639357788,
+    "at": [
+     -4.0,
+     -0.2,
+     0.0
+    ],
+    "raw_peak": 1002.6837662817624,
+    "bend": 16.253544697236006,
+    "nodes": 44759,
+    "elements": 22076,
+    "size": 1.706293496869026,
+    "force_error": 4.263256414560601e-14,
+    "allowed": 120.0,
+    "factor": 0.3226883643674847
+   },
+   "seconds": 36.9
+  }
+ ],
+ "seconds": 53.4
+}

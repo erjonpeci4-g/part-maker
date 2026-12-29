@@ -1,0 +1,105 @@
+{
+ "number": 1,
+ "answer": "Change the thickness of the foot to 10 mm and the diameter of the post to 35 mm. \n\n```openscad\ndifference() {\n  // Foot: 10 mm thick, so z from 0 to 10\n  block(-45, 45, -45, 45, 0, 10);\n  // Post: 35 mm diameter, so z from 0 to 120\n  block(-17.5, 17.5, -17.5, 17.5, 0, 120);\n  // Screw holes: diameter 7, along the z axis\n  rod_z(7, -25, -25, -1, 20);\n  rod_z(7, -25, 25, -1, 20);\n  rod_z(7, 25, -25, -1, 20);\n  rod_z(7, 25, 25, -1, 20);\n}\n```",
+ "code": "difference() {\n  // Foot: 10 mm thick, so z from 0 to 10\n  block(-45, 45, -45, 45, 0, 10);\n  // Post: 35 mm diameter, so z from 0 to 120\n  block(-17.5, 17.5, -17.5, 17.5, 0, 120);\n  // Screw holes: diameter 7, along the z axis\n  rod_z(7, -25, -25, -1, 20);\n  rod_z(7, -25, 25, -1, 20);\n  rod_z(7, 25, -25, -1, 20);\n  rod_z(7, 25, 25, -1, 20);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along z the part covers -0.0 to 10.0, but it must cover 0 to 120"
+    ]
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 527.77,
+  "volume": 67231.5,
+  "box": [
+   [
+    -45.0,
+    45.0
+   ],
+   [
+    -45.0,
+    45.0
+   ],
+   [
+    -0.0,
+    10.0
+   ]
+  ],
+  "seconds": 0.8
+ },
+ "next": [
+  "difference() {\n  // Foot: 10 mm thick, so z from 0 to 10\n  block(-45, 45, -45, 45, 0, 10);\n  // Post: 35 mm diameter, so z from 0 to 120\n  block(-17.5, 17.5, -17.5, 17.5, 0, 120);\n  // Screw holes: diameter 7, along the z axis\n  rod_z(7, -25, -25, -1, 20);\n  rod_z(7, -25, 25, -1, 20);\n  rod_z(7, 25, -25, -1, 20);\n  rod_z(7, 25, 25, -1, 20);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along z the part covers -0.0 to 10.0, but it must cover 0 to 120"
+     ]
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 527.77,
+   "volume": 67231.5,
+   "box": [
+    [
+     -45.0,
+     45.0
+    ],
+    [
+     -45.0,
+     45.0
+    ],
+    [
+     -0.0,
+     10.0
+    ]
+   ],
+   "seconds": 0.8
+  }
+ ],
+ "seconds": 21.4
+}

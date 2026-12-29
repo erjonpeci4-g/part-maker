@@ -1,0 +1,113 @@
+{
+ "number": 2,
+ "answer": "The left and right walls must join the feet to the top to form a single connected body. I will adjust the thicknesses and positions accordingly.\n\n```openscad\ndifference() {\n  union() {\n    // Left foot: 10 mm thick, so z from 0 to 10\n    block(-45, -30, -15, 15, 0, 10);\n    // Right foot: 10 mm thick, so z from 0 to 10\n    block(30, 45, -15, 15, 0, 10);\n    // Left wall: 5 mm thick, so x from -30 to -17\n    block(-30, -17, -15, 15, 0, 34);\n    // Right wall: 5 mm thick, so x from 17 to 30\n    block(17, 30, -15, 15, 0, 34);\n    // Top: 5 mm thick, so z from 34 to 39\n    block(-17, 17, -15, 15, 34, 39);\n    // Bridge body: 2 mm thick, so z from 10 to 34\n    block(-17, 17, -15, 15, 10, 34);\n  }\n  // Screw holes: each 5 mm diameter\n  rod_z(5, -37, 0, -1, 34);\n  rod_z(5, 37, 0, -1, 34);\n  // Tunnel: x from -17 to 17, y from -15 to 15, z from 0 to 26\n  block(-17, 17, -15, 15, 0, 26);\n}\n```",
+ "code": "difference() {\n  union() {\n    // Left foot: 10 mm thick, so z from 0 to 10\n    block(-45, -30, -15, 15, 0, 10);\n    // Right foot: 10 mm thick, so z from 0 to 10\n    block(30, 45, -15, 15, 0, 10);\n    // Left wall: 5 mm thick, so x from -30 to -17\n    block(-30, -17, -15, 15, 0, 34);\n    // Right wall: 5 mm thick, so x from 17 to 30\n    block(17, 30, -15, 15, 0, 34);\n    // Top: 5 mm thick, so z from 34 to 39\n    block(-17, 17, -15, 15, 34, 39);\n    // Bridge body: 2 mm thick, so z from 10 to 34\n    block(-17, 17, -15, 15, 10, 34);\n  }\n  // Screw holes: each 5 mm diameter\n  rod_z(5, -37, 0, -1, 34);\n  rod_z(5, 37, 0, -1, 34);\n  // Tunnel: x from -17 to 17, y from -15 to 15, z from 0 to 26\n  block(-17, 17, -15, 15, 0, 26);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along z the part covers -0.0 to 39.0, but it must cover 0 to 34"
+    ]
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": false,
+    "problems": [
+     "the flat top must be a full flat face at z = 34 covering x from -17 to 17 and y from -15 to 15, but only 0% of it is there"
+    ]
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 130.7 g, but may weigh 43 g at most"
+    ]
+   }
+  },
+  "weight": 130.67,
+  "volume": 48397.3,
+  "box": [
+   [
+    -45.0,
+    45.0
+   ],
+   [
+    -15.0,
+    15.0
+   ],
+   [
+    -0.0,
+    39.0
+   ]
+  ],
+  "seconds": 0.6
+ },
+ "next": [
+  "difference() {\n  union() {\n    // Left foot: 10 mm thick, so z from 0 to 10\n    block(-45, -30, -15, 15, 0, 10);\n    // Right foot: 10 mm thick, so z from 0 to 10\n    block(30, 45, -15, 15, 0, 10);\n    // Left wall: 5 mm thick, so x from -30 to -17\n    block(-30, -17, -15, 15, 0, 34);\n    // Right wall: 5 mm thick, so x from 17 to 30\n    block(17, 30, -15, 15, 0, 34);\n    // Top: 5 mm thick, so z from 34 to 39\n    block(-17, 17, -15, 15, 34, 39);\n    // Bridge body: 2 mm thick, so z from 10 to 34\n    block(-17, 17, -15, 15, 10, 34);\n  }\n  // Screw holes: each 5 mm diameter\n  rod_z(5, -37, 0, -1, 34);\n  rod_z(5, 37, 0, -1, 34);\n  // Tunnel: x from -17 to 17, y from -15 to 15, z from 0 to 26\n  block(-17, 17, -15, 15, 0, 26);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along z the part covers -0.0 to 39.0, but it must cover 0 to 34"
+     ]
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": false,
+     "problems": [
+      "the flat top must be a full flat face at z = 34 covering x from -17 to 17 and y from -15 to 15, but only 0% of it is there"
+     ]
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 130.7 g, but may weigh 43 g at most"
+     ]
+    }
+   },
+   "weight": 130.67,
+   "volume": 48397.3,
+   "box": [
+    [
+     -45.0,
+     45.0
+    ],
+    [
+     -15.0,
+     15.0
+    ],
+    [
+     -0.0,
+     39.0
+    ]
+   ],
+   "seconds": 0.6
+  }
+ ],
+ "seconds": 42.7
+}

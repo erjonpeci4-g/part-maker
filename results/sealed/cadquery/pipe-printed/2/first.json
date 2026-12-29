@@ -1,0 +1,39 @@
+{
+ "number": 0,
+ "answer": "Choose feet thickness: 10 mm, walls thickness: 6 mm, top thickness: 4 mm.\n\n```python\n# Feet\nleft_foot = block(-42, -32, -15, 15, 0, 10)\nright_foot = block(32, 42, -15, 15, 0, 10)\nresult = left_foot.union(right_foot)\n\n# Walls\nleft_wall = block(-42, -14, -15, 15, 0, 22)\nright_wall = block(14, 42, -15, 15, 0, 22)\nresult = result.union(left_wall).union(right_wall)\n\n# Top\ntop = block(-14, 14, -15, 15, 30, 34)\nresult = result.union(top)\n\n# Screw holes\nscrew_hole_left = rod_z(5, -34, 0, -1, 43)\nscrew_hole_right = rod_z(5, 34, 0, -1, 43)\nresult = result.cut(screw_hole_left).cut(screw_hole_right)\n\n# Tunnel\ntunnel = block(-14, 14, -15, 15, 0, 22)\nresult = result.cut(tunnel)\n```",
+ "code": "# Feet\nleft_foot = block(-42, -32, -15, 15, 0, 10)\nright_foot = block(32, 42, -15, 15, 0, 10)\nresult = left_foot.union(right_foot)\n\n# Walls\nleft_wall = block(-42, -14, -15, 15, 0, 22)\nright_wall = block(14, 42, -15, 15, 0, 22)\nresult = result.union(left_wall).union(right_wall)\n\n# Top\ntop = block(-14, 14, -15, 15, 30, 34)\nresult = result.union(top)\n\n# Screw holes\nscrew_hole_left = rod_z(5, -34, 0, -1, 43)\nscrew_hole_right = rod_z(5, 34, 0, -1, 43)\nresult = result.cut(screw_hole_left).cut(screw_hole_right)\n\n# Tunnel\ntunnel = block(-14, 14, -15, 15, 0, 22)\nresult = result.cut(tunnel)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 3 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# Feet\nleft_foot = block(-42, -32, -15, 15, 0, 10)\nright_foot = block(32, 42, -15, 15, 0, 10)\nresult = left_foot.union(right_foot)\n\n# Walls\nleft_wall = block(-42, -14, -15, 15, 0, 22)\nright_wall = block(14, 42, -15, 15, 0, 22)\nresult = result.union(left_wall).union(right_wall)\n\n# Top\ntop = block(-14, 14, -15, 15, 30, 34)\nresult = result.union(top)\n\n# Screw holes\nscrew_hole_left = rod_z(5, -34, 0, -1, 43)\nscrew_hole_right = rod_z(5, 34, 0, -1, 43)\nresult = result.cut(screw_hole_left).cut(screw_hole_right)\n\n# Tunnel\ntunnel = block(-14, 14, -15, 15, 0, 22)\nresult = result.cut(tunnel)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 3 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 39.2
+}

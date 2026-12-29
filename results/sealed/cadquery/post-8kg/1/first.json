@@ -1,0 +1,115 @@
+{
+ "number": 0,
+ "answer": "The foot will be 10 mm thick, and the post will have a diameter of 40 mm.\n\n```python\n# foot: 10 mm thick, so z from 0 to 10\nfoot = block(-35, 35, -35, 35, 0, 10)\n# post: 40 mm diameter, so x from -20 to 20, y from -20 to 20, z from 0 to 100\npost = block(-20, 20, -20, 20, 0, 100)\nresult = foot.union(post)\n# screw holes, each straight through\nresult = result.cut(rod_z(5, -19, -19, -1, 31))\nresult = result.cut(rod_z(5, -19, 19, -1, 31))\nresult = result.cut(rod_z(5, 19, -19, -1, 31))\nresult = result.cut(rod_z(5, 19, 19, -1, 31))\n```",
+ "code": "# foot: 10 mm thick, so z from 0 to 10\nfoot = block(-35, 35, -35, 35, 0, 10)\n# post: 40 mm diameter, so x from -20 to 20, y from -20 to 20, z from 0 to 100\npost = block(-20, 20, -20, 20, 0, 100)\nresult = foot.union(post)\n# screw holes, each straight through\nresult = result.cut(rod_z(5, -19, -19, -1, 31))\nresult = result.cut(rod_z(5, -19, 19, -1, 31))\nresult = result.cut(rod_z(5, 19, -19, -1, 31))\nresult = result.cut(rod_z(5, 19, 19, -1, 31))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the screw hole (diameter 5, along z, at x = -19, y = -19) is too small, partly blocked or in the wrong place",
+     "the screw hole (diameter 5, along z, at x = -19, y = 19) is too small, partly blocked or in the wrong place",
+     "the screw hole (diameter 5, along z, at x = 19, y = -19) is too small, partly blocked or in the wrong place",
+     "the screw hole (diameter 5, along z, at x = 19, y = 19) is too small, partly blocked or in the wrong place"
+    ]
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 516.5 g, but may weigh 73 g at most"
+    ]
+   }
+  },
+  "weight": 516.54,
+  "volume": 191309.8,
+  "box": [
+   [
+    -35.0,
+    35.0
+   ],
+   [
+    -35.0,
+    35.0
+   ],
+   [
+    -0.0,
+    100.0
+   ]
+  ],
+  "seconds": 0.2
+ },
+ "next": [
+  "# foot: 10 mm thick, so z from 0 to 10\nfoot = block(-35, 35, -35, 35, 0, 10)\n# post: 40 mm diameter, so x from -20 to 20, y from -20 to 20, z from 0 to 100\npost = block(-20, 20, -20, 20, 0, 100)\nresult = foot.union(post)\n# screw holes, each straight through\nresult = result.cut(rod_z(5, -19, -19, -1, 31))\nresult = result.cut(rod_z(5, -19, 19, -1, 31))\nresult = result.cut(rod_z(5, 19, -19, -1, 31))\nresult = result.cut(rod_z(5, 19, 19, -1, 31))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the screw hole (diameter 5, along z, at x = -19, y = -19) is too small, partly blocked or in the wrong place",
+      "the screw hole (diameter 5, along z, at x = -19, y = 19) is too small, partly blocked or in the wrong place",
+      "the screw hole (diameter 5, along z, at x = 19, y = -19) is too small, partly blocked or in the wrong place",
+      "the screw hole (diameter 5, along z, at x = 19, y = 19) is too small, partly blocked or in the wrong place"
+     ]
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 516.5 g, but may weigh 73 g at most"
+     ]
+    }
+   },
+   "weight": 516.54,
+   "volume": 191309.8,
+   "box": [
+    [
+     -35.0,
+     35.0
+    ],
+    [
+     -35.0,
+     35.0
+    ],
+    [
+     -0.0,
+     100.0
+    ]
+   ],
+   "seconds": 0.2
+  }
+ ],
+ "seconds": 27.4
+}

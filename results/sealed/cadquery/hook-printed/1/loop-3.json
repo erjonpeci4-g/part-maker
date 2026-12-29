@@ -1,0 +1,31 @@
+{
+ "number": 3,
+ "answer": "Change the thickness of the wall plate to 6 mm, so x from 0 to 6. Change the diameter of the peg to 10 mm, so sticks out of the plate to x = 62. Change the diameter of the screw holes to 3 mm to meet the stress requirement. Change the load and weight requirements to match the material properties.\n\n```python\n# wall plate: 6 mm thick, so x from 0 to 6\nplate = block(0, 6, -25, 25, -45, 45)\n# peg: 10 mm diameter, sticks out of the plate to x = 62\npeg = block(6, 62, -45, 45, 0, 0)\nresult = plate.union(peg)\n\n# screw holes: 3 mm diameter, along the x axis, centre at y = 0, z = -36 and 36\nscrew_hole_1 = rod_x(3, 0, 0, -1, 6)\nscrew_hole_2 = rod_x(3, 0, 0, -1, 6)\nresult = result.cut(screw_hole_1)\nresult = result.cut(rod_x(3, 0, 0, 4, 63))  # Cut through the whole part, longer than the whole part\nresult = result.cut(screw_hole_2)\n```",
+ "code": "# wall plate: 6 mm thick, so x from 0 to 6\nplate = block(0, 6, -25, 25, -45, 45)\n# peg: 10 mm diameter, sticks out of the plate to x = 62\npeg = block(6, 62, -45, 45, 0, 0)\nresult = plate.union(peg)\n\n# screw holes: 3 mm diameter, along the x axis, centre at y = 0, z = -36 and 36\nscrew_hole_1 = rod_x(3, 0, 0, -1, 6)\nscrew_hole_2 = rod_x(3, 0, 0, -1, 6)\nresult = result.cut(screw_hole_1)\nresult = result.cut(rod_x(3, 0, 0, 4, 63))  # Cut through the whole part, longer than the whole part\nresult = result.cut(screw_hole_2)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": false,
+    "problems": [
+     "ValueError: block(6, 62, -45, 45, 0, 0) has no thickness along z: z0 = 0 and z1 = 0, but z1 must be larger than z0 (line 6)"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# wall plate: 6 mm thick, so x from 0 to 6\nplate = block(0, 6, -25, 25, -45, 45)\n# peg: 10 mm diameter, sticks out of the plate to x = 62\npeg = block(6, 62, -45, 45, 0, 0)\nresult = plate.union(peg)\n\n# screw holes: 3 mm diameter, along the x axis, centre at y = 0, z = -36 and 36\nscrew_hole_1 = rod_x(3, 0, 0, -1, 6)\nscrew_hole_2 = rod_x(3, 0, 0, -1, 6)\nresult = result.cut(screw_hole_1)\nresult = result.cut(rod_x(3, 0, 0, 4, 63))  # Cut through the whole part, longer than the whole part\nresult = result.cut(screw_hole_2)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": false,
+     "problems": [
+      "ValueError: block(6, 62, -45, 45, 0, 0) has no thickness along z: z0 = 0 and z1 = 0, but z1 must be larger than z0 (line 6)"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 34.8
+}

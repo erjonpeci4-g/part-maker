@@ -1,0 +1,39 @@
+{
+ "number": 3,
+ "answer": "Change the thickness from 10 to 5. Correct the program:\n\n```openscad\ndifference() {\n  union() {\n    // round hub: outer diameter 44, thickness 5\n    block(-22, 22, -2.5, 2.5, 0, 5); // hub\n    // straight arm: width 20, thickness 5\n    block(22, 140, -7.5, 7.5, 0, 5); // arm\n    // round end: outer diameter 28, thickness 5\n    block(120, 160, -2.5, 2.5, 0, 5); // end\n  }\n  // shaft hole: diameter 20, along z axis, centre at x = 0, y = 0\n  rod_z(20, 0, 0, -100, 100);\n  // end hole: diameter 10, along z axis, centre at x = 160, y = 0\n  rod_z(10, 160, 0, -100, 100);\n}\n```\n\nThis should make the part one connected body.",
+ "code": "difference() {\n  union() {\n    // round hub: outer diameter 44, thickness 5\n    block(-22, 22, -2.5, 2.5, 0, 5); // hub\n    // straight arm: width 20, thickness 5\n    block(22, 140, -7.5, 7.5, 0, 5); // arm\n    // round end: outer diameter 28, thickness 5\n    block(120, 160, -2.5, 2.5, 0, 5); // end\n  }\n  // shaft hole: diameter 20, along z axis, centre at x = 0, y = 0\n  rod_z(20, 0, 0, -100, 100);\n  // end hole: diameter 10, along z axis, centre at x = 160, y = 0\n  rod_z(10, 160, 0, -100, 100);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "difference() {\n  union() {\n    // round hub: outer diameter 44, thickness 5\n    block(-22, 22, -2.5, 2.5, 0, 5); // hub\n    // straight arm: width 20, thickness 5\n    block(22, 140, -7.5, 7.5, 0, 5); // arm\n    // round end: outer diameter 28, thickness 5\n    block(120, 160, -2.5, 2.5, 0, 5); // end\n  }\n  // shaft hole: diameter 20, along z axis, centre at x = 0, y = 0\n  rod_z(20, 0, 0, -100, 100);\n  // end hole: diameter 10, along z axis, centre at x = 160, y = 0\n  rod_z(10, 160, 0, -100, 100);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 28.4
+}

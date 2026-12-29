@@ -1,0 +1,39 @@
+{
+ "number": 3,
+ "answer": "Change the z bounds of the base plate and upright tab to cover 0 to 70, and cut the holes with rods that start before the part and end behind it.\n\n```openscad\ndifference() {\n  // base plate: 10 mm thick, so z from 0 to 10\n  block(-55, 55, -35, 35, 0, 70);\n  // upright tab: width 10 mm, thickness 5 mm, so y from -5 to 5, z from 0 to 70\n  block(-5, 5, -35, 35, 0, 70);\n  // bolt hole: diameter 9, along the z axis, centre at x = -43, y = -24\n  rod_z(9, -43, -24, -1, 71);\n  // bolt hole: diameter 9, along the z axis, centre at x = -43, y = 24\n  rod_z(9, -43, 24, -1, 71);\n  // bolt hole: diameter 9, along the z axis, centre at x = 43, y = -24\n  rod_z(9, 43, -24, -1, 71);\n  // bolt hole: diameter 9, along the z axis, centre at x = 43, y = 24\n  rod_z(9, 43, 24, -1, 71);\n  // lifting hole: diameter 16, along the y axis, centre at x = 0, z = 50\n  rod_y(16, 0, 50, -1, 71);\n}\n```",
+ "code": "difference() {\n  // base plate: 10 mm thick, so z from 0 to 10\n  block(-55, 55, -35, 35, 0, 70);\n  // upright tab: width 10 mm, thickness 5 mm, so y from -5 to 5, z from 0 to 70\n  block(-5, 5, -35, 35, 0, 70);\n  // bolt hole: diameter 9, along the z axis, centre at x = -43, y = -24\n  rod_z(9, -43, -24, -1, 71);\n  // bolt hole: diameter 9, along the z axis, centre at x = -43, y = 24\n  rod_z(9, -43, 24, -1, 71);\n  // bolt hole: diameter 9, along the z axis, centre at x = 43, y = -24\n  rod_z(9, 43, -24, -1, 71);\n  // bolt hole: diameter 9, along the z axis, centre at x = 43, y = 24\n  rod_z(9, 43, 24, -1, 71);\n  // lifting hole: diameter 16, along the y axis, centre at x = 0, z = 50\n  rod_y(16, 0, 50, -1, 71);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "difference() {\n  // base plate: 10 mm thick, so z from 0 to 10\n  block(-55, 55, -35, 35, 0, 70);\n  // upright tab: width 10 mm, thickness 5 mm, so y from -5 to 5, z from 0 to 70\n  block(-5, 5, -35, 35, 0, 70);\n  // bolt hole: diameter 9, along the z axis, centre at x = -43, y = -24\n  rod_z(9, -43, -24, -1, 71);\n  // bolt hole: diameter 9, along the z axis, centre at x = -43, y = 24\n  rod_z(9, -43, 24, -1, 71);\n  // bolt hole: diameter 9, along the z axis, centre at x = 43, y = -24\n  rod_z(9, 43, -24, -1, 71);\n  // bolt hole: diameter 9, along the z axis, centre at x = 43, y = 24\n  rod_z(9, 43, 24, -1, 71);\n  // lifting hole: diameter 16, along the y axis, centre at x = 0, z = 50\n  rod_y(16, 0, 50, -1, 71);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 33.9
+}

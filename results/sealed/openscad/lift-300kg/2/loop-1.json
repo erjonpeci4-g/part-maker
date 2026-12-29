@@ -1,0 +1,157 @@
+{
+ "number": 1,
+ "answer": "The base plate and the upright tab need to be thicker. Here is the corrected program:\n\n```openscad\ndifference() {\n  union() {\n    // base plate: 22 mm thick, so z from 0 to 22\n    block(-55, 55, -35, 35, 0, 22);\n    // upright tab: 44 mm wide along x, 11 mm thick along y, so x from -22 to 22, y from -30 to -25\n    block(-22, 22, -30, -25, 0, 70);\n  }\n  // bolt holes: diameter 9, along the z axis\n  rod_z(9, -43, -24, -1, 50);\n  rod_z(9, -43, 24, -1, 50);\n  rod_z(9, 43, -24, -1, 50);\n  rod_z(9, 43, 24, -1, 50);\n  // lifting hole: diameter 16, along the y axis\n  rod_y(16, 0, 50, -40, 40);\n}\n```",
+ "code": "difference() {\n  union() {\n    // base plate: 22 mm thick, so z from 0 to 22\n    block(-55, 55, -35, 35, 0, 22);\n    // upright tab: 44 mm wide along x, 11 mm thick along y, so x from -22 to 22, y from -30 to -25\n    block(-22, 22, -30, -25, 0, 70);\n  }\n  // bolt holes: diameter 9, along the z axis\n  rod_z(9, -43, -24, -1, 50);\n  rod_z(9, -43, 24, -1, 50);\n  rod_z(9, 43, -24, -1, 50);\n  rod_z(9, 43, 24, -1, 50);\n  // lifting hole: diameter 16, along the y axis\n  rod_y(16, 0, 50, -40, 40);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 1361.2 g, but may weigh 830 g at most"
+    ]
+   },
+   "strength": {
+    "ok": false,
+    "problems": [
+     "the highest stress is 98 N/mm2 (at x = 7.7, y = -27.5, z = 52.2), but only 78 is allowed, so it is 1.25 times too high"
+    ]
+   },
+   "stiffness": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 1361.22,
+  "volume": 173403.3,
+  "box": [
+   [
+    -55.0,
+    55.0
+   ],
+   [
+    -35.0,
+    35.0
+   ],
+   [
+    -0.0,
+    70.0
+   ]
+  ],
+  "sim": {
+   "stress": 98.23728482858908,
+   "at": [
+    7.7,
+    -27.5,
+    52.2
+   ],
+   "raw_peak": 98.23728482858908,
+   "bend": 0.009341157689780496,
+   "nodes": 13270,
+   "elements": 7038,
+   "size": 10.0,
+   "force_error": 4.547473508864641e-13,
+   "allowed": 78.33333333333333,
+   "factor": 2.39216709226078
+  },
+  "seconds": 18.6
+ },
+ "next": [
+  "difference() {\n  union() {\n    // base plate: 22 mm thick, so z from 0 to 22\n    block(-55, 55, -35, 35, 0, 22);\n    // upright tab: 44 mm wide along x, 11 mm thick along y, so x from -22 to 22, y from -30 to -25\n    block(-22, 22, -30, -25, 0, 70);\n  }\n  // bolt holes: diameter 9, along the z axis\n  rod_z(9, -43, -24, -1, 50);\n  rod_z(9, -43, 24, -1, 50);\n  rod_z(9, 43, -24, -1, 50);\n  rod_z(9, 43, 24, -1, 50);\n  // lifting hole: diameter 16, along the y axis\n  rod_y(16, 0, 50, -40, 40);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 1361.2 g, but may weigh 830 g at most"
+     ]
+    },
+    "strength": {
+     "ok": false,
+     "problems": [
+      "the highest stress is 98 N/mm2 (at x = 7.7, y = -27.5, z = 52.2), but only 78 is allowed, so it is 1.25 times too high"
+     ]
+    },
+    "stiffness": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 1361.22,
+   "volume": 173403.3,
+   "box": [
+    [
+     -55.0,
+     55.0
+    ],
+    [
+     -35.0,
+     35.0
+    ],
+    [
+     -0.0,
+     70.0
+    ]
+   ],
+   "sim": {
+    "stress": 98.23728482858908,
+    "at": [
+     7.7,
+     -27.5,
+     52.2
+    ],
+    "raw_peak": 98.23728482858908,
+    "bend": 0.009341157689780496,
+    "nodes": 13270,
+    "elements": 7038,
+    "size": 10.0,
+    "force_error": 4.547473508864641e-13,
+    "allowed": 78.33333333333333,
+    "factor": 2.39216709226078
+   },
+   "seconds": 18.6
+  }
+ ],
+ "seconds": 34.7
+}

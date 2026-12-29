@@ -1,0 +1,39 @@
+{
+ "number": 0,
+ "answer": "Base plate thickness: 10 mm. Upright tab width along x: 10 mm, thickness along y: 5 mm.\n\n```python\n# Base plate: 10 mm thick, so z from 0 to 10\nbase_plate = block(-45, 45, -30, 30, 0, 10)\n\n# Upright tab: 10 mm wide along x, 5 mm thick along y, so x from -5 to 5, y from -1.5 to 1.5\n# It must not cover the bolt holes, so it starts and ends at x = -4.5 and 4.5\nupright_tab = block(-4.5, 4.5, -1.5, 1.5, 0, 60)\n\n# Bolt holes: diameter 7, along the z axis\nbolt_hole_1 = rod_z(7, -35, -20, -1, 26)\nbolt_hole_2 = rod_z(7, -35, 20, -1, 26)\nbolt_hole_3 = rod_z(7, 35, -20, -1, 26)\nbolt_hole_4 = rod_z(7, 35, 20, -1, 26)\n\n# Lifting hole: diameter 14, along the y axis\nlifting_hole = rod_y(14, 0, 43, -31, 31)\n\n# Resulting part\nresult = base_plate.union(upright_tab).cut(bolt_hole_1).cut(bolt_hole_2).cut(bolt_hole_3).cut(bolt_hole_4).cut(lifting_hole)\n```",
+ "code": "# Base plate: 10 mm thick, so z from 0 to 10\nbase_plate = block(-45, 45, -30, 30, 0, 10)\n\n# Upright tab: 10 mm wide along x, 5 mm thick along y, so x from -5 to 5, y from -1.5 to 1.5\n# It must not cover the bolt holes, so it starts and ends at x = -4.5 and 4.5\nupright_tab = block(-4.5, 4.5, -1.5, 1.5, 0, 60)\n\n# Bolt holes: diameter 7, along the z axis\nbolt_hole_1 = rod_z(7, -35, -20, -1, 26)\nbolt_hole_2 = rod_z(7, -35, 20, -1, 26)\nbolt_hole_3 = rod_z(7, 35, -20, -1, 26)\nbolt_hole_4 = rod_z(7, 35, 20, -1, 26)\n\n# Lifting hole: diameter 14, along the y axis\nlifting_hole = rod_y(14, 0, 43, -31, 31)\n\n# Resulting part\nresult = base_plate.union(upright_tab).cut(bolt_hole_1).cut(bolt_hole_2).cut(bolt_hole_3).cut(bolt_hole_4).cut(lifting_hole)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# Base plate: 10 mm thick, so z from 0 to 10\nbase_plate = block(-45, 45, -30, 30, 0, 10)\n\n# Upright tab: 10 mm wide along x, 5 mm thick along y, so x from -5 to 5, y from -1.5 to 1.5\n# It must not cover the bolt holes, so it starts and ends at x = -4.5 and 4.5\nupright_tab = block(-4.5, 4.5, -1.5, 1.5, 0, 60)\n\n# Bolt holes: diameter 7, along the z axis\nbolt_hole_1 = rod_z(7, -35, -20, -1, 26)\nbolt_hole_2 = rod_z(7, -35, 20, -1, 26)\nbolt_hole_3 = rod_z(7, 35, -20, -1, 26)\nbolt_hole_4 = rod_z(7, 35, 20, -1, 26)\n\n# Lifting hole: diameter 14, along the y axis\nlifting_hole = rod_y(14, 0, 43, -31, 31)\n\n# Resulting part\nresult = base_plate.union(upright_tab).cut(bolt_hole_1).cut(bolt_hole_2).cut(bolt_hole_3).cut(bolt_hole_4).cut(lifting_hole)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 38.2
+}

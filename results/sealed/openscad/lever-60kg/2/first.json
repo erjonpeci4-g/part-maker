@@ -1,0 +1,39 @@
+{
+ "number": 0,
+ "answer": "Choose a thickness of 10 mm for the lever arm and the hub.\n\n```openscad\ndifference() {\n  union() {\n    // Hub: outer diameter 44, thickness 10 mm\n    block(-22, 22, -5, 5, 0, 10); // Hub\n    // Lever arm: width 10 mm, thickness 10 mm\n    block(22, 160, -5, 5, 0, 10); // Lever arm\n  }\n  // Shaft hole: diameter 20, along the z axis, centre at x = 0, y = 0\n  rod_z(10, 0, 0, -1, 22);\n  // End hole: diameter 10, along the z axis, centre at x = 160, y = 0\n  rod_z(10, 160, 0, -1, 10);\n}\n```",
+ "code": "difference() {\n  union() {\n    // Hub: outer diameter 44, thickness 10 mm\n    block(-22, 22, -5, 5, 0, 10); // Hub\n    // Lever arm: width 10 mm, thickness 10 mm\n    block(22, 160, -5, 5, 0, 10); // Lever arm\n  }\n  // Shaft hole: diameter 20, along the z axis, centre at x = 0, y = 0\n  rod_z(10, 0, 0, -1, 22);\n  // End hole: diameter 10, along the z axis, centre at x = 160, y = 0\n  rod_z(10, 160, 0, -1, 10);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "difference() {\n  union() {\n    // Hub: outer diameter 44, thickness 10 mm\n    block(-22, 22, -5, 5, 0, 10); // Hub\n    // Lever arm: width 10 mm, thickness 10 mm\n    block(22, 160, -5, 5, 0, 10); // Lever arm\n  }\n  // Shaft hole: diameter 20, along the z axis, centre at x = 0, y = 0\n  rod_z(10, 0, 0, -1, 22);\n  // End hole: diameter 10, along the z axis, centre at x = 160, y = 0\n  rod_z(10, 160, 0, -1, 10);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 26.9
+}

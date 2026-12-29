@@ -1,0 +1,111 @@
+{
+ "number": 0,
+ "answer": "**Material properties:**\n- Density: 1.24 g per 1000 mm\u00b3\n- Bends for good at: 35 N/mm\u00b2\n- Stress limit: 18 N/mm\u00b2 (safety factor of 2)\n- Weight limit: 59 g\n\n**Load and stress calculations:**\n- Load: 4 kg pressing down on the top of the peg (10 kgf = 98 N)\n- Load on the last 15 mm: 98 N / 15 mm = 6.53 N/mm\n- Maximum allowable stress: 18 N/mm\u00b2\n- Maximum allowable bending: 2 mm\n\n**Dimensions and holes:**\n- Wall plate thickness: 10 mm\n- Peg diameter: 10 mm\n- Screw holes: diameter 5 mm, along the x-axis, centre at y = 0, z = -36 and z = 36\n\n**OpenSCAD program:**\n```openscad\ndifference() {\n  // Wall plate: 10 mm thick, back face lies on x = 0\n  block(0, 10, -25, 25, -45, 45); // Wall plate\n\n  // Peg: 10 mm diameter, sticking out of the plate to x = 60\n  rod_x(10, 0, 0, 0, 60); // Peg\n\n  // Screw holes: 5 mm diameter, straight through\n  rod_x(5, 0, -36, -4, 4); // Screw hole 1\n  rod_x(5, 0, 36, -4, 4); // Screw hole 2\n}\n```\n\n**Explanation:**\n- **Wall plate:** A flat wall plate with a thickness of 10 mm, covering y from -25 to 25 and z from -45 to 45, with its back face lying on x = 0.\n- **Peg:** A round solid peg with a diameter of 10 mm, sticking out of the wall plate to x = 60.\n- **Screw holes:** Two screw holes with a diameter of 5 mm, each straight through the wall plate, centered at y = 0 and z = -36 and z = 36.",
+ "code": "difference() {\n  // Wall plate: 10 mm thick, back face lies on x = 0\n  block(0, 10, -25, 25, -45, 45); // Wall plate\n\n  // Peg: 10 mm diameter, sticking out of the plate to x = 60\n  rod_x(10, 0, 0, 0, 60); // Peg\n\n  // Screw holes: 5 mm diameter, straight through\n  rod_x(5, 0, -36, -4, 4); // Screw hole 1\n  rod_x(5, 0, 36, -4, 4); // Screw hole 2\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along x the part covers -0.0 to 10.0, but it must cover 0 to 60"
+    ]
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the screw hole (diameter 5, along x, at y = 0, z = -36) is missing or blocked",
+     "the screw hole (diameter 5, along x, at y = 0, z = 36) is missing or blocked"
+    ]
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 54.64,
+  "volume": 44066.6,
+  "box": [
+   [
+    -0.0,
+    10.0
+   ],
+   [
+    -25.0,
+    25.0
+   ],
+   [
+    -45.0,
+    45.0
+   ]
+  ],
+  "seconds": 0.9
+ },
+ "next": [
+  "difference() {\n  // Wall plate: 10 mm thick, back face lies on x = 0\n  block(0, 10, -25, 25, -45, 45); // Wall plate\n\n  // Peg: 10 mm diameter, sticking out of the plate to x = 60\n  rod_x(10, 0, 0, 0, 60); // Peg\n\n  // Screw holes: 5 mm diameter, straight through\n  rod_x(5, 0, -36, -4, 4); // Screw hole 1\n  rod_x(5, 0, 36, -4, 4); // Screw hole 2\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along x the part covers -0.0 to 10.0, but it must cover 0 to 60"
+     ]
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the screw hole (diameter 5, along x, at y = 0, z = -36) is missing or blocked",
+      "the screw hole (diameter 5, along x, at y = 0, z = 36) is missing or blocked"
+     ]
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 54.64,
+   "volume": 44066.6,
+   "box": [
+    [
+     -0.0,
+     10.0
+    ],
+    [
+     -25.0,
+     25.0
+    ],
+    [
+     -45.0,
+     45.0
+    ]
+   ],
+   "seconds": 0.9
+  }
+ ],
+ "seconds": 34.7
+}

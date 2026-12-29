@@ -1,0 +1,39 @@
+{
+ "number": 1,
+ "answer": "I change the thickness of the straight arm to 10 mm. The part must be one connected body.\n\n```openscad\ndifference() {\n  union() {\n    // round hub: outer diameter 36, thickness 10\n    block(-18, 18, -5, 5, 0, 10);\n    // round end: outer diameter 22, thickness 10\n    block(108, 132, -5, 5, 0, 10);\n    // straight arm: width 16, thickness 10\n    block(-8, 8, -5, 5, 0, 10);\n    block(112, 132, -5, 5, 0, 10);\n    block(-8, 112, -5, 5, 0, 10);\n    block(8, 132, -5, 5, 0, 10);\n  }\n  // shaft hole: diameter 16, through the whole part\n  rod_z(16, 0, 0, -26, 152);\n  // end hole: diameter 8, through the whole part\n  rod_z(8, 120, 0, -26, 152);\n}\n```",
+ "code": "difference() {\n  union() {\n    // round hub: outer diameter 36, thickness 10\n    block(-18, 18, -5, 5, 0, 10);\n    // round end: outer diameter 22, thickness 10\n    block(108, 132, -5, 5, 0, 10);\n    // straight arm: width 16, thickness 10\n    block(-8, 8, -5, 5, 0, 10);\n    block(112, 132, -5, 5, 0, 10);\n    block(-8, 112, -5, 5, 0, 10);\n    block(8, 132, -5, 5, 0, 10);\n  }\n  // shaft hole: diameter 16, through the whole part\n  rod_z(16, 0, 0, -26, 152);\n  // end hole: diameter 8, through the whole part\n  rod_z(8, 120, 0, -26, 152);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "difference() {\n  union() {\n    // round hub: outer diameter 36, thickness 10\n    block(-18, 18, -5, 5, 0, 10);\n    // round end: outer diameter 22, thickness 10\n    block(108, 132, -5, 5, 0, 10);\n    // straight arm: width 16, thickness 10\n    block(-8, 8, -5, 5, 0, 10);\n    block(112, 132, -5, 5, 0, 10);\n    block(-8, 112, -5, 5, 0, 10);\n    block(8, 132, -5, 5, 0, 10);\n  }\n  // shaft hole: diameter 16, through the whole part\n  rod_z(16, 0, 0, -26, 152);\n  // end hole: diameter 8, through the whole part\n  rod_z(8, 120, 0, -26, 152);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 32.3
+}

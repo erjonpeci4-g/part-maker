@@ -1,0 +1,39 @@
+{
+ "number": 1,
+ "answer": "Change the base plate thickness to 12 mm, so z from 0 to 12. The upright tab must connect the base plate and the lifting hole.\n\n```openscad\ndifference() {\n  union() {\n    // base plate: 12 mm thick, so z from 0 to 12\n    block(-45, 45, -30, 30, 0, 12);\n    // upright tab: 6 mm wide along x and 4 mm thick along y, so x from -3 to 3 and y from -2 to 2\n    block(-3, 3, -30, 30, 12, 60);\n  }\n  // bolt holes: diameter 7 along z, centre at x = -35, y = -20\n  rod_z(7, -35, -20, -1, 45);\n  rod_z(7, -35, 20, -1, 45);\n  rod_z(7, 35, -20, -1, 45);\n  rod_z(7, 35, 20, -1, 45);\n  // lifting hole: diameter 14 along y, centre at x = 0, z = 43\n  rod_y(14, 0, 43, -31, 31);\n}\n```",
+ "code": "difference() {\n  union() {\n    // base plate: 12 mm thick, so z from 0 to 12\n    block(-45, 45, -30, 30, 0, 12);\n    // upright tab: 6 mm wide along x and 4 mm thick along y, so x from -3 to 3 and y from -2 to 2\n    block(-3, 3, -30, 30, 12, 60);\n  }\n  // bolt holes: diameter 7 along z, centre at x = -35, y = -20\n  rod_z(7, -35, -20, -1, 45);\n  rod_z(7, -35, 20, -1, 45);\n  rod_z(7, 35, -20, -1, 45);\n  rod_z(7, 35, 20, -1, 45);\n  // lifting hole: diameter 14 along y, centre at x = 0, z = 43\n  rod_y(14, 0, 43, -31, 31);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "difference() {\n  union() {\n    // base plate: 12 mm thick, so z from 0 to 12\n    block(-45, 45, -30, 30, 0, 12);\n    // upright tab: 6 mm wide along x and 4 mm thick along y, so x from -3 to 3 and y from -2 to 2\n    block(-3, 3, -30, 30, 12, 60);\n  }\n  // bolt holes: diameter 7 along z, centre at x = -35, y = -20\n  rod_z(7, -35, -20, -1, 45);\n  rod_z(7, -35, 20, -1, 45);\n  rod_z(7, 35, -20, -1, 45);\n  rod_z(7, 35, 20, -1, 45);\n  // lifting hole: diameter 14 along y, centre at x = 0, z = 43\n  rod_y(14, 0, 43, -31, 31);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 32.2
+}

@@ -1,0 +1,39 @@
+{
+ "number": 0,
+ "answer": "I choose a base plate thickness of 10 mm.\n\n```openscad\ndifference() {\n  union() {\n    // base plate: 10 mm thick, so z from 0 to 10\n    block(-45, 45, -30, 30, 0, 10);\n    // upright tab: 6 mm wide along x and 4 mm thick along y, so x from -3 to 3 and y from -2 to 2\n    block(-3, 3, -30, 30, 10, 60);\n  }\n  // bolt holes: diameter 7 along z, centre at x = -35, y = -20\n  rod_z(7, -35, -20, -1, 45);\n  rod_z(7, -35, 20, -1, 45);\n  rod_z(7, 35, -20, -1, 45);\n  rod_z(7, 35, 20, -1, 45);\n  // lifting hole: diameter 14 along y, centre at x = 0, z = 43\n  rod_y(14, 0, 43, -31, 31);\n}\n```\n\nThe base plate is 10 mm thick, so it covers x from -45 to 45 and y from -30 to 30. The upright tab is 6 mm wide along x and 4 mm thick along y, standing on the middle of the base plate at x = 0 and y = 0, reaching up to z = 60. The bolt holes are each 7 mm in diameter and are located at x = -35, y = -20; x = -35, y = 20; x = 35, y = -20; and x = 35, y = 20. The lifting hole is 14 mm in diameter and is centered at x = 0, z = 43. The material is aluminium (6061-T6) with a density of 2.7 g per 1000 mm3, and the part weighs at most 130 g. The stress in the part must stay under 80 N/mm2 (a safety factor of 3).",
+ "code": "difference() {\n  union() {\n    // base plate: 10 mm thick, so z from 0 to 10\n    block(-45, 45, -30, 30, 0, 10);\n    // upright tab: 6 mm wide along x and 4 mm thick along y, so x from -3 to 3 and y from -2 to 2\n    block(-3, 3, -30, 30, 10, 60);\n  }\n  // bolt holes: diameter 7 along z, centre at x = -35, y = -20\n  rod_z(7, -35, -20, -1, 45);\n  rod_z(7, -35, 20, -1, 45);\n  rod_z(7, 35, -20, -1, 45);\n  rod_z(7, 35, 20, -1, 45);\n  // lifting hole: diameter 14 along y, centre at x = 0, z = 43\n  rod_y(14, 0, 43, -31, 31);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "difference() {\n  union() {\n    // base plate: 10 mm thick, so z from 0 to 10\n    block(-45, 45, -30, 30, 0, 10);\n    // upright tab: 6 mm wide along x and 4 mm thick along y, so x from -3 to 3 and y from -2 to 2\n    block(-3, 3, -30, 30, 10, 60);\n  }\n  // bolt holes: diameter 7 along z, centre at x = -35, y = -20\n  rod_z(7, -35, -20, -1, 45);\n  rod_z(7, -35, 20, -1, 45);\n  rod_z(7, 35, -20, -1, 45);\n  rod_z(7, 35, 20, -1, 45);\n  // lifting hole: diameter 14 along y, centre at x = 0, z = 43\n  rod_y(14, 0, 43, -31, 31);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 41.3
+}

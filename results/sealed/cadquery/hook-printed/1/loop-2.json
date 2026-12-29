@@ -1,0 +1,31 @@
+{
+ "number": 2,
+ "answer": "Change the thickness of the wall plate to 5 mm (x from 0 to 5) and the diameter of the peg to 12 mm (sticks out of the plate to x = 72). The screw holes are already correctly defined.\n\nCorrected program:\n```python\n# wall plate: 5 mm thick, so x from 0 to 5\nplate = block(0, 5, -25, 25, -45, 45)\n# peg: 12 mm diameter, sticks out of the plate to x = 72\npeg = block(5, 72, -45, 45, 0, 0)\nresult = plate.union(peg)\n\n# screw holes: diameter 5, along the x axis, centre at y = 0, z = -36 and 36\nscrew_hole_1 = rod_x(5, 0, 0, -1, 5)\nscrew_hole_2 = rod_x(5, 0, 0, -1, 5)\nresult = result.cut(screw_hole_1)\nresult = result.cut(rod_x(5, 0, 0, 4, 73))  # Cut through the whole part, longer than the whole part\nresult = result.cut(screw_hole_2)\n```",
+ "code": "# wall plate: 5 mm thick, so x from 0 to 5\nplate = block(0, 5, -25, 25, -45, 45)\n# peg: 12 mm diameter, sticks out of the plate to x = 72\npeg = block(5, 72, -45, 45, 0, 0)\nresult = plate.union(peg)\n\n# screw holes: diameter 5, along the x axis, centre at y = 0, z = -36 and 36\nscrew_hole_1 = rod_x(5, 0, 0, -1, 5)\nscrew_hole_2 = rod_x(5, 0, 0, -1, 5)\nresult = result.cut(screw_hole_1)\nresult = result.cut(rod_x(5, 0, 0, 4, 73))  # Cut through the whole part, longer than the whole part\nresult = result.cut(screw_hole_2)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": false,
+    "problems": [
+     "ValueError: block(5, 72, -45, 45, 0, 0) has no thickness along z: z0 = 0 and z1 = 0, but z1 must be larger than z0 (line 6)"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# wall plate: 5 mm thick, so x from 0 to 5\nplate = block(0, 5, -25, 25, -45, 45)\n# peg: 12 mm diameter, sticks out of the plate to x = 72\npeg = block(5, 72, -45, 45, 0, 0)\nresult = plate.union(peg)\n\n# screw holes: diameter 5, along the x axis, centre at y = 0, z = -36 and 36\nscrew_hole_1 = rod_x(5, 0, 0, -1, 5)\nscrew_hole_2 = rod_x(5, 0, 0, -1, 5)\nresult = result.cut(screw_hole_1)\nresult = result.cut(rod_x(5, 0, 0, 4, 73))  # Cut through the whole part, longer than the whole part\nresult = result.cut(screw_hole_2)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": false,
+     "problems": [
+      "ValueError: block(5, 72, -45, 45, 0, 0) has no thickness along z: z0 = 0 and z1 = 0, but z1 must be larger than z0 (line 6)"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 33.2
+}

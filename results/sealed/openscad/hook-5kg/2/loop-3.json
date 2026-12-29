@@ -1,0 +1,39 @@
+{
+ "number": 3,
+ "answer": "I change the wall plate thickness to 8 mm (x from 0 to 8) and the peg diameter to 10 mm (x from 45 to 50) to ensure the part is one connected body.\n\n```openscad\ndifference() {\n  union() {\n    // wall plate: 8 mm thick, so x from 0 to 8\n    block(0, 8, -15, 15, -30, 30);\n    // peg: 10 mm diameter, so x from 45 to 50\n    rod_x(10, 0, 0, 45, 50);\n  }\n  // screw holes along the x axis\n  rod_z(4, 0, -22, -1, 7);\n  rod_z(4, 0, 22, -1, 7);\n}\n```",
+ "code": "difference() {\n  union() {\n    // wall plate: 8 mm thick, so x from 0 to 8\n    block(0, 8, -15, 15, -30, 30);\n    // peg: 10 mm diameter, so x from 45 to 50\n    rod_x(10, 0, 0, 45, 50);\n  }\n  // screw holes along the x axis\n  rod_z(4, 0, -22, -1, 7);\n  rod_z(4, 0, 22, -1, 7);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "difference() {\n  union() {\n    // wall plate: 8 mm thick, so x from 0 to 8\n    block(0, 8, -15, 15, -30, 30);\n    // peg: 10 mm diameter, so x from 45 to 50\n    rod_x(10, 0, 0, 45, 50);\n  }\n  // screw holes along the x axis\n  rod_z(4, 0, -22, -1, 7);\n  rod_z(4, 0, 22, -1, 7);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 34.9
+}

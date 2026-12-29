@@ -1,0 +1,115 @@
+{
+ "number": 2,
+ "answer": "Change the thicknesses to 5 mm, 9 mm, and 12.5 mm for the hub, arm, and end respectively, and adjust the hole positions. Here is the corrected program:\n\n```python\n# round hub: 30 mm diameter, 5 mm thickness\nhub = block(-15, 15, -5, 5, 0, 5)\n\n# round end: 18 mm diameter, 9 mm thickness\nend = block(75, 90, -9, 9, 0, 9)\n\n# straight arm: 15 mm width, 12.5 mm thickness\narm = block(-15, 75, -12.5, 12.5, 0, 12.5)\n\n# shaft hole: 12 mm diameter, through the hub and arm\nshaft_hole = rod_z(12, 0, 0, -1, 15)\n\n# end hole: 6 mm diameter, through the end and arm\nend_hole = rod_z(6, 90, 0, -1, 15)\n\nresult = hub.union(end).union(arm).cut(shaft_hole).cut(end_hole)\n```\n\nThis should address the size and hole issues, and reduce the weight to within the limit.",
+ "code": "# round hub: 30 mm diameter, 5 mm thickness\nhub = block(-15, 15, -5, 5, 0, 5)\n\n# round end: 18 mm diameter, 9 mm thickness\nend = block(75, 90, -9, 9, 0, 9)\n\n# straight arm: 15 mm width, 12.5 mm thickness\narm = block(-15, 75, -12.5, 12.5, 0, 12.5)\n\n# shaft hole: 12 mm diameter, through the hub and arm\nshaft_hole = rod_z(12, 0, 0, -1, 15)\n\n# end hole: 6 mm diameter, through the end and arm\nend_hole = rod_z(6, 90, 0, -1, 15)\n\nresult = hub.union(end).union(arm).cut(shaft_hole).cut(end_hole)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along x the part covers -15.0 to 90.0, but it must cover -15 to 99",
+     "along y the part covers -12.5 to 12.5, but it must cover -15 to 15"
+    ]
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the end hole (diameter 6, along z, at x = 90, y = 0) is too large, open at the side or in the wrong place"
+    ]
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 78.3 g, but may weigh 29 g at most"
+    ]
+   }
+  },
+  "weight": 78.34,
+  "volume": 29014.0,
+  "box": [
+   [
+    -15.0,
+    90.0
+   ],
+   [
+    -12.5,
+    12.5
+   ],
+   [
+    -0.0,
+    12.5
+   ]
+  ],
+  "seconds": 0.3
+ },
+ "next": [
+  "# round hub: 30 mm diameter, 5 mm thickness\nhub = block(-15, 15, -5, 5, 0, 5)\n\n# round end: 18 mm diameter, 9 mm thickness\nend = block(75, 90, -9, 9, 0, 9)\n\n# straight arm: 15 mm width, 12.5 mm thickness\narm = block(-15, 75, -12.5, 12.5, 0, 12.5)\n\n# shaft hole: 12 mm diameter, through the hub and arm\nshaft_hole = rod_z(12, 0, 0, -1, 15)\n\n# end hole: 6 mm diameter, through the end and arm\nend_hole = rod_z(6, 90, 0, -1, 15)\n\nresult = hub.union(end).union(arm).cut(shaft_hole).cut(end_hole)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along x the part covers -15.0 to 90.0, but it must cover -15 to 99",
+      "along y the part covers -12.5 to 12.5, but it must cover -15 to 15"
+     ]
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the end hole (diameter 6, along z, at x = 90, y = 0) is too large, open at the side or in the wrong place"
+     ]
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 78.3 g, but may weigh 29 g at most"
+     ]
+    }
+   },
+   "weight": 78.34,
+   "volume": 29014.0,
+   "box": [
+    [
+     -15.0,
+     90.0
+    ],
+    [
+     -12.5,
+     12.5
+    ],
+    [
+     -0.0,
+     12.5
+    ]
+   ],
+   "seconds": 0.3
+  }
+ ],
+ "seconds": 31.7
+}

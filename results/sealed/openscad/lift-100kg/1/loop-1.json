@@ -1,0 +1,105 @@
+{
+ "number": 1,
+ "answer": "Change the base plate thickness to 6.6 mm and the upright tab width along x to 6.6 mm. Here is the corrected program:\n\n```openscad\ndifference() {\n  union() {\n    // base plate: 6.6 mm thick, so z from 0 to 6.6\n    block(-45, 45, -30, 30, 0, 6.6);\n    // upright tab: 6.6 mm thick along y, 6.6 mm wide along x, so x from -3.3 to 3.3\n    block(-3.3, 3.3, -20, 20, 6.6, 60);\n  }\n  // bolt holes: diameter 7, along the z axis\n  rod_z(7, -35, -20, -1, 45);\n  rod_z(7, -35, 20, -1, 45);\n  rod_z(7, 35, -20, -1, 45);\n  rod_z(7, 35, 20, -1, 45);\n  // lifting hole: diameter 14, along the y axis\n  rod_y(14, 0, 43, -1, 61);\n}\n```",
+ "code": "difference() {\n  union() {\n    // base plate: 6.6 mm thick, so z from 0 to 6.6\n    block(-45, 45, -30, 30, 0, 6.6);\n    // upright tab: 6.6 mm thick along y, 6.6 mm wide along x, so x from -3.3 to 3.3\n    block(-3.3, 3.3, -20, 20, 6.6, 60);\n  }\n  // bolt holes: diameter 7, along the z axis\n  rod_z(7, -35, -20, -1, 45);\n  rod_z(7, -35, 20, -1, 45);\n  rod_z(7, 35, -20, -1, 45);\n  rod_z(7, 35, 20, -1, 45);\n  // lifting hole: diameter 14, along the y axis\n  rod_y(14, 0, 43, -1, 61);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the lifting hole (diameter 14, along y, at x = 0, z = 43) is too small, partly blocked or in the wrong place"
+    ]
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 126.56,
+  "volume": 46872.9,
+  "box": [
+   [
+    -45.0,
+    45.0
+   ],
+   [
+    -30.0,
+    30.0
+   ],
+   [
+    -0.0,
+    60.0
+   ]
+  ],
+  "seconds": 1.1
+ },
+ "next": [
+  "difference() {\n  union() {\n    // base plate: 6.6 mm thick, so z from 0 to 6.6\n    block(-45, 45, -30, 30, 0, 6.6);\n    // upright tab: 6.6 mm thick along y, 6.6 mm wide along x, so x from -3.3 to 3.3\n    block(-3.3, 3.3, -20, 20, 6.6, 60);\n  }\n  // bolt holes: diameter 7, along the z axis\n  rod_z(7, -35, -20, -1, 45);\n  rod_z(7, -35, 20, -1, 45);\n  rod_z(7, 35, -20, -1, 45);\n  rod_z(7, 35, 20, -1, 45);\n  // lifting hole: diameter 14, along the y axis\n  rod_y(14, 0, 43, -1, 61);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the lifting hole (diameter 14, along y, at x = 0, z = 43) is too small, partly blocked or in the wrong place"
+     ]
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 126.56,
+   "volume": 46872.9,
+   "box": [
+    [
+     -45.0,
+     45.0
+    ],
+    [
+     -30.0,
+     30.0
+    ],
+    [
+     -0.0,
+     60.0
+    ]
+   ],
+   "seconds": 1.1
+  }
+ ],
+ "seconds": 33.4
+}

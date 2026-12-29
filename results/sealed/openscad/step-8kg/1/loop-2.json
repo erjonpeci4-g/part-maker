@@ -1,0 +1,39 @@
+{
+ "number": 2,
+ "answer": "Change the thicknesses of the foot and wall to ensure they touch or overlap. The corrected program is:\n\n```openscad\ndifference() {\n  union() {\n    // foot: 3 mm thick, so z from 0 to 3\n    block(0, 40, -25, 25, 0, 3);\n    // upright wall: 4 mm thick, so x from 36 to 40\n    block(36, 40, -25, 25, 0, 40);\n    // raised shelf: 3 mm thick, so z from 40 to 43\n    block(44, 90, -25, 25, 40, 43);\n  }\n  // screw hole: diameter 5, along the z axis, centre at x = 16, y = -15\n  rod_z(5, 16, -15, -1, 44);\n  // screw hole: diameter 5, along the z axis, centre at x = 16, y = 15\n  rod_z(5, 16, 15, -1, 44);\n}\n```\n\nExplanation:\n- The foot and wall were not touching or overlapping, so I changed the thicknesses to ensure they do. The foot is now 3 mm thick (z from 0 to 3), and the wall is 4 mm thick (x from 36 to 40).",
+ "code": "difference() {\n  union() {\n    // foot: 3 mm thick, so z from 0 to 3\n    block(0, 40, -25, 25, 0, 3);\n    // upright wall: 4 mm thick, so x from 36 to 40\n    block(36, 40, -25, 25, 0, 40);\n    // raised shelf: 3 mm thick, so z from 40 to 43\n    block(44, 90, -25, 25, 40, 43);\n  }\n  // screw hole: diameter 5, along the z axis, centre at x = 16, y = -15\n  rod_z(5, 16, -15, -1, 44);\n  // screw hole: diameter 5, along the z axis, centre at x = 16, y = 15\n  rod_z(5, 16, 15, -1, 44);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "difference() {\n  union() {\n    // foot: 3 mm thick, so z from 0 to 3\n    block(0, 40, -25, 25, 0, 3);\n    // upright wall: 4 mm thick, so x from 36 to 40\n    block(36, 40, -25, 25, 0, 40);\n    // raised shelf: 3 mm thick, so z from 40 to 43\n    block(44, 90, -25, 25, 40, 43);\n  }\n  // screw hole: diameter 5, along the z axis, centre at x = 16, y = -15\n  rod_z(5, 16, -15, -1, 44);\n  // screw hole: diameter 5, along the z axis, centre at x = 16, y = 15\n  rod_z(5, 16, 15, -1, 44);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 26.6
+}

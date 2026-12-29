@@ -1,0 +1,109 @@
+{
+ "number": 0,
+ "answer": "Base plate thickness: 10 mm\n\n```openscad\ndifference() {\n  // Base plate: 10 mm thick, so z from 0 to 10\n  block(-70, 70, -45, 45, 0, 10);\n  // Upright tab: 5 mm wide and 10 mm thick, so x from -2.5 to 2.5 and y from -10 to 10\n  block(-2.5, 2.5, -10, 10, 10, 90);\n  // Bolt holes: diameter 11, along the z axis\n  rod_z(11, -56, -32, -1, 70);\n  rod_z(11, -56, 32, -1, 70);\n  rod_z(11, 56, -32, -1, 70);\n  rod_z(11, 56, 32, -1, 70);\n  // Lifting hole: diameter 22, along the y axis\n  rod_y(22, 0, 64, -1, 10);\n}\n```",
+ "code": "difference() {\n  // Base plate: 10 mm thick, so z from 0 to 10\n  block(-70, 70, -45, 45, 0, 10);\n  // Upright tab: 5 mm wide and 10 mm thick, so x from -2.5 to 2.5 and y from -10 to 10\n  block(-2.5, 2.5, -10, 10, 10, 90);\n  // Bolt holes: diameter 11, along the z axis\n  rod_z(11, -56, -32, -1, 70);\n  rod_z(11, -56, 32, -1, 70);\n  rod_z(11, 56, -32, -1, 70);\n  rod_z(11, 56, 32, -1, 70);\n  // Lifting hole: diameter 22, along the y axis\n  rod_y(22, 0, 64, -1, 10);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along z the part covers -0.0 to 10.0, but it must cover 0 to 90"
+    ]
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the lifting hole (diameter 22, along y, at x = 0, z = 64) is too large, open at the side or in the wrong place"
+    ]
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 959.42,
+  "volume": 122219.0,
+  "box": [
+   [
+    -70.0,
+    70.0
+   ],
+   [
+    -45.0,
+    45.0
+   ],
+   [
+    -0.0,
+    10.0
+   ]
+  ],
+  "seconds": 1.7
+ },
+ "next": [
+  "difference() {\n  // Base plate: 10 mm thick, so z from 0 to 10\n  block(-70, 70, -45, 45, 0, 10);\n  // Upright tab: 5 mm wide and 10 mm thick, so x from -2.5 to 2.5 and y from -10 to 10\n  block(-2.5, 2.5, -10, 10, 10, 90);\n  // Bolt holes: diameter 11, along the z axis\n  rod_z(11, -56, -32, -1, 70);\n  rod_z(11, -56, 32, -1, 70);\n  rod_z(11, 56, -32, -1, 70);\n  rod_z(11, 56, 32, -1, 70);\n  // Lifting hole: diameter 22, along the y axis\n  rod_y(22, 0, 64, -1, 10);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along z the part covers -0.0 to 10.0, but it must cover 0 to 90"
+     ]
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the lifting hole (diameter 22, along y, at x = 0, z = 64) is too large, open at the side or in the wrong place"
+     ]
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 959.42,
+   "volume": 122219.0,
+   "box": [
+    [
+     -70.0,
+     70.0
+    ],
+    [
+     -45.0,
+     45.0
+    ],
+    [
+     -0.0,
+     10.0
+    ]
+   ],
+   "seconds": 1.7
+  }
+ ],
+ "seconds": 32.0
+}

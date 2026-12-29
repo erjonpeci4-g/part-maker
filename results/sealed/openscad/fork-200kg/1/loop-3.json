@@ -1,0 +1,111 @@
+{
+ "number": 3,
+ "answer": "Change the z dimensions of the base plate and cheeks to 0 to 60, and adjust the positions of the holes accordingly. Here is the corrected program:\n\n```openscad\ndifference() {\n  // base plate: 15 mm thick, so z from 0 to 15\n  block(-55, 55, -20, 20, 0, 60); // base plate\n  // upright cheek 1: 5.5 mm wide, z from 0 to 60\n  block(-6, 6, -20, -10, 0, 60); // cheek 1\n  // upright cheek 2: 5.5 mm wide, z from 0 to 60\n  block(-6, 6, 10, 20, 0, 60); // cheek 2\n  // screw hole: diameter 9, along the z axis, centre at x = -42, y = 0\n  rod_z(9, -42, 0, -1, 61); // screw hole 1\n  // screw hole: diameter 9, along the z axis, centre at x = 42, y = 0\n  rod_z(9, 42, 0, -1, 61); // screw hole 2\n  // pin hole: diameter 10, along the y axis, centre at x = 0, z = 45\n  rod_y(10, 0, 45, -55, 55); // pin hole\n}\n```",
+ "code": "difference() {\n  // base plate: 15 mm thick, so z from 0 to 15\n  block(-55, 55, -20, 20, 0, 60); // base plate\n  // upright cheek 1: 5.5 mm wide, z from 0 to 60\n  block(-6, 6, -20, -10, 0, 60); // cheek 1\n  // upright cheek 2: 5.5 mm wide, z from 0 to 60\n  block(-6, 6, 10, 20, 0, 60); // cheek 2\n  // screw hole: diameter 9, along the z axis, centre at x = -42, y = 0\n  rod_z(9, -42, 0, -1, 61); // screw hole 1\n  // screw hole: diameter 9, along the z axis, centre at x = 42, y = 0\n  rod_z(9, 42, 0, -1, 61); // screw hole 2\n  // pin hole: diameter 10, along the y axis, centre at x = 0, z = 45\n  rod_y(10, 0, 45, -55, 55); // pin hole\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": false,
+    "problems": [
+     "the flat underside must be a full flat face at z = 0 covering x from -55 to 55 and y from -20 to 20, but only 91% of it is there",
+     "the slot between the cheeks must stay empty, but 98% of it is filled"
+    ]
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 1887.6 g, but may weigh 500 g at most"
+    ]
+   }
+  },
+  "weight": 1887.65,
+  "volume": 240464.8,
+  "box": [
+   [
+    -55.0,
+    55.0
+   ],
+   [
+    -20.0,
+    20.0
+   ],
+   [
+    -0.0,
+    60.0
+   ]
+  ],
+  "seconds": 0.8
+ },
+ "next": [
+  "difference() {\n  // base plate: 15 mm thick, so z from 0 to 15\n  block(-55, 55, -20, 20, 0, 60); // base plate\n  // upright cheek 1: 5.5 mm wide, z from 0 to 60\n  block(-6, 6, -20, -10, 0, 60); // cheek 1\n  // upright cheek 2: 5.5 mm wide, z from 0 to 60\n  block(-6, 6, 10, 20, 0, 60); // cheek 2\n  // screw hole: diameter 9, along the z axis, centre at x = -42, y = 0\n  rod_z(9, -42, 0, -1, 61); // screw hole 1\n  // screw hole: diameter 9, along the z axis, centre at x = 42, y = 0\n  rod_z(9, 42, 0, -1, 61); // screw hole 2\n  // pin hole: diameter 10, along the y axis, centre at x = 0, z = 45\n  rod_y(10, 0, 45, -55, 55); // pin hole\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": false,
+     "problems": [
+      "the flat underside must be a full flat face at z = 0 covering x from -55 to 55 and y from -20 to 20, but only 91% of it is there",
+      "the slot between the cheeks must stay empty, but 98% of it is filled"
+     ]
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 1887.6 g, but may weigh 500 g at most"
+     ]
+    }
+   },
+   "weight": 1887.65,
+   "volume": 240464.8,
+   "box": [
+    [
+     -55.0,
+     55.0
+    ],
+    [
+     -20.0,
+     20.0
+    ],
+    [
+     -0.0,
+     60.0
+    ]
+   ],
+   "seconds": 0.8
+  }
+ ],
+ "seconds": 33.3
+}

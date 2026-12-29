@@ -1,0 +1,39 @@
+{
+ "number": 0,
+ "answer": "The foot is 3 mm thick, the upright wall is 4 mm thick, and the raised shelf is 3 mm thick.\n\n```openscad\ndifference() {\n  union() {\n    // foot: 3 mm thick, so z from 0 to 3\n    block(0, 40, -25, 25, 0, 3);\n    // upright wall: 4 mm thick, so x from 40 to 44\n    block(40, 44, -25, 25, 0, 40);\n    // raised shelf: 3 mm thick, so z from 40 to 43\n    block(44, 90, -25, 25, 40, 43);\n  }\n  // screw hole: diameter 5, along the z axis, centre at x = 16, y = -15\n  rod_z(5, 16, -15, -1, 44);\n  // screw hole: diameter 5, along the z axis, centre at x = 16, y = 15\n  rod_z(5, 16, 15, -1, 44);\n}\n```",
+ "code": "difference() {\n  union() {\n    // foot: 3 mm thick, so z from 0 to 3\n    block(0, 40, -25, 25, 0, 3);\n    // upright wall: 4 mm thick, so x from 40 to 44\n    block(40, 44, -25, 25, 0, 40);\n    // raised shelf: 3 mm thick, so z from 40 to 43\n    block(44, 90, -25, 25, 40, 43);\n  }\n  // screw hole: diameter 5, along the z axis, centre at x = 16, y = -15\n  rod_z(5, 16, -15, -1, 44);\n  // screw hole: diameter 5, along the z axis, centre at x = 16, y = 15\n  rod_z(5, 16, 15, -1, 44);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "difference() {\n  union() {\n    // foot: 3 mm thick, so z from 0 to 3\n    block(0, 40, -25, 25, 0, 3);\n    // upright wall: 4 mm thick, so x from 40 to 44\n    block(40, 44, -25, 25, 0, 40);\n    // raised shelf: 3 mm thick, so z from 40 to 43\n    block(44, 90, -25, 25, 40, 43);\n  }\n  // screw hole: diameter 5, along the z axis, centre at x = 16, y = -15\n  rod_z(5, 16, -15, -1, 44);\n  // screw hole: diameter 5, along the z axis, centre at x = 16, y = 15\n  rod_z(5, 16, 15, -1, 44);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 23.8
+}

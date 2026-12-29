@@ -1,0 +1,153 @@
+{
+ "number": 0,
+ "answer": "I choose a foot thickness of 10 mm and a post diameter of 15 mm.\n\n```openscad\ndifference() {\n  union() {\n    // Foot: 10 mm thick, so z from 0 to 10\n    block(-35, 35, -35, 35, 0, 10);\n    // Post: 15 mm diameter, so diameter from -7.5 to 7.5\n    rod_z(15, 0, 0, 0, 100);\n  }\n  // Screw holes\n  rod_z(5, -19, -19, -1, 101);\n  rod_z(5, -19, 19, -1, 101);\n  rod_z(5, 19, -19, -1, 101);\n  rod_z(5, 19, 19, -1, 101);\n}\n```\n\nExplanation:\n- The foot is a block with a thickness of 10 mm.\n- The post is a rod with a diameter of 15 mm, extending from z = 0 to z = 100.\n- The screw holes are vertical rods with a diameter of 5 mm, each centered at the locations of the screws.",
+ "code": "difference() {\n  union() {\n    // Foot: 10 mm thick, so z from 0 to 10\n    block(-35, 35, -35, 35, 0, 10);\n    // Post: 15 mm diameter, so diameter from -7.5 to 7.5\n    rod_z(15, 0, 0, 0, 100);\n  }\n  // Screw holes\n  rod_z(5, -19, -19, -1, 101);\n  rod_z(5, -19, 19, -1, 101);\n  rod_z(5, 19, -19, -1, 101);\n  rod_z(5, 19, 19, -1, 101);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 173.0 g, but may weigh 73 g at most"
+    ]
+   },
+   "strength": {
+    "ok": true,
+    "problems": []
+   },
+   "stiffness": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 173.04,
+  "volume": 64087.3,
+  "box": [
+   [
+    -35.0,
+    35.0
+   ],
+   [
+    -35.0,
+    35.0
+   ],
+   [
+    -0.0,
+    100.0
+   ]
+  ],
+  "sim": {
+   "stress": 19.1334785642617,
+   "at": [
+    7.5,
+    0.0,
+    13.5
+   ],
+   "raw_peak": 22.561318552659994,
+   "bend": 0.11839420388175369,
+   "nodes": 36210,
+   "elements": 22085,
+   "size": 7.405118439542781,
+   "force_error": 7.105427357601002e-14,
+   "allowed": 120.0,
+   "factor": 12.543458796263105
+  },
+  "seconds": 60.4
+ },
+ "next": [
+  "difference() {\n  union() {\n    // Foot: 10 mm thick, so z from 0 to 10\n    block(-35, 35, -35, 35, 0, 10);\n    // Post: 15 mm diameter, so diameter from -7.5 to 7.5\n    rod_z(15, 0, 0, 0, 100);\n  }\n  // Screw holes\n  rod_z(5, -19, -19, -1, 101);\n  rod_z(5, -19, 19, -1, 101);\n  rod_z(5, 19, -19, -1, 101);\n  rod_z(5, 19, 19, -1, 101);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 173.0 g, but may weigh 73 g at most"
+     ]
+    },
+    "strength": {
+     "ok": true,
+     "problems": []
+    },
+    "stiffness": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 173.04,
+   "volume": 64087.3,
+   "box": [
+    [
+     -35.0,
+     35.0
+    ],
+    [
+     -35.0,
+     35.0
+    ],
+    [
+     -0.0,
+     100.0
+    ]
+   ],
+   "sim": {
+    "stress": 19.1334785642617,
+    "at": [
+     7.5,
+     0.0,
+     13.5
+    ],
+    "raw_peak": 22.561318552659994,
+    "bend": 0.11839420388175369,
+    "nodes": 36210,
+    "elements": 22085,
+    "size": 7.405118439542781,
+    "force_error": 7.105427357601002e-14,
+    "allowed": 120.0,
+    "factor": 12.543458796263105
+   },
+   "seconds": 60.4
+  }
+ ],
+ "seconds": 87.2
+}

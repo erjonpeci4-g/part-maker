@@ -1,0 +1,39 @@
+{
+ "number": 2,
+ "answer": "I change the peg diameter to 8 mm to ensure it touches the wall plate. The corrected program is:\n\n```openscad\ndifference() {\n  union() {\n    // wall plate: 6 mm thick, so x from 0 to 6\n    block(0, 6, -15, 15, -30, 30);\n    // peg: 8 mm diameter, so x from 42 to 50\n    rod_x(8, 0, 0, 42, 50);\n  }\n  // screw holes along the x axis\n  rod_z(4, 0, -22, -1, 7);\n  rod_z(4, 0, 22, -1, 7);\n}\n```",
+ "code": "difference() {\n  union() {\n    // wall plate: 6 mm thick, so x from 0 to 6\n    block(0, 6, -15, 15, -30, 30);\n    // peg: 8 mm diameter, so x from 42 to 50\n    rod_x(8, 0, 0, 42, 50);\n  }\n  // screw holes along the x axis\n  rod_z(4, 0, -22, -1, 7);\n  rod_z(4, 0, 22, -1, 7);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "difference() {\n  union() {\n    // wall plate: 6 mm thick, so x from 0 to 6\n    block(0, 6, -15, 15, -30, 30);\n    // peg: 8 mm diameter, so x from 42 to 50\n    rod_x(8, 0, 0, 42, 50);\n  }\n  // screw holes along the x axis\n  rod_z(4, 0, -22, -1, 7);\n  rod_z(4, 0, 22, -1, 7);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 17.9
+}

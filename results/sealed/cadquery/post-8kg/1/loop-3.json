@@ -1,0 +1,149 @@
+{
+ "number": 3,
+ "answer": "Increase the thickness of the foot to 2.97 mm and the diameter of the post to 8.04 mm. Here is the corrected program:\n\n```python\n# foot: 2.97 mm thick, so z from 0 to 2.97\nfoot = block(-35, 35, -35, 35, 0, 2.97)\n# post: 8.04 mm diameter, so x from -4.02 to 4.02, y from -4.02 to 4.02, z from 0 to 100\npost = block(-4.02, 4.02, -4.02, 4.02, 0, 100)\nresult = foot.union(post)\n# screw holes, each straight through\nresult = result.cut(rod_z(5, -19, -19, -10, 33.42))\nresult = result.cut(rod_z(5, -19, 19, -10, 33.42))\nresult = result.cut(rod_z(5, 19, -19, -10, 33.42))\nresult = result.cut(rod_z(5, 19, 19, -10, 33.42))\n```",
+ "code": "# foot: 2.97 mm thick, so z from 0 to 2.97\nfoot = block(-35, 35, -35, 35, 0, 2.97)\n# post: 8.04 mm diameter, so x from -4.02 to 4.02, y from -4.02 to 4.02, z from 0 to 100\npost = block(-4.02, 4.02, -4.02, 4.02, 0, 100)\nresult = foot.union(post)\n# screw holes, each straight through\nresult = result.cut(rod_z(5, -19, -19, -10, 33.42))\nresult = result.cut(rod_z(5, -19, 19, -10, 33.42))\nresult = result.cut(rod_z(5, 19, -19, -10, 33.42))\nresult = result.cut(rod_z(5, 19, 19, -10, 33.42))\n",
+ "report": {
+  "passed": true,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   },
+   "strength": {
+    "ok": true,
+    "problems": []
+   },
+   "stiffness": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 55.6,
+  "volume": 20591.9,
+  "box": [
+   [
+    -35.0,
+    35.0
+   ],
+   [
+    -35.0,
+    35.0
+   ],
+   [
+    -0.0,
+    100.0
+   ]
+  ],
+  "sim": {
+   "stress": 89.32634855791697,
+   "at": [
+    4.0,
+    -2.1,
+    5.0
+   ],
+   "raw_peak": 118.31293989786282,
+   "bend": 1.2662261380346307,
+   "nodes": 29885,
+   "elements": 15709,
+   "size": 2.9883159617445725,
+   "force_error": 1.4210854715202004e-14,
+   "allowed": 120.0,
+   "factor": 2.686777237338768
+  },
+  "seconds": 30.8
+ },
+ "next": [
+  "# foot: 2.97 mm thick, so z from 0 to 2.97\nfoot = block(-35, 35, -35, 35, 0, 2.97)\n# post: 8.04 mm diameter, so x from -4.02 to 4.02, y from -4.02 to 4.02, z from 0 to 100\npost = block(-4.02, 4.02, -4.02, 4.02, 0, 100)\nresult = foot.union(post)\n# screw holes, each straight through\nresult = result.cut(rod_z(5, -19, -19, -10, 33.42))\nresult = result.cut(rod_z(5, -19, 19, -10, 33.42))\nresult = result.cut(rod_z(5, 19, -19, -10, 33.42))\nresult = result.cut(rod_z(5, 19, 19, -10, 33.42))\n",
+  {
+   "passed": true,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    },
+    "strength": {
+     "ok": true,
+     "problems": []
+    },
+    "stiffness": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 55.6,
+   "volume": 20591.9,
+   "box": [
+    [
+     -35.0,
+     35.0
+    ],
+    [
+     -35.0,
+     35.0
+    ],
+    [
+     -0.0,
+     100.0
+    ]
+   ],
+   "sim": {
+    "stress": 89.32634855791697,
+    "at": [
+     4.0,
+     -2.1,
+     5.0
+    ],
+    "raw_peak": 118.31293989786282,
+    "bend": 1.2662261380346307,
+    "nodes": 29885,
+    "elements": 15709,
+    "size": 2.9883159617445725,
+    "force_error": 1.4210854715202004e-14,
+    "allowed": 120.0,
+    "factor": 2.686777237338768
+   },
+   "seconds": 30.8
+  }
+ ],
+ "seconds": 48.8
+}

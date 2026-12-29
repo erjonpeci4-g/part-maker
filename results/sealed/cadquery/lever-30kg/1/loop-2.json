@@ -1,0 +1,39 @@
+{
+ "number": 2,
+ "answer": "Change the dimensions of the hub and end to match the specified outer diameters and ensure the arm covers the correct range. The corrected program is as follows:\n\n```python\n# round hub: outer diameter 36, centred on x = 0, y = 0, standing on z = 0\nhub = block(-18, 18, -5, 5, 0, 10)\n# round end: outer diameter 22, centred on x = 120, y = 0, standing on z = 0\nend = block(112, 132, -5, 5, 0, 10)\n# straight arm: 18 mm wide, 10 mm thick, joining hub and end, standing on z = 0\narm = block(-18, 132, -5, 5, 0, 10)\nresult = hub.union(end).union(arm)\n# shaft hole: diameter 16, along the z axis, centre at x = 0, y = 0\nresult = result.cut(rod_z(16, 0, 0, -1, 19))\n# end hole: diameter 8, along the z axis, centre at x = 120, y = 0\nresult = result.cut(rod_z(8, 120, 0, -1, 19))\n```",
+ "code": "# round hub: outer diameter 36, centred on x = 0, y = 0, standing on z = 0\nhub = block(-18, 18, -5, 5, 0, 10)\n# round end: outer diameter 22, centred on x = 120, y = 0, standing on z = 0\nend = block(112, 132, -5, 5, 0, 10)\n# straight arm: 18 mm wide, 10 mm thick, joining hub and end, standing on z = 0\narm = block(-18, 132, -5, 5, 0, 10)\nresult = hub.union(end).union(arm)\n# shaft hole: diameter 16, along the z axis, centre at x = 0, y = 0\nresult = result.cut(rod_z(16, 0, 0, -1, 19))\n# end hole: diameter 8, along the z axis, centre at x = 120, y = 0\nresult = result.cut(rod_z(8, 120, 0, -1, 19))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# round hub: outer diameter 36, centred on x = 0, y = 0, standing on z = 0\nhub = block(-18, 18, -5, 5, 0, 10)\n# round end: outer diameter 22, centred on x = 120, y = 0, standing on z = 0\nend = block(112, 132, -5, 5, 0, 10)\n# straight arm: 18 mm wide, 10 mm thick, joining hub and end, standing on z = 0\narm = block(-18, 132, -5, 5, 0, 10)\nresult = hub.union(end).union(arm)\n# shaft hole: diameter 16, along the z axis, centre at x = 0, y = 0\nresult = result.cut(rod_z(16, 0, 0, -1, 19))\n# end hole: diameter 8, along the z axis, centre at x = 120, y = 0\nresult = result.cut(rod_z(8, 120, 0, -1, 19))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 29.3
+}

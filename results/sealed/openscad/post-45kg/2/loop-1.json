@@ -1,0 +1,105 @@
+{
+ "number": 1,
+ "answer": "Change the thickness of the foot to 12 mm and the diameter of the post to 12 mm. Here is the corrected program:\n\n```openscad\ndifference() {\n  // foot: 12 mm thick, so z from 0 to 12\n  block(-60, 60, -60, 60, 0, 12);\n  // post: 12 mm diameter, so diameter 12\n  rod_z(12, 0, 0, 0, 150);\n  // screw hole: diameter 9, along the z axis\n  rod_z(9, -34, -34, -1, 150);\n  // screw hole: diameter 9, along the z axis\n  rod_z(9, -34, 34, -1, 150);\n  // screw hole: diameter 9, along the z axis\n  rod_z(9, 34, -34, -1, 150);\n  // screw hole: diameter 9, along the z axis\n  rod_z(9, 34, 34, -1, 150);\n}\n```",
+ "code": "difference() {\n  // foot: 12 mm thick, so z from 0 to 12\n  block(-60, 60, -60, 60, 0, 12);\n  // post: 12 mm diameter, so diameter 12\n  rod_z(12, 0, 0, 0, 150);\n  // screw hole: diameter 9, along the z axis\n  rod_z(9, -34, -34, -1, 150);\n  // screw hole: diameter 9, along the z axis\n  rod_z(9, -34, 34, -1, 150);\n  // screw hole: diameter 9, along the z axis\n  rod_z(9, 34, -34, -1, 150);\n  // screw hole: diameter 9, along the z axis\n  rod_z(9, 34, 34, -1, 150);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along z the part covers -0.0 to 12.0, but it must cover 0 to 150"
+    ]
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 1347.35,
+  "volume": 168419.2,
+  "box": [
+   [
+    -60.0,
+    60.0
+   ],
+   [
+    -60.0,
+    60.0
+   ],
+   [
+    -0.0,
+    12.0
+   ]
+  ],
+  "seconds": 1.4
+ },
+ "next": [
+  "difference() {\n  // foot: 12 mm thick, so z from 0 to 12\n  block(-60, 60, -60, 60, 0, 12);\n  // post: 12 mm diameter, so diameter 12\n  rod_z(12, 0, 0, 0, 150);\n  // screw hole: diameter 9, along the z axis\n  rod_z(9, -34, -34, -1, 150);\n  // screw hole: diameter 9, along the z axis\n  rod_z(9, -34, 34, -1, 150);\n  // screw hole: diameter 9, along the z axis\n  rod_z(9, 34, -34, -1, 150);\n  // screw hole: diameter 9, along the z axis\n  rod_z(9, 34, 34, -1, 150);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along z the part covers -0.0 to 12.0, but it must cover 0 to 150"
+     ]
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 1347.35,
+   "volume": 168419.2,
+   "box": [
+    [
+     -60.0,
+     60.0
+    ],
+    [
+     -60.0,
+     60.0
+    ],
+    [
+     -0.0,
+     12.0
+    ]
+   ],
+   "seconds": 1.4
+  }
+ ],
+ "seconds": 34.1
+}

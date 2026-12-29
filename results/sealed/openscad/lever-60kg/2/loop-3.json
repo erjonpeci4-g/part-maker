@@ -1,0 +1,31 @@
+{
+ "number": 3,
+ "answer": "Change the thickness of the hub and lever arm to 10 mm and the end hole to start at z = 100. \n\n```openscad\ndifference() {\n  union() {\n    // Hub: outer diameter 44, thickness 10 mm\n    block(-22, 22, -5, 5, 0, 10); // Hub\n    // Lever arm: width 10 mm, thickness 10 mm\n    block(22, 174, -5, 5, 0, 10); // Lever arm\n  }\n  // Shaft hole: diameter 20, along the z axis, centre at x = 0, y = 0\n  rod_z(10, -1, 0, -23, 23); // Cut hole starting before the part\n  // End hole: diameter 10, along the z axis, centre at x = 160, y = 0\n  rod_z(10, 175, 0, 100, 23); // Cut hole ending behind the part\n}\n```",
+ "code": "difference() {\n  union() {\n    // Hub: outer diameter 44, thickness 10 mm\n    block(-22, 22, -5, 5, 0, 10); // Hub\n    // Lever arm: width 10 mm, thickness 10 mm\n    block(22, 174, -5, 5, 0, 10); // Lever arm\n  }\n  // Shaft hole: diameter 20, along the z axis, centre at x = 0, y = 0\n  rod_z(10, -1, 0, -23, 23); // Cut hole starting before the part\n  // End hole: diameter 10, along the z axis, centre at x = 160, y = 0\n  rod_z(10, 175, 0, 100, 23); // Cut hole ending behind the part\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": false,
+    "problems": [
+     "ValueError: ERROR: Assertion '(a1 > a0)' failed: \"rod_z has no thickness along z: z0 = 100 and z1 = 23, but z1 must be larger than z0\" in file clean.scad, line 2 Current top level object is empty."
+    ]
+   }
+  }
+ },
+ "next": [
+  "difference() {\n  union() {\n    // Hub: outer diameter 44, thickness 10 mm\n    block(-22, 22, -5, 5, 0, 10); // Hub\n    // Lever arm: width 10 mm, thickness 10 mm\n    block(22, 174, -5, 5, 0, 10); // Lever arm\n  }\n  // Shaft hole: diameter 20, along the z axis, centre at x = 0, y = 0\n  rod_z(10, -1, 0, -23, 23); // Cut hole starting before the part\n  // End hole: diameter 10, along the z axis, centre at x = 160, y = 0\n  rod_z(10, 175, 0, 100, 23); // Cut hole ending behind the part\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": false,
+     "problems": [
+      "ValueError: ERROR: Assertion '(a1 > a0)' failed: \"rod_z has no thickness along z: z0 = 100 and z1 = 23, but z1 must be larger than z0\" in file clean.scad, line 2 Current top level object is empty."
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 25.0
+}

@@ -1,0 +1,39 @@
+{
+ "number": 0,
+ "answer": "The foot is 8 mm thick, the upright wall is 4 mm thick, and the raised shelf is 6 mm thick.\n\n```openscad\ndifference() {\n  union() {\n    // foot: 8 mm thick, so z from 0 to 8\n    block(0, 50, -30, 30, 0, 8);\n    // upright wall: 4 mm thick, so x from 50 to 54\n    block(50, 54, -30, 30, 0, 50);\n    // raised shelf: 6 mm thick, so z from 50 to 56\n    block(54, 110, -30, 30, 50, 56);\n  }\n  // screw holes\n  rod_z(6, 20, -18, -1, 54);\n  rod_z(6, 20, 18, -1, 54);\n}\n```",
+ "code": "difference() {\n  union() {\n    // foot: 8 mm thick, so z from 0 to 8\n    block(0, 50, -30, 30, 0, 8);\n    // upright wall: 4 mm thick, so x from 50 to 54\n    block(50, 54, -30, 30, 0, 50);\n    // raised shelf: 6 mm thick, so z from 50 to 56\n    block(54, 110, -30, 30, 50, 56);\n  }\n  // screw holes\n  rod_z(6, 20, -18, -1, 54);\n  rod_z(6, 20, 18, -1, 54);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "difference() {\n  union() {\n    // foot: 8 mm thick, so z from 0 to 8\n    block(0, 50, -30, 30, 0, 8);\n    // upright wall: 4 mm thick, so x from 50 to 54\n    block(50, 54, -30, 30, 0, 50);\n    // raised shelf: 6 mm thick, so z from 50 to 56\n    block(54, 110, -30, 30, 50, 56);\n  }\n  // screw holes\n  rod_z(6, 20, -18, -1, 54);\n  rod_z(6, 20, 18, -1, 54);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 31.6
+}

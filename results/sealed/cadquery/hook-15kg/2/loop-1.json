@@ -1,0 +1,153 @@
+{
+ "number": 1,
+ "answer": "Change the thickness of the peg to 10 mm and the wall plate to 10 mm. The peg should have a thickness from z = -5 to z = 5.\n\n```python\n# wall plate: 10 mm thick, so x from 0 to 10\nwall_plate = block(0, 10, -20, 20, -40, 40)\n# peg: 10 mm diameter, so x from 0 to 70, and z from -5 to 5\npeg = block(0, 70, -5, 5, -5, 5)\nresult = wall_plate.union(peg)\n# screw hole along x through the peg, cut through the whole part\nresult = result.cut(rod_x(5, 0, -30, -1, 71))\nresult = result.cut(rod_x(5, 0, 30, -1, 71))\n```",
+ "code": "# wall plate: 10 mm thick, so x from 0 to 10\nwall_plate = block(0, 10, -20, 20, -40, 40)\n# peg: 10 mm diameter, so x from 0 to 70, and z from -5 to 5\npeg = block(0, 70, -5, 5, -5, 5)\nresult = wall_plate.union(peg)\n# screw hole along x through the peg, cut through the whole part\nresult = result.cut(rod_x(5, 0, -30, -1, 71))\nresult = result.cut(rod_x(5, 0, 30, -1, 71))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 295.2 g, but may weigh 196 g at most"
+    ]
+   },
+   "strength": {
+    "ok": true,
+    "problems": []
+   },
+   "stiffness": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 295.22,
+  "volume": 37607.3,
+  "box": [
+   [
+    -0.0,
+    70.0
+   ],
+   [
+    -20.0,
+    20.0
+   ],
+   [
+    -40.0,
+    40.0
+   ]
+  ],
+  "sim": {
+   "stress": 47.16004779242302,
+   "at": [
+    13.0,
+    5.0,
+    5.0
+   ],
+   "raw_peak": 47.16004779242302,
+   "bend": 0.0572437306181786,
+   "nodes": 8030,
+   "elements": 4445,
+   "size": 6.577221476450344,
+   "force_error": 2.842170943040401e-14,
+   "allowed": 117.5,
+   "factor": 4.983031421731432
+  },
+  "seconds": 7.4
+ },
+ "next": [
+  "# wall plate: 10 mm thick, so x from 0 to 10\nwall_plate = block(0, 10, -20, 20, -40, 40)\n# peg: 10 mm diameter, so x from 0 to 70, and z from -5 to 5\npeg = block(0, 70, -5, 5, -5, 5)\nresult = wall_plate.union(peg)\n# screw hole along x through the peg, cut through the whole part\nresult = result.cut(rod_x(5, 0, -30, -1, 71))\nresult = result.cut(rod_x(5, 0, 30, -1, 71))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 295.2 g, but may weigh 196 g at most"
+     ]
+    },
+    "strength": {
+     "ok": true,
+     "problems": []
+    },
+    "stiffness": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 295.22,
+   "volume": 37607.3,
+   "box": [
+    [
+     -0.0,
+     70.0
+    ],
+    [
+     -20.0,
+     20.0
+    ],
+    [
+     -40.0,
+     40.0
+    ]
+   ],
+   "sim": {
+    "stress": 47.16004779242302,
+    "at": [
+     13.0,
+     5.0,
+     5.0
+    ],
+    "raw_peak": 47.16004779242302,
+    "bend": 0.0572437306181786,
+    "nodes": 8030,
+    "elements": 4445,
+    "size": 6.577221476450344,
+    "force_error": 2.842170943040401e-14,
+    "allowed": 117.5,
+    "factor": 4.983031421731432
+   },
+   "seconds": 7.4
+  }
+ ],
+ "seconds": 36.8
+}

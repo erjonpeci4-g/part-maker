@@ -1,0 +1,31 @@
+{
+ "number": 0,
+ "answer": "The wall plate will be 10 mm thick, and the peg will be 8 mm in diameter.\n\n```python\n# wall plate: 10 mm thick, so x from 0 to 10\nplate = block(0, 10, -25, 25, -45, 45)\n# peg: 8 mm diameter, sticks out of the plate to x = 60\npeg = block(10, 60, -45, 45, 0, 0)\nresult = plate.union(peg)\n\n# screw holes: diameter 5, along the x axis, centre at y = 0, z = -36 and 36\nscrew_hole_1 = rod_x(5, 0, 0, -1, 10)\nscrew_hole_2 = rod_x(5, 0, 0, -1, 10)\nresult = result.cut(screw_hole_1)\nresult = result.cut(rod_x(5, 0, 0, 9, 61))  # Cut through the whole part, longer than the whole part\nresult = result.cut(screw_hole_2)\n```",
+ "code": "# wall plate: 10 mm thick, so x from 0 to 10\nplate = block(0, 10, -25, 25, -45, 45)\n# peg: 8 mm diameter, sticks out of the plate to x = 60\npeg = block(10, 60, -45, 45, 0, 0)\nresult = plate.union(peg)\n\n# screw holes: diameter 5, along the x axis, centre at y = 0, z = -36 and 36\nscrew_hole_1 = rod_x(5, 0, 0, -1, 10)\nscrew_hole_2 = rod_x(5, 0, 0, -1, 10)\nresult = result.cut(screw_hole_1)\nresult = result.cut(rod_x(5, 0, 0, 9, 61))  # Cut through the whole part, longer than the whole part\nresult = result.cut(screw_hole_2)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": false,
+    "problems": [
+     "ValueError: block(10, 60, -45, 45, 0, 0) has no thickness along z: z0 = 0 and z1 = 0, but z1 must be larger than z0 (line 6)"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# wall plate: 10 mm thick, so x from 0 to 10\nplate = block(0, 10, -25, 25, -45, 45)\n# peg: 8 mm diameter, sticks out of the plate to x = 60\npeg = block(10, 60, -45, 45, 0, 0)\nresult = plate.union(peg)\n\n# screw holes: diameter 5, along the x axis, centre at y = 0, z = -36 and 36\nscrew_hole_1 = rod_x(5, 0, 0, -1, 10)\nscrew_hole_2 = rod_x(5, 0, 0, -1, 10)\nresult = result.cut(screw_hole_1)\nresult = result.cut(rod_x(5, 0, 0, 9, 61))  # Cut through the whole part, longer than the whole part\nresult = result.cut(screw_hole_2)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": false,
+     "problems": [
+      "ValueError: block(10, 60, -45, 45, 0, 0) has no thickness along z: z0 = 0 and z1 = 0, but z1 must be larger than z0 (line 6)"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 24.0
+}

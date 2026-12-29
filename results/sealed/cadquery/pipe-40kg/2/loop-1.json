@@ -1,0 +1,113 @@
+{
+ "number": 1,
+ "answer": "Change the thicknesses of the feet, walls, and top to 1.5 mm, 2 mm, and 1 mm respectively. The tunnel and screw holes remain the same.\n\n```python\n# feet: 1.5 mm thick, so x from -45 to -43.5 and from 43.5 to 45\nfoot_left = block(-45, -43.5, -15, 15, 0, 1.5)\nfoot_right = block(43.5, 45, -15, 15, 0, 1.5)\nresult = foot_left.union(foot_right)\n\n# walls: 2 mm thick, so x from -43.5 to 43.5 and z from 0 to 32\nwall_left = block(-43.5, 43.5, -15, 15, 0, 32)\nwall_right = block(-43.5, 43.5, -15, 15, 0, 32)\nresult = result.union(wall_left).union(wall_right)\n\n# top: 1 mm thick, so z from 32 to 33\ntop = block(-43.5, 43.5, -15, 15, 32, 33)\nresult = result.union(top)\n\n# tunnel: x from -17 to 17, y from -15 to 15, z from 0 to 26\ntunnel = block(-17, 17, -15, 15, 0, 26)\nresult = result.cut(tunnel)\n\n# screw holes: diameter 5, along the z axis\nscrew_hole_left = rod_z(5, -37, 0, -1, 41)\nscrew_hole_right = rod_z(5, 37, 0, -1, 41)\nresult = result.cut(screw_hole_left).cut(screw_hole_right)\n```",
+ "code": "# feet: 1.5 mm thick, so x from -45 to -43.5 and from 43.5 to 45\nfoot_left = block(-45, -43.5, -15, 15, 0, 1.5)\nfoot_right = block(43.5, 45, -15, 15, 0, 1.5)\nresult = foot_left.union(foot_right)\n\n# walls: 2 mm thick, so x from -43.5 to 43.5 and z from 0 to 32\nwall_left = block(-43.5, 43.5, -15, 15, 0, 32)\nwall_right = block(-43.5, 43.5, -15, 15, 0, 32)\nresult = result.union(wall_left).union(wall_right)\n\n# top: 1 mm thick, so z from 32 to 33\ntop = block(-43.5, 43.5, -15, 15, 32, 33)\nresult = result.union(top)\n\n# tunnel: x from -17 to 17, y from -15 to 15, z from 0 to 26\ntunnel = block(-17, 17, -15, 15, 0, 26)\nresult = result.cut(tunnel)\n\n# screw holes: diameter 5, along the z axis\nscrew_hole_left = rod_z(5, -37, 0, -1, 41)\nscrew_hole_right = rod_z(5, 37, 0, -1, 41)\nresult = result.cut(screw_hole_left).cut(screw_hole_right)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along z the part covers -0.0 to 33.0, but it must cover 0 to 34"
+    ]
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": false,
+    "problems": [
+     "the flat top must be a full flat face at z = 34 covering x from -17 to 17 and y from -15 to 15, but only 0% of it is there"
+    ]
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 157.8 g, but may weigh 43 g at most"
+    ]
+   }
+  },
+  "weight": 157.81,
+  "volume": 58449.1,
+  "box": [
+   [
+    -45.0,
+    45.0
+   ],
+   [
+    -15.0,
+    15.0
+   ],
+   [
+    -0.0,
+    33.0
+   ]
+  ],
+  "seconds": 0.3
+ },
+ "next": [
+  "# feet: 1.5 mm thick, so x from -45 to -43.5 and from 43.5 to 45\nfoot_left = block(-45, -43.5, -15, 15, 0, 1.5)\nfoot_right = block(43.5, 45, -15, 15, 0, 1.5)\nresult = foot_left.union(foot_right)\n\n# walls: 2 mm thick, so x from -43.5 to 43.5 and z from 0 to 32\nwall_left = block(-43.5, 43.5, -15, 15, 0, 32)\nwall_right = block(-43.5, 43.5, -15, 15, 0, 32)\nresult = result.union(wall_left).union(wall_right)\n\n# top: 1 mm thick, so z from 32 to 33\ntop = block(-43.5, 43.5, -15, 15, 32, 33)\nresult = result.union(top)\n\n# tunnel: x from -17 to 17, y from -15 to 15, z from 0 to 26\ntunnel = block(-17, 17, -15, 15, 0, 26)\nresult = result.cut(tunnel)\n\n# screw holes: diameter 5, along the z axis\nscrew_hole_left = rod_z(5, -37, 0, -1, 41)\nscrew_hole_right = rod_z(5, 37, 0, -1, 41)\nresult = result.cut(screw_hole_left).cut(screw_hole_right)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along z the part covers -0.0 to 33.0, but it must cover 0 to 34"
+     ]
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": false,
+     "problems": [
+      "the flat top must be a full flat face at z = 34 covering x from -17 to 17 and y from -15 to 15, but only 0% of it is there"
+     ]
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 157.8 g, but may weigh 43 g at most"
+     ]
+    }
+   },
+   "weight": 157.81,
+   "volume": 58449.1,
+   "box": [
+    [
+     -45.0,
+     45.0
+    ],
+    [
+     -15.0,
+     15.0
+    ],
+    [
+     -0.0,
+     33.0
+    ]
+   ],
+   "seconds": 0.3
+  }
+ ],
+ "seconds": 47.7
+}

@@ -1,0 +1,39 @@
+{
+ "number": 2,
+ "answer": "Change the thicknesses of the foot and the upright wall to ensure they are connected. The foot should be 4 mm thick (z from 0 to 4), and the upright wall should be 4 mm thick (x from 36 to 40). \n\nHere is the corrected program:\n\n```python\n# foot: 4 mm thick, so z from 0 to 4\nfoot = block(0, 40, -25, 25, 0, 4)\n# upright wall: 4 mm thick, so x from 36 to 40\nwall = block(36, 40, -25, 25, 0, 40)\n# raised shelf: 3 mm thick, so z from 37 to 40\nshelf = block(41, 90, -25, 25, 37, 40)\nresult = foot.union(wall).union(shelf)\n# screw hole along z through the foot, cut from below to above\nresult = result.cut(rod_z(5, 16, -15, -1, 31))\n# screw hole along z through the foot, cut from below to above\nresult = result.cut(rod_z(5, 16, 15, -1, 31))\n```",
+ "code": "# foot: 4 mm thick, so z from 0 to 4\nfoot = block(0, 40, -25, 25, 0, 4)\n# upright wall: 4 mm thick, so x from 36 to 40\nwall = block(36, 40, -25, 25, 0, 40)\n# raised shelf: 3 mm thick, so z from 37 to 40\nshelf = block(41, 90, -25, 25, 37, 40)\nresult = foot.union(wall).union(shelf)\n# screw hole along z through the foot, cut from below to above\nresult = result.cut(rod_z(5, 16, -15, -1, 31))\n# screw hole along z through the foot, cut from below to above\nresult = result.cut(rod_z(5, 16, 15, -1, 31))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# foot: 4 mm thick, so z from 0 to 4\nfoot = block(0, 40, -25, 25, 0, 4)\n# upright wall: 4 mm thick, so x from 36 to 40\nwall = block(36, 40, -25, 25, 0, 40)\n# raised shelf: 3 mm thick, so z from 37 to 40\nshelf = block(41, 90, -25, 25, 37, 40)\nresult = foot.union(wall).union(shelf)\n# screw hole along z through the foot, cut from below to above\nresult = result.cut(rod_z(5, 16, -15, -1, 31))\n# screw hole along z through the foot, cut from below to above\nresult = result.cut(rod_z(5, 16, 15, -1, 31))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 26.6
+}

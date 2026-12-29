@@ -1,0 +1,39 @@
+{
+ "number": 0,
+ "answer": "I choose an arm width of 12 mm and a thickness of 5 mm for the lever.\n\n```openscad\ndifference() {\n  union() {\n    // Lever arm: 5 mm thick, so x from -6 to 6\n    block(-6, 6, -6, 6, 0, 5);\n    // Hub: 5 mm thick, so x from -15 to 15\n    block(-15, 15, -15, 15, 0, 5);\n    // End: 5 mm thick, so x from 75 to 90\n    block(75, 90, -75, 75, 0, 5);\n  }\n  // Shaft hole: diameter 12, along the z axis, centre at x = 0, y = 0\n  rod_z(12, 0, 0, -1, 15);\n  // End hole: diameter 6, along the z axis, centre at x = 90, y = 0\n  rod_z(6, 90, 0, -1, 15);\n}\n```\n\n- Lever arm: x from -6 to 6\n- Hub: x from -15 to 15\n- End: x from 75 to 90\n- Shaft hole: centre at x = 0, y = 0\n- End hole: centre at x = 90, y = 0",
+ "code": "difference() {\n  union() {\n    // Lever arm: 5 mm thick, so x from -6 to 6\n    block(-6, 6, -6, 6, 0, 5);\n    // Hub: 5 mm thick, so x from -15 to 15\n    block(-15, 15, -15, 15, 0, 5);\n    // End: 5 mm thick, so x from 75 to 90\n    block(75, 90, -75, 75, 0, 5);\n  }\n  // Shaft hole: diameter 12, along the z axis, centre at x = 0, y = 0\n  rod_z(12, 0, 0, -1, 15);\n  // End hole: diameter 6, along the z axis, centre at x = 90, y = 0\n  rod_z(6, 90, 0, -1, 15);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "difference() {\n  union() {\n    // Lever arm: 5 mm thick, so x from -6 to 6\n    block(-6, 6, -6, 6, 0, 5);\n    // Hub: 5 mm thick, so x from -15 to 15\n    block(-15, 15, -15, 15, 0, 5);\n    // End: 5 mm thick, so x from 75 to 90\n    block(75, 90, -75, 75, 0, 5);\n  }\n  // Shaft hole: diameter 12, along the z axis, centre at x = 0, y = 0\n  rod_z(12, 0, 0, -1, 15);\n  // End hole: diameter 6, along the z axis, centre at x = 90, y = 0\n  rod_z(6, 90, 0, -1, 15);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 28.9
+}

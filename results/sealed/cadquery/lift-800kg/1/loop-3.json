@@ -1,0 +1,109 @@
+{
+ "number": 3,
+ "answer": "Change the z-range of the base plate to 0 to 12 and the z-range of the lifting hole to 64 to 86. Adjust the cut rod lengths accordingly.\n\n```python\n# base plate: 12 mm thick, so z from 0 to 12\nbase_plate = block(-70, 70, -45, 45, 0, 12)\n\n# upright tab: 22 mm wide along x, 24 mm thick along y, so x from -11 to 11, y from -12 to 12, z from 0 to 92\nupright_tab = block(-11, 11, -12, 12, 0, 92)\n\n# bolt holes: diameter 11, along the z axis\nbolt_hole1 = rod_z(11, -56, -32, -1, 26)\nbolt_hole2 = rod_z(11, -56, 32, -1, 26)\nbolt_hole3 = rod_z(11, 56, -32, -1, 26)\nbolt_hole4 = rod_z(11, 56, 32, -1, 26)\n\n# lifting hole: diameter 22, along the y axis, centre at x = 0, z = 64\nlifting_hole = rod_y(22, 0, 64, -10, 10)\n\n# combine the base plate and the upright tab\nresult = base_plate.union(upright_tab)\n\n# cut the bolt holes and the lifting hole\nresult = result.cut(bolt_hole1).cut(bolt_hole2).cut(bolt_hole3).cut(bolt_hole4).cut(lifting_hole)\n```",
+ "code": "# base plate: 12 mm thick, so z from 0 to 12\nbase_plate = block(-70, 70, -45, 45, 0, 12)\n\n# upright tab: 22 mm wide along x, 24 mm thick along y, so x from -11 to 11, y from -12 to 12, z from 0 to 92\nupright_tab = block(-11, 11, -12, 12, 0, 92)\n\n# bolt holes: diameter 11, along the z axis\nbolt_hole1 = rod_z(11, -56, -32, -1, 26)\nbolt_hole2 = rod_z(11, -56, 32, -1, 26)\nbolt_hole3 = rod_z(11, 56, -32, -1, 26)\nbolt_hole4 = rod_z(11, 56, 32, -1, 26)\n\n# lifting hole: diameter 22, along the y axis, centre at x = 0, z = 64\nlifting_hole = rod_y(22, 0, 64, -10, 10)\n\n# combine the base plate and the upright tab\nresult = base_plate.union(upright_tab)\n\n# cut the bolt holes and the lifting hole\nresult = result.cut(bolt_hole1).cut(bolt_hole2).cut(bolt_hole3).cut(bolt_hole4).cut(lifting_hole)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along z the part covers -0.0 to 92.0, but it must cover 0 to 90"
+    ]
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the lifting hole (diameter 22, along y, at x = 0, z = 64) is missing or blocked"
+    ]
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 1423.01,
+  "volume": 181275.8,
+  "box": [
+   [
+    -70.0,
+    70.0
+   ],
+   [
+    -45.0,
+    45.0
+   ],
+   [
+    -0.0,
+    92.0
+   ]
+  ],
+  "seconds": 0.4
+ },
+ "next": [
+  "# base plate: 12 mm thick, so z from 0 to 12\nbase_plate = block(-70, 70, -45, 45, 0, 12)\n\n# upright tab: 22 mm wide along x, 24 mm thick along y, so x from -11 to 11, y from -12 to 12, z from 0 to 92\nupright_tab = block(-11, 11, -12, 12, 0, 92)\n\n# bolt holes: diameter 11, along the z axis\nbolt_hole1 = rod_z(11, -56, -32, -1, 26)\nbolt_hole2 = rod_z(11, -56, 32, -1, 26)\nbolt_hole3 = rod_z(11, 56, -32, -1, 26)\nbolt_hole4 = rod_z(11, 56, 32, -1, 26)\n\n# lifting hole: diameter 22, along the y axis, centre at x = 0, z = 64\nlifting_hole = rod_y(22, 0, 64, -10, 10)\n\n# combine the base plate and the upright tab\nresult = base_plate.union(upright_tab)\n\n# cut the bolt holes and the lifting hole\nresult = result.cut(bolt_hole1).cut(bolt_hole2).cut(bolt_hole3).cut(bolt_hole4).cut(lifting_hole)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along z the part covers -0.0 to 92.0, but it must cover 0 to 90"
+     ]
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the lifting hole (diameter 22, along y, at x = 0, z = 64) is missing or blocked"
+     ]
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 1423.01,
+   "volume": 181275.8,
+   "box": [
+    [
+     -70.0,
+     70.0
+    ],
+    [
+     -45.0,
+     45.0
+    ],
+    [
+     -0.0,
+     92.0
+    ]
+   ],
+   "seconds": 0.4
+  }
+ ],
+ "seconds": 43.3
+}

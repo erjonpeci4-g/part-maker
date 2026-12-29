@@ -1,0 +1,39 @@
+{
+ "number": 3,
+ "answer": "Change the thicknesses of the feet and walls to ensure they form a single connected body. Here is the corrected program:\n\n```openscad\ndifference() {\n  union() {\n    // left foot: x from -45 to -40, thickness 10 mm\n    block(-45, -40, -15, 15, 0, 10);\n    // right foot: x from 40 to 45, thickness 10 mm\n    block(40, 45, -15, 15, 0, 10);\n    // left upright wall: y from -15 to 15, z from 10 to 30, thickness 10 mm\n    block(-45, -40, -15, 15, 10, 30);\n    // right upright wall: y from -15 to 15, z from 10 to 30, thickness 10 mm\n    block(40, 45, -15, 15, 10, 30);\n    // top: y from -15 to 15, z from 30 to 34, thickness 4 mm\n    block(-17, 17, -15, 15, 30, 34);\n  }\n  // screw holes\n  rod_z(5, -37, 0, -1, 45);\n  rod_z(5, 37, 0, -1, 45);\n}\n```",
+ "code": "difference() {\n  union() {\n    // left foot: x from -45 to -40, thickness 10 mm\n    block(-45, -40, -15, 15, 0, 10);\n    // right foot: x from 40 to 45, thickness 10 mm\n    block(40, 45, -15, 15, 0, 10);\n    // left upright wall: y from -15 to 15, z from 10 to 30, thickness 10 mm\n    block(-45, -40, -15, 15, 10, 30);\n    // right upright wall: y from -15 to 15, z from 10 to 30, thickness 10 mm\n    block(40, 45, -15, 15, 10, 30);\n    // top: y from -15 to 15, z from 30 to 34, thickness 4 mm\n    block(-17, 17, -15, 15, 30, 34);\n  }\n  // screw holes\n  rod_z(5, -37, 0, -1, 45);\n  rod_z(5, 37, 0, -1, 45);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 3 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "difference() {\n  union() {\n    // left foot: x from -45 to -40, thickness 10 mm\n    block(-45, -40, -15, 15, 0, 10);\n    // right foot: x from 40 to 45, thickness 10 mm\n    block(40, 45, -15, 15, 0, 10);\n    // left upright wall: y from -15 to 15, z from 10 to 30, thickness 10 mm\n    block(-45, -40, -15, 15, 10, 30);\n    // right upright wall: y from -15 to 15, z from 10 to 30, thickness 10 mm\n    block(40, 45, -15, 15, 10, 30);\n    // top: y from -15 to 15, z from 30 to 34, thickness 4 mm\n    block(-17, 17, -15, 15, 30, 34);\n  }\n  // screw holes\n  rod_z(5, -37, 0, -1, 45);\n  rod_z(5, 37, 0, -1, 45);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 3 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 37.5
+}

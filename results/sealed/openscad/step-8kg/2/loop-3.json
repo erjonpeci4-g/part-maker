@@ -1,0 +1,39 @@
+{
+ "number": 3,
+ "answer": "I change the thickness of the foot to 4 mm to ensure the part is one connected body. The corrected program is:\n\n```openscad\ndifference() {\n  union() {\n    // foot: 4 mm thick, so z from 0 to 4\n    block(0, 40, -25, 25, 0, 4);\n    // wall: 4 mm thick, so x from 36 to 40\n    block(36, 40, -25, 25, 0, 40);\n    // shelf: 4 mm thick, so z from 40 to 44\n    block(40, 90, -25, 25, 40, 44);\n  }\n  // screw holes\n  rod_z(5, 16, -15, -1, 41);\n  rod_z(5, 16, 15, -1, 41);\n}\n```",
+ "code": "difference() {\n  union() {\n    // foot: 4 mm thick, so z from 0 to 4\n    block(0, 40, -25, 25, 0, 4);\n    // wall: 4 mm thick, so x from 36 to 40\n    block(36, 40, -25, 25, 0, 40);\n    // shelf: 4 mm thick, so z from 40 to 44\n    block(40, 90, -25, 25, 40, 44);\n  }\n  // screw holes\n  rod_z(5, 16, -15, -1, 41);\n  rod_z(5, 16, 15, -1, 41);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "difference() {\n  union() {\n    // foot: 4 mm thick, so z from 0 to 4\n    block(0, 40, -25, 25, 0, 4);\n    // wall: 4 mm thick, so x from 36 to 40\n    block(36, 40, -25, 25, 0, 40);\n    // shelf: 4 mm thick, so z from 40 to 44\n    block(40, 90, -25, 25, 40, 44);\n  }\n  // screw holes\n  rod_z(5, 16, -15, -1, 41);\n  rod_z(5, 16, 15, -1, 41);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 13.7
+}

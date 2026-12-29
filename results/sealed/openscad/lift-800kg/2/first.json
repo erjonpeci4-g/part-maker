@@ -1,0 +1,109 @@
+{
+ "number": 0,
+ "answer": "The base plate will be 10 mm thick, and the upright tab will be 8 mm wide along x and 5 mm thick along y.\n\n```openscad\ndifference() {\n  union() {\n    // base plate: 10 mm thick, so z from 0 to 10\n    block(-70, 70, -45, 45, 0, 10);\n    // upright tab: 8 mm wide along x and 5 mm thick along y, so x from -4 to 4 and y from -2.5 to 2.5\n    block(-4, 4, -45, 45, 10, 90);\n  }\n  // bolt holes: diameter 11, along the z axis\n  rod_z(11, -56, -32, 0, 10);\n  rod_z(11, -56, 32, 0, 10);\n  rod_z(11, 56, -32, 0, 10);\n  rod_z(11, 56, 32, 0, 10);\n  // lifting hole: diameter 22, along the y axis, cut through the whole part\n  rod_y(22, 0, -1, -45, 45);\n}\n```\n\nExplanation of the thickness choices:\n- Base plate: 10 mm to ensure it can support the load without bending.\n- Upright tab: 8 mm wide and 5 mm thick to provide a solid structure and allow for easy lifting.",
+ "code": "difference() {\n  union() {\n    // base plate: 10 mm thick, so z from 0 to 10\n    block(-70, 70, -45, 45, 0, 10);\n    // upright tab: 8 mm wide along x and 5 mm thick along y, so x from -4 to 4 and y from -2.5 to 2.5\n    block(-4, 4, -45, 45, 10, 90);\n  }\n  // bolt holes: diameter 11, along the z axis\n  rod_z(11, -56, -32, 0, 10);\n  rod_z(11, -56, 32, 0, 10);\n  rod_z(11, 56, -32, 0, 10);\n  rod_z(11, 56, 32, 0, 10);\n  // lifting hole: diameter 22, along the y axis, cut through the whole part\n  rod_y(22, 0, -1, -45, 45);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the lifting hole (diameter 22, along y, at x = 0, z = 64) is too small, partly blocked or in the wrong place"
+    ]
+   },
+   "shape": {
+    "ok": false,
+    "problems": [
+     "the flat underside must be a full flat face at z = 0 covering x from -70 to 70 and y from -45 to 45, but only 85% of it is there"
+    ]
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 1293.23,
+  "volume": 164742.7,
+  "box": [
+   [
+    -70.0,
+    70.0
+   ],
+   [
+    -45.0,
+    45.0
+   ],
+   [
+    -0.0,
+    90.0
+   ]
+  ],
+  "seconds": 1.9
+ },
+ "next": [
+  "difference() {\n  union() {\n    // base plate: 10 mm thick, so z from 0 to 10\n    block(-70, 70, -45, 45, 0, 10);\n    // upright tab: 8 mm wide along x and 5 mm thick along y, so x from -4 to 4 and y from -2.5 to 2.5\n    block(-4, 4, -45, 45, 10, 90);\n  }\n  // bolt holes: diameter 11, along the z axis\n  rod_z(11, -56, -32, 0, 10);\n  rod_z(11, -56, 32, 0, 10);\n  rod_z(11, 56, -32, 0, 10);\n  rod_z(11, 56, 32, 0, 10);\n  // lifting hole: diameter 22, along the y axis, cut through the whole part\n  rod_y(22, 0, -1, -45, 45);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the lifting hole (diameter 22, along y, at x = 0, z = 64) is too small, partly blocked or in the wrong place"
+     ]
+    },
+    "shape": {
+     "ok": false,
+     "problems": [
+      "the flat underside must be a full flat face at z = 0 covering x from -70 to 70 and y from -45 to 45, but only 85% of it is there"
+     ]
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 1293.23,
+   "volume": 164742.7,
+   "box": [
+    [
+     -70.0,
+     70.0
+    ],
+    [
+     -45.0,
+     45.0
+    ],
+    [
+     -0.0,
+     90.0
+    ]
+   ],
+   "seconds": 1.9
+  }
+ ],
+ "seconds": 22.9
+}

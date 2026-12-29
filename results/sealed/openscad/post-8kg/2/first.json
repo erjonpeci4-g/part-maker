@@ -1,0 +1,109 @@
+{
+ "number": 0,
+ "answer": "A thickness of 8 mm for the foot and 4 mm for the post.\n\n```openscad\ndifference() {\n  // Foot: 8 mm thick, so z from 0 to 8\n  block(-35, 35, -35, 35, 0, 8);\n  // Post: 4 mm thick, so x from -2 to 2\n  block(-2, 2, -35, 35, 8, 100);\n  // Screw holes: diameter 5, along the z axis\n  rod_z(5, -19, -19, -1, 35);\n  rod_z(5, -19, 19, -1, 35);\n  rod_z(5, 19, -19, -1, 35);\n  rod_z(5, 19, 19, -1, 35);\n}\n```",
+ "code": "difference() {\n  // Foot: 8 mm thick, so z from 0 to 8\n  block(-35, 35, -35, 35, 0, 8);\n  // Post: 4 mm thick, so x from -2 to 2\n  block(-2, 2, -35, 35, 8, 100);\n  // Screw holes: diameter 5, along the z axis\n  rod_z(5, -19, -19, -1, 35);\n  rod_z(5, -19, 19, -1, 35);\n  rod_z(5, 19, -19, -1, 35);\n  rod_z(5, 19, 19, -1, 35);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along z the part covers -0.0 to 8.0, but it must cover 0 to 100"
+    ]
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 104.2 g, but may weigh 73 g at most"
+    ]
+   }
+  },
+  "weight": 104.19,
+  "volume": 38587.7,
+  "box": [
+   [
+    -35.0,
+    35.0
+   ],
+   [
+    -35.0,
+    35.0
+   ],
+   [
+    -0.0,
+    8.0
+   ]
+  ],
+  "seconds": 0.8
+ },
+ "next": [
+  "difference() {\n  // Foot: 8 mm thick, so z from 0 to 8\n  block(-35, 35, -35, 35, 0, 8);\n  // Post: 4 mm thick, so x from -2 to 2\n  block(-2, 2, -35, 35, 8, 100);\n  // Screw holes: diameter 5, along the z axis\n  rod_z(5, -19, -19, -1, 35);\n  rod_z(5, -19, 19, -1, 35);\n  rod_z(5, 19, -19, -1, 35);\n  rod_z(5, 19, 19, -1, 35);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along z the part covers -0.0 to 8.0, but it must cover 0 to 100"
+     ]
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 104.2 g, but may weigh 73 g at most"
+     ]
+    }
+   },
+   "weight": 104.19,
+   "volume": 38587.7,
+   "box": [
+    [
+     -35.0,
+     35.0
+    ],
+    [
+     -35.0,
+     35.0
+    ],
+    [
+     -0.0,
+     8.0
+    ]
+   ],
+   "seconds": 0.8
+  }
+ ],
+ "seconds": 22.7
+}

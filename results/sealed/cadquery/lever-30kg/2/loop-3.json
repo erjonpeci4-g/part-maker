@@ -1,0 +1,153 @@
+{
+ "number": 3,
+ "answer": "The arm must cover x from -18 to 131. The corrected program is:\n\n```python\n# round hub: 36 mm outer diameter, 5 mm thick, so z from 0 to 5\nhub = block(-18, 18, -18, 18, 0, 5)\n# round end: 22 mm outer diameter, 5 mm thick, so z from 0 to 5\nend = block(110, 131, -11, 11, 0, 5)\n# straight arm: 123 mm length, 10 mm thick, so z from 0 to 10\narm = block(-18, 131, -5, 5, 0, 10)\n# shaft hole: 16 mm diameter, straight through\nshaft_hole = rod_z(16, 0, 0, -1, 21)\n# end hole: 8 mm diameter, straight through\nend_hole = rod_z(8, 120, 0, -1, 21)\n\nresult = hub.union(end).union(arm).cut(shaft_hole).cut(end_hole)\n```",
+ "code": "# round hub: 36 mm outer diameter, 5 mm thick, so z from 0 to 5\nhub = block(-18, 18, -18, 18, 0, 5)\n# round end: 22 mm outer diameter, 5 mm thick, so z from 0 to 5\nend = block(110, 131, -11, 11, 0, 5)\n# straight arm: 123 mm length, 10 mm thick, so z from 0 to 10\narm = block(-18, 131, -5, 5, 0, 10)\n# shaft hole: 16 mm diameter, straight through\nshaft_hole = rod_z(16, 0, 0, -1, 21)\n# end hole: 8 mm diameter, straight through\nend_hole = rod_z(8, 120, 0, -1, 21)\n\nresult = hub.union(end).union(arm).cut(shaft_hole).cut(end_hole)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   },
+   "strength": {
+    "ok": false,
+    "problems": [
+     "the highest stress is 207 N/mm2 (at x = 20, y = 5, z = 0), but only 118 is allowed, so it is 1.76 times too high"
+    ]
+   },
+   "stiffness": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 145.91,
+  "volume": 18587.7,
+  "box": [
+   [
+    -18.0,
+    131.0
+   ],
+   [
+    -18.0,
+    18.0
+   ],
+   [
+    -0.01,
+    10.01
+   ]
+  ],
+  "sim": {
+   "stress": 206.56443847828066,
+   "at": [
+    20.0,
+    5.0,
+    0.0
+   ],
+   "raw_peak": 229.8247922057442,
+   "bend": 0.8076059791299283,
+   "nodes": 5879,
+   "elements": 2856,
+   "size": 4.177424099999552,
+   "force_error": 0.0,
+   "allowed": 117.5,
+   "factor": 1.1376595203472508
+  },
+  "seconds": 5.4
+ },
+ "next": [
+  "# round hub: 36 mm outer diameter, 5 mm thick, so z from 0 to 5\nhub = block(-18, 18, -18, 18, 0, 5)\n# round end: 22 mm outer diameter, 5 mm thick, so z from 0 to 5\nend = block(110, 131, -11, 11, 0, 5)\n# straight arm: 123 mm length, 10 mm thick, so z from 0 to 10\narm = block(-18, 131, -5, 5, 0, 10)\n# shaft hole: 16 mm diameter, straight through\nshaft_hole = rod_z(16, 0, 0, -1, 21)\n# end hole: 8 mm diameter, straight through\nend_hole = rod_z(8, 120, 0, -1, 21)\n\nresult = hub.union(end).union(arm).cut(shaft_hole).cut(end_hole)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    },
+    "strength": {
+     "ok": false,
+     "problems": [
+      "the highest stress is 207 N/mm2 (at x = 20, y = 5, z = 0), but only 118 is allowed, so it is 1.76 times too high"
+     ]
+    },
+    "stiffness": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 145.91,
+   "volume": 18587.7,
+   "box": [
+    [
+     -18.0,
+     131.0
+    ],
+    [
+     -18.0,
+     18.0
+    ],
+    [
+     -0.01,
+     10.01
+    ]
+   ],
+   "sim": {
+    "stress": 206.56443847828066,
+    "at": [
+     20.0,
+     5.0,
+     0.0
+    ],
+    "raw_peak": 229.8247922057442,
+    "bend": 0.8076059791299283,
+    "nodes": 5879,
+    "elements": 2856,
+    "size": 4.177424099999552,
+    "force_error": 0.0,
+    "allowed": 117.5,
+    "factor": 1.1376595203472508
+   },
+   "seconds": 5.4
+  }
+ ],
+ "seconds": 42.2
+}

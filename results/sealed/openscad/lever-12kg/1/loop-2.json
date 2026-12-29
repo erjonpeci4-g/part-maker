@@ -1,0 +1,39 @@
+{
+ "number": 2,
+ "answer": "Change the thickness of the hub and end to 10 mm to ensure they are connected to the lever arm. Here is the corrected program:\n\n```openscad\ndifference() {\n  union() {\n    // Lever arm: 5 mm thick, so x from -6 to 6\n    block(-6, 6, -6, 6, 0, 5);\n    // Hub: 10 mm thick, so x from -15 to 15\n    block(-15, 15, -15, 15, 0, 10);\n    // End: 10 mm thick, so x from 75 to 90\n    block(75, 90, -75, 75, 0, 10);\n  }\n  // Shaft hole: diameter 12, along the z axis, centre at x = 0, y = 0\n  rod_z(12, 0, 0, -1, 15);\n  // End hole: diameter 6, along the z axis, centre at x = 90, y = 0\n  rod_z(6, 90, 0, -1, 15);\n}\n```",
+ "code": "difference() {\n  union() {\n    // Lever arm: 5 mm thick, so x from -6 to 6\n    block(-6, 6, -6, 6, 0, 5);\n    // Hub: 10 mm thick, so x from -15 to 15\n    block(-15, 15, -15, 15, 0, 10);\n    // End: 10 mm thick, so x from 75 to 90\n    block(75, 90, -75, 75, 0, 10);\n  }\n  // Shaft hole: diameter 12, along the z axis, centre at x = 0, y = 0\n  rod_z(12, 0, 0, -1, 15);\n  // End hole: diameter 6, along the z axis, centre at x = 90, y = 0\n  rod_z(6, 90, 0, -1, 15);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "difference() {\n  union() {\n    // Lever arm: 5 mm thick, so x from -6 to 6\n    block(-6, 6, -6, 6, 0, 5);\n    // Hub: 10 mm thick, so x from -15 to 15\n    block(-15, 15, -15, 15, 0, 10);\n    // End: 10 mm thick, so x from 75 to 90\n    block(75, 90, -75, 75, 0, 10);\n  }\n  // Shaft hole: diameter 12, along the z axis, centre at x = 0, y = 0\n  rod_z(12, 0, 0, -1, 15);\n  // End hole: diameter 6, along the z axis, centre at x = 90, y = 0\n  rod_z(6, 90, 0, -1, 15);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 28.8
+}

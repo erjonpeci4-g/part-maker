@@ -1,0 +1,109 @@
+{
+ "number": 2,
+ "answer": "Change the z-coordinates of the holes to start at -1 and end at 71. Here is the corrected program:\n\n```openscad\ndifference() {\n  // base plate: 10 mm thick, so z from 0 to 10\n  block(-55, 55, -35, 35, 0, 10);\n  // upright tab: width 10 mm, thickness 5 mm, so y from -5 to 5, z from 5 to 70\n  block(-5, 5, -35, 35, 5, 70);\n  // bolt hole: diameter 9, along the z axis, centre at x = -43, y = -24\n  rod_z(9, -43, -24, -1, 71);\n  // bolt hole: diameter 9, along the z axis, centre at x = -43, y = 24\n  rod_z(9, -43, 24, -1, 71);\n  // bolt hole: diameter 9, along the z axis, centre at x = 43, y = -24\n  rod_z(9, 43, -24, -1, 71);\n  // bolt hole: diameter 9, along the z axis, centre at x = 43, y = 24\n  rod_z(9, 43, 24, -1, 71);\n  // lifting hole: diameter 16, along the y axis, centre at x = 0, z = 50\n  rod_y(16, 0, 50, -1, 71);\n}\n```",
+ "code": "difference() {\n  // base plate: 10 mm thick, so z from 0 to 10\n  block(-55, 55, -35, 35, 0, 10);\n  // upright tab: width 10 mm, thickness 5 mm, so y from -5 to 5, z from 5 to 70\n  block(-5, 5, -35, 35, 5, 70);\n  // bolt hole: diameter 9, along the z axis, centre at x = -43, y = -24\n  rod_z(9, -43, -24, -1, 71);\n  // bolt hole: diameter 9, along the z axis, centre at x = -43, y = 24\n  rod_z(9, -43, 24, -1, 71);\n  // bolt hole: diameter 9, along the z axis, centre at x = 43, y = -24\n  rod_z(9, 43, -24, -1, 71);\n  // bolt hole: diameter 9, along the z axis, centre at x = 43, y = 24\n  rod_z(9, 43, 24, -1, 71);\n  // lifting hole: diameter 16, along the y axis, centre at x = 0, z = 50\n  rod_y(16, 0, 50, -1, 71);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along z the part covers -0.0 to 10.0, but it must cover 0 to 70"
+    ]
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the lifting hole (diameter 16, along y, at x = 0, z = 50) is too large, open at the side or in the wrong place"
+    ]
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 557.16,
+  "volume": 70975.2,
+  "box": [
+   [
+    -55.0,
+    55.0
+   ],
+   [
+    -35.0,
+    35.0
+   ],
+   [
+    -0.0,
+    10.0
+   ]
+  ],
+  "seconds": 2.1
+ },
+ "next": [
+  "difference() {\n  // base plate: 10 mm thick, so z from 0 to 10\n  block(-55, 55, -35, 35, 0, 10);\n  // upright tab: width 10 mm, thickness 5 mm, so y from -5 to 5, z from 5 to 70\n  block(-5, 5, -35, 35, 5, 70);\n  // bolt hole: diameter 9, along the z axis, centre at x = -43, y = -24\n  rod_z(9, -43, -24, -1, 71);\n  // bolt hole: diameter 9, along the z axis, centre at x = -43, y = 24\n  rod_z(9, -43, 24, -1, 71);\n  // bolt hole: diameter 9, along the z axis, centre at x = 43, y = -24\n  rod_z(9, 43, -24, -1, 71);\n  // bolt hole: diameter 9, along the z axis, centre at x = 43, y = 24\n  rod_z(9, 43, 24, -1, 71);\n  // lifting hole: diameter 16, along the y axis, centre at x = 0, z = 50\n  rod_y(16, 0, 50, -1, 71);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along z the part covers -0.0 to 10.0, but it must cover 0 to 70"
+     ]
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the lifting hole (diameter 16, along y, at x = 0, z = 50) is too large, open at the side or in the wrong place"
+     ]
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 557.16,
+   "volume": 70975.2,
+   "box": [
+    [
+     -55.0,
+     55.0
+    ],
+    [
+     -35.0,
+     35.0
+    ],
+    [
+     -0.0,
+     10.0
+    ]
+   ],
+   "seconds": 2.1
+  }
+ ],
+ "seconds": 35.5
+}

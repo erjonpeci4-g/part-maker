@@ -1,0 +1,39 @@
+{
+ "number": 2,
+ "answer": "Cut the holes outside the part, starting before the part and ending behind it. Here is the corrected program:\n\n```openscad\ndifference() {\n  union() {\n    // base plate: 6.6 mm thick, so z from 0 to 6.6\n    block(-45, 45, -30, 30, 0, 6.6);\n    // upright tab: 6.6 mm thick along y, 6.6 mm wide along x, so x from -3.3 to 3.3\n    block(-3.3, 3.3, -20, 20, 6.6, 60);\n  }\n  // bolt holes: diameter 7, along the z axis\n  rod_z(7, -35, -20, -30, 45);\n  rod_z(7, -35, 20, -30, 45);\n  rod_z(7, 35, -20, -30, 45);\n  rod_z(7, 35, 20, -30, 45);\n  // lifting hole: diameter 14, along the y axis\n  rod_y(14, 0, 43, -30, 61);\n}\n```",
+ "code": "difference() {\n  union() {\n    // base plate: 6.6 mm thick, so z from 0 to 6.6\n    block(-45, 45, -30, 30, 0, 6.6);\n    // upright tab: 6.6 mm thick along y, 6.6 mm wide along x, so x from -3.3 to 3.3\n    block(-3.3, 3.3, -20, 20, 6.6, 60);\n  }\n  // bolt holes: diameter 7, along the z axis\n  rod_z(7, -35, -20, -30, 45);\n  rod_z(7, -35, 20, -30, 45);\n  rod_z(7, 35, -20, -30, 45);\n  rod_z(7, 35, 20, -30, 45);\n  // lifting hole: diameter 14, along the y axis\n  rod_y(14, 0, 43, -30, 61);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "difference() {\n  union() {\n    // base plate: 6.6 mm thick, so z from 0 to 6.6\n    block(-45, 45, -30, 30, 0, 6.6);\n    // upright tab: 6.6 mm thick along y, 6.6 mm wide along x, so x from -3.3 to 3.3\n    block(-3.3, 3.3, -20, 20, 6.6, 60);\n  }\n  // bolt holes: diameter 7, along the z axis\n  rod_z(7, -35, -20, -30, 45);\n  rod_z(7, -35, 20, -30, 45);\n  rod_z(7, 35, -20, -30, 45);\n  rod_z(7, 35, 20, -30, 45);\n  // lifting hole: diameter 14, along the y axis\n  rod_y(14, 0, 43, -30, 61);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 34.3
+}

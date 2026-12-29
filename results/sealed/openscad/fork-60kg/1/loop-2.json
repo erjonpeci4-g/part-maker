@@ -1,0 +1,113 @@
+{
+ "number": 2,
+ "answer": "Change the z bounds of the base plate to start at 0 and the z bounds of the pin hole to start at -1. Corrected program:\n\n```openscad\ndifference() {\n  // base plate: 10 mm thick, so z from 0 to 10\n  block(-45, 45, -17, 17, 0, 10); // base plate\n  // upright cheek 1: 10 mm thick, x from -20 to 20\n  block(-20, 20, -17, -8, 0, 50); // cheek 1\n  // upright cheek 2: 10 mm thick, x from -20 to 20\n  block(-20, 20, 8, 17, 0, 50); // cheek 2\n  // screw hole: diameter 7, along the z axis, centre at x = -34, y = 0\n  rod_z(7, -34, 0, -1, 26); // screw hole 1\n  // screw hole: diameter 7, along the z axis, centre at x = 34, y = 0\n  rod_z(7, 34, 0, -1, 26); // screw hole 2\n  // pin hole: diameter 8, along the y axis, centre at x = 0, z = 38\n  rod_y(8, 0, 38, -1, 51); // pin hole\n}\n```",
+ "code": "difference() {\n  // base plate: 10 mm thick, so z from 0 to 10\n  block(-45, 45, -17, 17, 0, 10); // base plate\n  // upright cheek 1: 10 mm thick, x from -20 to 20\n  block(-20, 20, -17, -8, 0, 50); // cheek 1\n  // upright cheek 2: 10 mm thick, x from -20 to 20\n  block(-20, 20, 8, 17, 0, 50); // cheek 2\n  // screw hole: diameter 7, along the z axis, centre at x = -34, y = 0\n  rod_z(7, -34, 0, -1, 26); // screw hole 1\n  // screw hole: diameter 7, along the z axis, centre at x = 34, y = 0\n  rod_z(7, 34, 0, -1, 26); // screw hole 2\n  // pin hole: diameter 8, along the y axis, centre at x = 0, z = 38\n  rod_y(8, 0, 38, -1, 51); // pin hole\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along z the part covers -0.0 to 10.0, but it must cover 0 to 50"
+    ]
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the pin hole (diameter 8, along y, at x = 0, z = 38) is too large, open at the side or in the wrong place"
+    ]
+   },
+   "shape": {
+    "ok": false,
+    "problems": [
+     "the flat underside must be a full flat face at z = 0 covering x from -45 to 45 and y from -17 to 17, but only 74% of it is there"
+    ]
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 61.13,
+  "volume": 22640.7,
+  "box": [
+   [
+    -45.0,
+    45.0
+   ],
+   [
+    -17.0,
+    17.0
+   ],
+   [
+    -0.0,
+    10.0
+   ]
+  ],
+  "seconds": 0.8
+ },
+ "next": [
+  "difference() {\n  // base plate: 10 mm thick, so z from 0 to 10\n  block(-45, 45, -17, 17, 0, 10); // base plate\n  // upright cheek 1: 10 mm thick, x from -20 to 20\n  block(-20, 20, -17, -8, 0, 50); // cheek 1\n  // upright cheek 2: 10 mm thick, x from -20 to 20\n  block(-20, 20, 8, 17, 0, 50); // cheek 2\n  // screw hole: diameter 7, along the z axis, centre at x = -34, y = 0\n  rod_z(7, -34, 0, -1, 26); // screw hole 1\n  // screw hole: diameter 7, along the z axis, centre at x = 34, y = 0\n  rod_z(7, 34, 0, -1, 26); // screw hole 2\n  // pin hole: diameter 8, along the y axis, centre at x = 0, z = 38\n  rod_y(8, 0, 38, -1, 51); // pin hole\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along z the part covers -0.0 to 10.0, but it must cover 0 to 50"
+     ]
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the pin hole (diameter 8, along y, at x = 0, z = 38) is too large, open at the side or in the wrong place"
+     ]
+    },
+    "shape": {
+     "ok": false,
+     "problems": [
+      "the flat underside must be a full flat face at z = 0 covering x from -45 to 45 and y from -17 to 17, but only 74% of it is there"
+     ]
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 61.13,
+   "volume": 22640.7,
+   "box": [
+    [
+     -45.0,
+     45.0
+    ],
+    [
+     -17.0,
+     17.0
+    ],
+    [
+     -0.0,
+     10.0
+    ]
+   ],
+   "seconds": 0.8
+  }
+ ],
+ "seconds": 29.2
+}

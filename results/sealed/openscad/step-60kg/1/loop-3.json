@@ -1,0 +1,111 @@
+{
+ "number": 3,
+ "answer": "Change the thicknesses of the foot and shelf to 5 mm and 3 mm, respectively. The raised shelf must cover x from 60 to 120 and y from -40 to 40 at z = 70. The space under the raised shelf must stay empty.\n\n```openscad\ndifference() {\n  union() {\n    // foot: 5 mm thick, so z from 0 to 5\n    block(0, 60, -40, 40, 0, 5);\n    // upright wall: 6 mm thick, so x from 60 to 66\n    block(60, 66, -40, 40, 0, 70);\n    // raised shelf: 3 mm thick, so z from 70 to 73\n    block(60, 120, -40, 40, 70, 73);\n  }\n  // screw hole: diameter 8, along the z axis, centre at x = 24, y = -26\n  rod_z(8, 24, -26, -1, 66);\n  // screw hole: diameter 8, along the z axis, centre at x = 24, y = 26\n  rod_z(8, 24, 26, -1, 66);\n}\n```",
+ "code": "difference() {\n  union() {\n    // foot: 5 mm thick, so z from 0 to 5\n    block(0, 60, -40, 40, 0, 5);\n    // upright wall: 6 mm thick, so x from 60 to 66\n    block(60, 66, -40, 40, 0, 70);\n    // raised shelf: 3 mm thick, so z from 70 to 73\n    block(60, 120, -40, 40, 70, 73);\n  }\n  // screw hole: diameter 8, along the z axis, centre at x = 24, y = -26\n  rod_z(8, 24, -26, -1, 66);\n  // screw hole: diameter 8, along the z axis, centre at x = 24, y = 26\n  rod_z(8, 24, 26, -1, 66);\n}\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along z the part covers -0.0 to 73.0, but it must cover 0 to 70"
+    ]
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": false,
+    "problems": [
+     "the top of the raised shelf must be a full flat face at z = 70 covering x from 60 to 120 and y from -40 to 40, but only 0% of it is there",
+     "the space under the raised shelf must stay empty, but 7% of it is filled"
+    ]
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 572.02,
+  "volume": 71502.2,
+  "box": [
+   [
+    -0.0,
+    120.0
+   ],
+   [
+    -40.0,
+    40.0
+   ],
+   [
+    -0.0,
+    73.0
+   ]
+  ],
+  "seconds": 0.5
+ },
+ "next": [
+  "difference() {\n  union() {\n    // foot: 5 mm thick, so z from 0 to 5\n    block(0, 60, -40, 40, 0, 5);\n    // upright wall: 6 mm thick, so x from 60 to 66\n    block(60, 66, -40, 40, 0, 70);\n    // raised shelf: 3 mm thick, so z from 70 to 73\n    block(60, 120, -40, 40, 70, 73);\n  }\n  // screw hole: diameter 8, along the z axis, centre at x = 24, y = -26\n  rod_z(8, 24, -26, -1, 66);\n  // screw hole: diameter 8, along the z axis, centre at x = 24, y = 26\n  rod_z(8, 24, 26, -1, 66);\n}\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along z the part covers -0.0 to 73.0, but it must cover 0 to 70"
+     ]
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": false,
+     "problems": [
+      "the top of the raised shelf must be a full flat face at z = 70 covering x from 60 to 120 and y from -40 to 40, but only 0% of it is there",
+      "the space under the raised shelf must stay empty, but 7% of it is filled"
+     ]
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 572.02,
+   "volume": 71502.2,
+   "box": [
+    [
+     -0.0,
+     120.0
+    ],
+    [
+     -40.0,
+     40.0
+    ],
+    [
+     -0.0,
+     73.0
+    ]
+   ],
+   "seconds": 0.5
+  }
+ ],
+ "seconds": 33.7
+}

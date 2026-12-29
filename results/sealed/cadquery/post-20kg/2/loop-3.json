@@ -1,0 +1,115 @@
+{
+ "number": 3,
+ "answer": "Reduce the thickness of the foot and post to 0.44 times their current values.\n\n```python\n# flat round foot with diameter 90, thickness 0.500 mm, lying on z = 0\nfoot = block(-45, 45, -45, 45, 0, 0.500)\n# round solid post in the middle of the foot, diameter 15.4 mm, reaching up to z = 52.8\npost = block(-7.7, 7.7, -7.7, 7.7, 0.500, 52.8)\nresult = foot.union(post)\n# screw holes along the z axis through the post, cut through the whole part\nresult = result.cut(rod_z(7, -25, -25, 0, 52.8))\nresult = result.cut(rod_z(7, -25, 25, 0, 52.8))\nresult = result.cut(rod_z(7, 25, -25, 0, 52.8))\nresult = result.cut(rod_z(7, 25, 25, 0, 52.8))\n```",
+ "code": "# flat round foot with diameter 90, thickness 0.500 mm, lying on z = 0\nfoot = block(-45, 45, -45, 45, 0, 0.500)\n# round solid post in the middle of the foot, diameter 15.4 mm, reaching up to z = 52.8\npost = block(-7.7, 7.7, -7.7, 7.7, 0.500, 52.8)\nresult = foot.union(post)\n# screw holes along the z axis through the post, cut through the whole part\nresult = result.cut(rod_z(7, -25, -25, 0, 52.8))\nresult = result.cut(rod_z(7, -25, 25, 0, 52.8))\nresult = result.cut(rod_z(7, 25, -25, 0, 52.8))\nresult = result.cut(rod_z(7, 25, 25, 0, 52.8))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along z the part covers -0.0 to 52.8, but it must cover 0 to 120"
+    ]
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the screw hole (diameter 7, along z, at x = -25, y = -25) is too large, open at the side or in the wrong place",
+     "the screw hole (diameter 7, along z, at x = -25, y = 25) is too large, open at the side or in the wrong place",
+     "the screw hole (diameter 7, along z, at x = 25, y = -25) is too large, open at the side or in the wrong place",
+     "the screw hole (diameter 7, along z, at x = 25, y = 25) is too large, open at the side or in the wrong place"
+    ]
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 128.56,
+  "volume": 16376.5,
+  "box": [
+   [
+    -45.0,
+    45.0
+   ],
+   [
+    -45.0,
+    45.0
+   ],
+   [
+    -0.0,
+    52.8
+   ]
+  ],
+  "seconds": 0.2
+ },
+ "next": [
+  "# flat round foot with diameter 90, thickness 0.500 mm, lying on z = 0\nfoot = block(-45, 45, -45, 45, 0, 0.500)\n# round solid post in the middle of the foot, diameter 15.4 mm, reaching up to z = 52.8\npost = block(-7.7, 7.7, -7.7, 7.7, 0.500, 52.8)\nresult = foot.union(post)\n# screw holes along the z axis through the post, cut through the whole part\nresult = result.cut(rod_z(7, -25, -25, 0, 52.8))\nresult = result.cut(rod_z(7, -25, 25, 0, 52.8))\nresult = result.cut(rod_z(7, 25, -25, 0, 52.8))\nresult = result.cut(rod_z(7, 25, 25, 0, 52.8))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along z the part covers -0.0 to 52.8, but it must cover 0 to 120"
+     ]
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the screw hole (diameter 7, along z, at x = -25, y = -25) is too large, open at the side or in the wrong place",
+      "the screw hole (diameter 7, along z, at x = -25, y = 25) is too large, open at the side or in the wrong place",
+      "the screw hole (diameter 7, along z, at x = 25, y = -25) is too large, open at the side or in the wrong place",
+      "the screw hole (diameter 7, along z, at x = 25, y = 25) is too large, open at the side or in the wrong place"
+     ]
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 128.56,
+   "volume": 16376.5,
+   "box": [
+    [
+     -45.0,
+     45.0
+    ],
+    [
+     -45.0,
+     45.0
+    ],
+    [
+     -0.0,
+     52.8
+    ]
+   ],
+   "seconds": 0.2
+  }
+ ],
+ "seconds": 22.0
+}
