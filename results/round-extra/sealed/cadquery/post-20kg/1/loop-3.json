@@ -1,0 +1,121 @@
+{
+ "number": 3,
+ "answer": "Change the dimensions of the foot and post to be circular. \n\n```python\n# foot: 1.8 mm thick, so z from 0 to 1.8\nfoot = rod_z(45, 0, 0, 0, 1.8)\n# post: 19.8 mm diameter, so radius from 0 to 9.9, z from 1.8 to 120\npost = rod_z(9.9, 0, 0, 1.8, 120)\nresult = foot.union(post)\n# screw holes\nresult = result.cut(rod_z(7, -25, -25, -1, 41))\nresult = result.cut(rod_z(7, -25, 25, -1, 41))\nresult = result.cut(rod_z(7, 25, -25, -1, 41))\nresult = result.cut(rod_z(7, 25, 25, -1, 41))\n```",
+ "code": "# foot: 1.8 mm thick, so z from 0 to 1.8\nfoot = rod_z(45, 0, 0, 0, 1.8)\n# post: 19.8 mm diameter, so radius from 0 to 9.9, z from 1.8 to 120\npost = rod_z(9.9, 0, 0, 1.8, 120)\nresult = foot.union(post)\n# screw holes\nresult = result.cut(rod_z(7, -25, -25, -1, 41))\nresult = result.cut(rod_z(7, -25, 25, -1, 41))\nresult = result.cut(rod_z(7, 25, -25, -1, 41))\nresult = result.cut(rod_z(7, 25, 25, -1, 41))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along x the part covers -22.5 to 22.5, but it must cover -45 to 45",
+     "along y the part covers -22.5 to 22.5, but it must cover -45 to 45"
+    ]
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the screw hole (diameter 7, along z, at x = -25, y = -25) is too large, open at the side or in the wrong place",
+     "the screw hole (diameter 7, along z, at x = -25, y = 25) is too large, open at the side or in the wrong place",
+     "the screw hole (diameter 7, along z, at x = 25, y = -25) is too large, open at the side or in the wrong place",
+     "the screw hole (diameter 7, along z, at x = 25, y = 25) is too large, open at the side or in the wrong place"
+    ]
+   },
+   "shape": {
+    "ok": false,
+    "problems": [
+     "the foot must be round with diameter 90, but its outline is not that circle"
+    ]
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 93.9,
+  "volume": 11961.4,
+  "box": [
+   [
+    -22.51,
+    22.51
+   ],
+   [
+    -22.5,
+    22.5
+   ],
+   [
+    -0.01,
+    120.0
+   ]
+  ],
+  "seconds": 0.3
+ },
+ "next": [
+  "# foot: 1.8 mm thick, so z from 0 to 1.8\nfoot = rod_z(45, 0, 0, 0, 1.8)\n# post: 19.8 mm diameter, so radius from 0 to 9.9, z from 1.8 to 120\npost = rod_z(9.9, 0, 0, 1.8, 120)\nresult = foot.union(post)\n# screw holes\nresult = result.cut(rod_z(7, -25, -25, -1, 41))\nresult = result.cut(rod_z(7, -25, 25, -1, 41))\nresult = result.cut(rod_z(7, 25, -25, -1, 41))\nresult = result.cut(rod_z(7, 25, 25, -1, 41))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along x the part covers -22.5 to 22.5, but it must cover -45 to 45",
+      "along y the part covers -22.5 to 22.5, but it must cover -45 to 45"
+     ]
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the screw hole (diameter 7, along z, at x = -25, y = -25) is too large, open at the side or in the wrong place",
+      "the screw hole (diameter 7, along z, at x = -25, y = 25) is too large, open at the side or in the wrong place",
+      "the screw hole (diameter 7, along z, at x = 25, y = -25) is too large, open at the side or in the wrong place",
+      "the screw hole (diameter 7, along z, at x = 25, y = 25) is too large, open at the side or in the wrong place"
+     ]
+    },
+    "shape": {
+     "ok": false,
+     "problems": [
+      "the foot must be round with diameter 90, but its outline is not that circle"
+     ]
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 93.9,
+   "volume": 11961.4,
+   "box": [
+    [
+     -22.51,
+     22.51
+    ],
+    [
+     -22.5,
+     22.5
+    ],
+    [
+     -0.01,
+     120.0
+    ]
+   ],
+   "seconds": 0.3
+  }
+ ],
+ "seconds": 29.7
+}

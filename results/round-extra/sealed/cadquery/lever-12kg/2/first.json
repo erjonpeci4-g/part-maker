@@ -1,0 +1,115 @@
+{
+ "number": 0,
+ "answer": "Hub diameter 30 mm, arm width 20 mm, arm thickness 15 mm, end thickness 10 mm, z thickness 10 mm.\n\n```python\n# hub: 30 mm diameter, centered at x = 0, y = 0, z = 0\nhub = block(-15, 15, -15, 15, 0, 10)\n# end: 18 mm diameter, centered at x = 90, y = 0, z = 0\nend = block(72, 90, -9, 9, 0, 10)\n# arm: 20 mm wide, 15 mm thick, connecting hub and end, z from 0 to 10\narm = block(-10, 110, -10, 10, 0, 10)\n# shaft hole: 12 mm diameter, along z through hub and arm\nshaft_hole = rod_z(12, 0, 0, -1, 110)\n# end hole: 6 mm diameter, along z through end\nend_hole = rod_z(6, 90, 0, -1, 10)\nresult = hub.union(end).union(arm).cut(shaft_hole).cut(end_hole)\n```\n\n- Hub: x from -15 to 15, y from -15 to 15, z from 0 to 10\n- End: x from 72 to 90, y from -9 to 9, z from 0 to 10\n- Arm: x from -10 to 110, y from -10 to 10, z from 0 to 10\n- Shaft hole: x from -1 to 110, y from -15 to 15, z from 0 to 10\n- End hole: x from 90 to 91, y from -9 to 9, z from 0 to 10",
+ "code": "# hub: 30 mm diameter, centered at x = 0, y = 0, z = 0\nhub = block(-15, 15, -15, 15, 0, 10)\n# end: 18 mm diameter, centered at x = 90, y = 0, z = 0\nend = block(72, 90, -9, 9, 0, 10)\n# arm: 20 mm wide, 15 mm thick, connecting hub and end, z from 0 to 10\narm = block(-10, 110, -10, 10, 0, 10)\n# shaft hole: 12 mm diameter, along z through hub and arm\nshaft_hole = rod_z(12, 0, 0, -1, 110)\n# end hole: 6 mm diameter, along z through end\nend_hole = rod_z(6, 90, 0, -1, 10)\nresult = hub.union(end).union(arm).cut(shaft_hole).cut(end_hole)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along x the part covers -15.0 to 110.0, but it must cover -15 to 99"
+    ]
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": false,
+    "problems": [
+     "the hub must be round with diameter 30, but its outline is not that circle",
+     "the far end must be round with diameter 18, but its outline is not that circle"
+    ]
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 71.8 g, but may weigh 29 g at most"
+    ]
+   }
+  },
+  "weight": 71.78,
+  "volume": 26586.3,
+  "box": [
+   [
+    -15.0,
+    110.0
+   ],
+   [
+    -15.0,
+    15.0
+   ],
+   [
+    -0.0,
+    10.0
+   ]
+  ],
+  "seconds": 0.4
+ },
+ "next": [
+  "# hub: 30 mm diameter, centered at x = 0, y = 0, z = 0\nhub = block(-15, 15, -15, 15, 0, 10)\n# end: 18 mm diameter, centered at x = 90, y = 0, z = 0\nend = block(72, 90, -9, 9, 0, 10)\n# arm: 20 mm wide, 15 mm thick, connecting hub and end, z from 0 to 10\narm = block(-10, 110, -10, 10, 0, 10)\n# shaft hole: 12 mm diameter, along z through hub and arm\nshaft_hole = rod_z(12, 0, 0, -1, 110)\n# end hole: 6 mm diameter, along z through end\nend_hole = rod_z(6, 90, 0, -1, 10)\nresult = hub.union(end).union(arm).cut(shaft_hole).cut(end_hole)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along x the part covers -15.0 to 110.0, but it must cover -15 to 99"
+     ]
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": false,
+     "problems": [
+      "the hub must be round with diameter 30, but its outline is not that circle",
+      "the far end must be round with diameter 18, but its outline is not that circle"
+     ]
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 71.8 g, but may weigh 29 g at most"
+     ]
+    }
+   },
+   "weight": 71.78,
+   "volume": 26586.3,
+   "box": [
+    [
+     -15.0,
+     110.0
+    ],
+    [
+     -15.0,
+     15.0
+    ],
+    [
+     -0.0,
+     10.0
+    ]
+   ],
+   "seconds": 0.4
+  }
+ ],
+ "seconds": 45.5
+}

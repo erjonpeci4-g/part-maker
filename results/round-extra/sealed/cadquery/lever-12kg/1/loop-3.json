@@ -1,0 +1,39 @@
+{
+ "number": 3,
+ "answer": "Change the thickness to 6 mm for the hub and arm. The part must be one connected body.\n\n```python\n# round hub: 30 mm diameter, 6 mm thickness\nhub = block(-15, 15, -6, 6, 0, 6)\n\n# round end: 18 mm diameter, 6 mm thickness\nend = block(85, 95, -6, 6, 0, 6)\n\n# straight arm: 10 mm width, 6 mm thickness\narm = block(-15, 85, -6, 6, 0, 6)\n\n# shaft hole: 12 mm diameter, through the hub and arm\nshaft_hole = rod_z(12, 0, 0, -1, 15)\n\n# end hole: 6 mm diameter, through the end and arm\nend_hole = rod_z(6, 90, 0, -1, 15)\n\nresult = hub.union(end).union(arm).cut(shaft_hole).cut(end_hole)\n```",
+ "code": "# round hub: 30 mm diameter, 6 mm thickness\nhub = block(-15, 15, -6, 6, 0, 6)\n\n# round end: 18 mm diameter, 6 mm thickness\nend = block(85, 95, -6, 6, 0, 6)\n\n# straight arm: 10 mm width, 6 mm thickness\narm = block(-15, 85, -6, 6, 0, 6)\n\n# shaft hole: 12 mm diameter, through the hub and arm\nshaft_hole = rod_z(12, 0, 0, -1, 15)\n\n# end hole: 6 mm diameter, through the end and arm\nend_hole = rod_z(6, 90, 0, -1, 15)\n\nresult = hub.union(end).union(arm).cut(shaft_hole).cut(end_hole)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# round hub: 30 mm diameter, 6 mm thickness\nhub = block(-15, 15, -6, 6, 0, 6)\n\n# round end: 18 mm diameter, 6 mm thickness\nend = block(85, 95, -6, 6, 0, 6)\n\n# straight arm: 10 mm width, 6 mm thickness\narm = block(-15, 85, -6, 6, 0, 6)\n\n# shaft hole: 12 mm diameter, through the hub and arm\nshaft_hole = rod_z(12, 0, 0, -1, 15)\n\n# end hole: 6 mm diameter, through the end and arm\nend_hole = rod_z(6, 90, 0, -1, 15)\n\nresult = hub.union(end).union(arm).cut(shaft_hole).cut(end_hole)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 31.9
+}

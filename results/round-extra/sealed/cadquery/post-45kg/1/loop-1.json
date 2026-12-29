@@ -1,0 +1,117 @@
+{
+ "number": 1,
+ "answer": "Reduce the thicknesses of the foot and post to 7.4 mm each.\n\n```python\n# Foot: 7.4 mm thick, so z from 0 to 7.4\nfoot = block(-60, 60, -60, 60, 0, 7.4)\n# Post: 22.2 mm diameter, so x from -11.1 to 11.1\npost = block(-11.1, 11.1, -7.4, 7.4, 0, 150)\n# Screw holes through the post, cut from below to above\npost = post.cut(rod_z(9, -34, -34, -1.1, 151))\npost = post.cut(rod_z(9, -34, 34, -1.1, 151))\npost = post.cut(rod_z(9, 34, -34, -1.1, 151))\npost = post.cut(rod_z(9, 34, 34, -1.1, 151))\n# Combine the foot and post\nresult = foot.union(post)\n```",
+ "code": "# Foot: 7.4 mm thick, so z from 0 to 7.4\nfoot = block(-60, 60, -60, 60, 0, 7.4)\n# Post: 22.2 mm diameter, so x from -11.1 to 11.1\npost = block(-11.1, 11.1, -7.4, 7.4, 0, 150)\n# Screw holes through the post, cut from below to above\npost = post.cut(rod_z(9, -34, -34, -1.1, 151))\npost = post.cut(rod_z(9, -34, 34, -1.1, 151))\npost = post.cut(rod_z(9, 34, -34, -1.1, 151))\npost = post.cut(rod_z(9, 34, 34, -1.1, 151))\n# Combine the foot and post\nresult = foot.union(post)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the screw hole (diameter 9, along z, at x = -34, y = -34) is missing or blocked",
+     "the screw hole (diameter 9, along z, at x = -34, y = 34) is missing or blocked",
+     "the screw hole (diameter 9, along z, at x = 34, y = -34) is missing or blocked",
+     "the screw hole (diameter 9, along z, at x = 34, y = 34) is missing or blocked"
+    ]
+   },
+   "shape": {
+    "ok": false,
+    "problems": [
+     "the foot must be round with diameter 120, but its outline is not that circle",
+     "the post must be round, but it is not"
+    ]
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 1227.3,
+  "volume": 153412.7,
+  "box": [
+   [
+    -60.0,
+    60.0
+   ],
+   [
+    -60.0,
+    60.0
+   ],
+   [
+    -0.0,
+    150.0
+   ]
+  ],
+  "seconds": 0.2
+ },
+ "next": [
+  "# Foot: 7.4 mm thick, so z from 0 to 7.4\nfoot = block(-60, 60, -60, 60, 0, 7.4)\n# Post: 22.2 mm diameter, so x from -11.1 to 11.1\npost = block(-11.1, 11.1, -7.4, 7.4, 0, 150)\n# Screw holes through the post, cut from below to above\npost = post.cut(rod_z(9, -34, -34, -1.1, 151))\npost = post.cut(rod_z(9, -34, 34, -1.1, 151))\npost = post.cut(rod_z(9, 34, -34, -1.1, 151))\npost = post.cut(rod_z(9, 34, 34, -1.1, 151))\n# Combine the foot and post\nresult = foot.union(post)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the screw hole (diameter 9, along z, at x = -34, y = -34) is missing or blocked",
+      "the screw hole (diameter 9, along z, at x = -34, y = 34) is missing or blocked",
+      "the screw hole (diameter 9, along z, at x = 34, y = -34) is missing or blocked",
+      "the screw hole (diameter 9, along z, at x = 34, y = 34) is missing or blocked"
+     ]
+    },
+    "shape": {
+     "ok": false,
+     "problems": [
+      "the foot must be round with diameter 120, but its outline is not that circle",
+      "the post must be round, but it is not"
+     ]
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 1227.3,
+   "volume": 153412.7,
+   "box": [
+    [
+     -60.0,
+     60.0
+    ],
+    [
+     -60.0,
+     60.0
+    ],
+    [
+     -0.0,
+     150.0
+    ]
+   ],
+   "seconds": 0.2
+  }
+ ],
+ "seconds": 24.9
+}

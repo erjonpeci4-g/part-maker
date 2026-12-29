@@ -1,0 +1,113 @@
+{
+ "number": 1,
+ "answer": "Base plate thickness: 14 mm\n\n```python\n# Base plate: 14 mm thick, so z from 0 to 14\nbase_plate = block(-45, 45, -17, 17, 0, 14)\n# Upright cheek 1: 10 mm wide, so x from -5 to 5\nupright_cheek1 = block(-5, 5, -17, -8, 0, 50)\n# Upright cheek 2: 10 mm wide, so x from -5 to 5\nupright_cheek2 = block(-5, 5, 8, 17, 0, 50)\n# Pin hole: diameter 8, along the y axis, centre at x = 0, z = 38\npin_hole = rod_y(8, 0, 38, -1, 1)\n# Screw holes: diameter 7, along the z axis, centre at x = -34, y = 0\nscrew_hole1 = rod_z(7, -34, 0, -1, 1)\n# Screw hole: diameter 7, along the z axis, centre at x = 34, y = 0\nscrew_hole2 = rod_z(7, 34, 0, -1, 1)\nresult = base_plate.union(upright_cheek1).union(upright_cheek2).cut(pin_hole).cut(screw_hole1).cut(screw_hole2)\n```\n\nThe finished part must be in a variable called result.",
+ "code": "# Base plate: 14 mm thick, so z from 0 to 14\nbase_plate = block(-45, 45, -17, 17, 0, 14)\n# Upright cheek 1: 10 mm wide, so x from -5 to 5\nupright_cheek1 = block(-5, 5, -17, -8, 0, 50)\n# Upright cheek 2: 10 mm wide, so x from -5 to 5\nupright_cheek2 = block(-5, 5, 8, 17, 0, 50)\n# Pin hole: diameter 8, along the y axis, centre at x = 0, z = 38\npin_hole = rod_y(8, 0, 38, -1, 1)\n# Screw holes: diameter 7, along the z axis, centre at x = -34, y = 0\nscrew_hole1 = rod_z(7, -34, 0, -1, 1)\n# Screw hole: diameter 7, along the z axis, centre at x = 34, y = 0\nscrew_hole2 = rod_z(7, 34, 0, -1, 1)\nresult = base_plate.union(upright_cheek1).union(upright_cheek2).cut(pin_hole).cut(screw_hole1).cut(screw_hole2)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the screw hole (diameter 7, along z, at x = -34, y = 0) is missing or blocked",
+     "the screw hole (diameter 7, along z, at x = 34, y = 0) is missing or blocked",
+     "the pin hole (diameter 8, along y, at x = 0, z = 38) is missing or blocked"
+    ]
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 133.0 g, but may weigh 69 g at most"
+    ]
+   }
+  },
+  "weight": 132.96,
+  "volume": 49243.0,
+  "box": [
+   [
+    -45.0,
+    45.0
+   ],
+   [
+    -17.0,
+    17.0
+   ],
+   [
+    -0.0,
+    50.0
+   ]
+  ],
+  "seconds": 0.2
+ },
+ "next": [
+  "# Base plate: 14 mm thick, so z from 0 to 14\nbase_plate = block(-45, 45, -17, 17, 0, 14)\n# Upright cheek 1: 10 mm wide, so x from -5 to 5\nupright_cheek1 = block(-5, 5, -17, -8, 0, 50)\n# Upright cheek 2: 10 mm wide, so x from -5 to 5\nupright_cheek2 = block(-5, 5, 8, 17, 0, 50)\n# Pin hole: diameter 8, along the y axis, centre at x = 0, z = 38\npin_hole = rod_y(8, 0, 38, -1, 1)\n# Screw holes: diameter 7, along the z axis, centre at x = -34, y = 0\nscrew_hole1 = rod_z(7, -34, 0, -1, 1)\n# Screw hole: diameter 7, along the z axis, centre at x = 34, y = 0\nscrew_hole2 = rod_z(7, 34, 0, -1, 1)\nresult = base_plate.union(upright_cheek1).union(upright_cheek2).cut(pin_hole).cut(screw_hole1).cut(screw_hole2)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the screw hole (diameter 7, along z, at x = -34, y = 0) is missing or blocked",
+      "the screw hole (diameter 7, along z, at x = 34, y = 0) is missing or blocked",
+      "the pin hole (diameter 8, along y, at x = 0, z = 38) is missing or blocked"
+     ]
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 133.0 g, but may weigh 69 g at most"
+     ]
+    }
+   },
+   "weight": 132.96,
+   "volume": 49243.0,
+   "box": [
+    [
+     -45.0,
+     45.0
+    ],
+    [
+     -17.0,
+     17.0
+    ],
+    [
+     -0.0,
+     50.0
+    ]
+   ],
+   "seconds": 0.2
+  }
+ ],
+ "seconds": 67.8
+}

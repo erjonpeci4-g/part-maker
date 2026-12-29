@@ -1,0 +1,39 @@
+{
+ "number": 2,
+ "answer": "Change the wall and peg to overlap so that they form one connected body. The wall should start at x = -10 and end at x = 10, and the peg should start at x = -5 and end at x = 55. The screw holes should be cut through the whole part.\n\n```python\n# wall plate: 10 mm thick, so x from -10 to 10\nwall = block(-10, 10, -15, 15, -30, -24)\n# peg: 10 mm diameter, so x from -5 to 55\npeg = rod_x(10, 0, 0, -5, 55)\nresult = wall.union(peg)\n# screw hole along x through the wall, cut from below to above\nresult = result.cut(rod_x(4, 0, -22, -1, 6))\n# screw hole along x through the wall, cut from below to above\nresult = result.cut(rod_x(4, 0, 22, -1, 6))\n```",
+ "code": "# wall plate: 10 mm thick, so x from -10 to 10\nwall = block(-10, 10, -15, 15, -30, -24)\n# peg: 10 mm diameter, so x from -5 to 55\npeg = rod_x(10, 0, 0, -5, 55)\nresult = wall.union(peg)\n# screw hole along x through the wall, cut from below to above\nresult = result.cut(rod_x(4, 0, -22, -1, 6))\n# screw hole along x through the wall, cut from below to above\nresult = result.cut(rod_x(4, 0, 22, -1, 6))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# wall plate: 10 mm thick, so x from -10 to 10\nwall = block(-10, 10, -15, 15, -30, -24)\n# peg: 10 mm diameter, so x from -5 to 55\npeg = rod_x(10, 0, 0, -5, 55)\nresult = wall.union(peg)\n# screw hole along x through the wall, cut from below to above\nresult = result.cut(rod_x(4, 0, -22, -1, 6))\n# screw hole along x through the wall, cut from below to above\nresult = result.cut(rod_x(4, 0, 22, -1, 6))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 27.4
+}

@@ -11,7 +11,7 @@
 | Testing the grader with wrong parts | `bench/wrong_parts.py` | 391 of 391 caught, 389 for the expected reason |
 | Generate, test and repair loop | `maker/loop.py`, `maker/ask.py` | Sealed, CadQuery: 0 to 4 of 40. Practice, both languages: 4 to 22 of 40 |
 | Feedback that follows from the measurement | `maker/ask.py` | Practice, one run each, CadQuery: 2 to 7 of 10 with the same model |
-| Fair controls | `bench/run.py`, `bench/score.py` | Start over: @@AGAIN@@. No simulation: @@SHAPE@@. Loop: 4 of 40 |
+| Fair controls | `bench/run.py`, `bench/score.py` | Start over: 2 of 40. No simulation: 3 of 40. Loop: 4 of 40. Too close to prove that the feedback, or the simulation, is what helps |
 | Sealed test set, split by kind | `maker/families.py`, `tests/test_laptop.py` | Showed that 55% in practice is 5% on new kinds (both languages together) |
 | Running untrusted code safely | `maker/sandbox.py`, `docker/`, `tests/test_escape.py` | 8 of 8 attempts to break out fail |
 | Reading a sentence into a form | `maker/understand.py` | 11 of 12 new sentences fully right |

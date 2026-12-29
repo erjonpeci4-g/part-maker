@@ -1,0 +1,115 @@
+{
+ "number": 3,
+ "answer": "Cut every hole out of the part, with a rod that starts at x = -5 and ends at x = 45, and start and end the rod at z = -30 and z = 30 for the screw holes.\n\n```python\n# wall plate: 3.72 mm thick, so x from 0 to 3.72\nwall = block(0, 3.72, -15, 15, -30, 30)\n# peg: 5.04 mm diameter, so x from 0 to 35.04\npeg = rod_x(5.04, 0, 0, 0, 35.04)\nresult = wall.union(peg)\n# screw hole through the wall plate, centre at y = 0, z = -22\nresult = result.cut(rod_z(4, -5, -22, -30, 30))\n# screw hole through the wall plate, centre at y = 0, z = 22\nresult = result.cut(rod_z(4, -5, 22, -30, 30))\n```",
+ "code": "# wall plate: 3.72 mm thick, so x from 0 to 3.72\nwall = block(0, 3.72, -15, 15, -30, 30)\n# peg: 5.04 mm diameter, so x from 0 to 35.04\npeg = rod_x(5.04, 0, 0, 0, 35.04)\nresult = wall.union(peg)\n# screw hole through the wall plate, centre at y = 0, z = -22\nresult = result.cut(rod_z(4, -5, -22, -30, 30))\n# screw hole through the wall plate, centre at y = 0, z = 22\nresult = result.cut(rod_z(4, -5, 22, -30, 30))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along x the part covers -0.0 to 35.0, but it must cover 0 to 50"
+    ]
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the screw hole (diameter 4, along x, at y = 0, z = -22) is missing or blocked",
+     "the screw hole (diameter 4, along x, at y = 0, z = 22) is missing or blocked"
+    ]
+   },
+   "shape": {
+    "ok": false,
+    "problems": [
+     "the peg is not where it must be"
+    ]
+   },
+   "weight": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 19.77,
+  "volume": 7320.8,
+  "box": [
+   [
+    -0.0,
+    35.04
+   ],
+   [
+    -15.0,
+    15.0
+   ],
+   [
+    -30.0,
+    30.0
+   ]
+  ],
+  "seconds": 0.3
+ },
+ "next": [
+  "# wall plate: 3.72 mm thick, so x from 0 to 3.72\nwall = block(0, 3.72, -15, 15, -30, 30)\n# peg: 5.04 mm diameter, so x from 0 to 35.04\npeg = rod_x(5.04, 0, 0, 0, 35.04)\nresult = wall.union(peg)\n# screw hole through the wall plate, centre at y = 0, z = -22\nresult = result.cut(rod_z(4, -5, -22, -30, 30))\n# screw hole through the wall plate, centre at y = 0, z = 22\nresult = result.cut(rod_z(4, -5, 22, -30, 30))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along x the part covers -0.0 to 35.0, but it must cover 0 to 50"
+     ]
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the screw hole (diameter 4, along x, at y = 0, z = -22) is missing or blocked",
+      "the screw hole (diameter 4, along x, at y = 0, z = 22) is missing or blocked"
+     ]
+    },
+    "shape": {
+     "ok": false,
+     "problems": [
+      "the peg is not where it must be"
+     ]
+    },
+    "weight": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 19.77,
+   "volume": 7320.8,
+   "box": [
+    [
+     -0.0,
+     35.04
+    ],
+    [
+     -15.0,
+     15.0
+    ],
+    [
+     -30.0,
+     30.0
+    ]
+   ],
+   "seconds": 0.3
+  }
+ ],
+ "seconds": 26.6
+}

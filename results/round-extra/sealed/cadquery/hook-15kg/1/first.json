@@ -1,0 +1,111 @@
+{
+ "number": 0,
+ "answer": "Wall plate thickness: 10 mm, peg diameter: 15 mm.\n\n```python\n# wall plate: 10 mm thick, so x from 0 to 10\nwall_plate = block(0, 10, -20, 20, -40, 40)\n# peg: 15 mm diameter, so radius 7.5 mm, along x, from x=0 to x=70\npeg = rod_x(15, 0, 0, 0, 70)\nresult = wall_plate.union(peg)\n\n# screw holes: diameter 5, along the x axis, centre at y=0, z=-30 and z=30\nscrew_hole_1 = rod_x(5, 0, 0, -30, -25)\nscrew_hole_2 = rod_x(5, 0, 0, 25, 30)\nresult = result.cut(screw_hole_1)\nresult = result.cut(screw_hole_2)\n```\n\nExplanation:\n- Wall plate thickness: 10 mm, so it spans from x = 0 to x = 10.\n- Peg diameter: 15 mm, so the peg extends from x = 0 to x = 70.\n- Screw holes: Each hole has a diameter of 5 mm and is straight through the wall plate. One is at z = -30 and the other at z = 30.",
+ "code": "# wall plate: 10 mm thick, so x from 0 to 10\nwall_plate = block(0, 10, -20, 20, -40, 40)\n# peg: 15 mm diameter, so radius 7.5 mm, along x, from x=0 to x=70\npeg = rod_x(15, 0, 0, 0, 70)\nresult = wall_plate.union(peg)\n\n# screw holes: diameter 5, along the x axis, centre at y=0, z=-30 and z=30\nscrew_hole_1 = rod_x(5, 0, 0, -30, -25)\nscrew_hole_2 = rod_x(5, 0, 0, 25, 30)\nresult = result.cut(screw_hole_1)\nresult = result.cut(screw_hole_2)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the screw hole (diameter 5, along x, at y = 0, z = -30) is missing or blocked",
+     "the screw hole (diameter 5, along x, at y = 0, z = 30) is missing or blocked"
+    ]
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 333.7 g, but may weigh 196 g at most"
+    ]
+   }
+  },
+  "weight": 333.66,
+  "volume": 42504.7,
+  "box": [
+   [
+    -0.0,
+    70.0
+   ],
+   [
+    -20.0,
+    20.0
+   ],
+   [
+    -40.0,
+    40.0
+   ]
+  ],
+  "seconds": 0.2
+ },
+ "next": [
+  "# wall plate: 10 mm thick, so x from 0 to 10\nwall_plate = block(0, 10, -20, 20, -40, 40)\n# peg: 15 mm diameter, so radius 7.5 mm, along x, from x=0 to x=70\npeg = rod_x(15, 0, 0, 0, 70)\nresult = wall_plate.union(peg)\n\n# screw holes: diameter 5, along the x axis, centre at y=0, z=-30 and z=30\nscrew_hole_1 = rod_x(5, 0, 0, -30, -25)\nscrew_hole_2 = rod_x(5, 0, 0, 25, 30)\nresult = result.cut(screw_hole_1)\nresult = result.cut(screw_hole_2)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the screw hole (diameter 5, along x, at y = 0, z = -30) is missing or blocked",
+      "the screw hole (diameter 5, along x, at y = 0, z = 30) is missing or blocked"
+     ]
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 333.7 g, but may weigh 196 g at most"
+     ]
+    }
+   },
+   "weight": 333.66,
+   "volume": 42504.7,
+   "box": [
+    [
+     -0.0,
+     70.0
+    ],
+    [
+     -20.0,
+     20.0
+    ],
+    [
+     -40.0,
+     40.0
+    ]
+   ],
+   "seconds": 0.2
+  }
+ ],
+ "seconds": 41.7
+}

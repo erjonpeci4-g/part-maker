@@ -18,19 +18,19 @@
   },
   "again": {
    "met": 2,
-   "of": 38,
-   "share": 0.053,
+   "of": 40,
+   "share": 0.05,
    "low": 0.0,
-   "high": 0.132,
+   "high": 0.125,
    "requests_ever": 2
   },
   "shape": {
-   "met": 1,
-   "of": 38,
-   "share": 0.026,
+   "met": 3,
+   "of": 40,
+   "share": 0.075,
    "low": 0.0,
-   "high": 0.086,
-   "requests_ever": 1
+   "high": 0.2,
+   "requests_ever": 2
   },
   "loop minus first": {
    "points": 0.1,
@@ -38,14 +38,14 @@
    "high": 0.225
   },
   "loop minus again": {
-   "points": 0.047,
-   "low": -0.078,
-   "high": 0.198
+   "points": 0.05,
+   "low": -0.075,
+   "high": 0.2
   },
   "loop minus shape": {
-   "points": 0.074,
+   "points": 0.025,
    "low": 0.0,
-   "high": 0.149
+   "high": 0.075
   },
   "after each try": {
    "loop": [
@@ -58,7 +58,7 @@
     0.0,
     0.0,
     0.0,
-    0.053
+    0.05
    ]
   },
   "failed checks": {

@@ -1,0 +1,39 @@
+{
+ "number": 0,
+ "answer": "The arm width is 15 mm, and the thickness is 5 mm.\n\n```python\n# round hub: 30 mm diameter, 5 mm thickness\nhub = block(-15, 15, -5, 5, 0, 5)\n\n# round end: 18 mm diameter, 5 mm thickness\nend = block(75, 90, -5, 5, 0, 5)\n\n# straight arm: 15 mm width, 5 mm thickness\narm = block(-15, 75, -5, 5, 0, 5)\n\n# shaft hole: 12 mm diameter, through the hub and arm\nshaft_hole = rod_z(12, 0, 0, -1, 15)\n\n# end hole: 6 mm diameter, through the end and arm\nend_hole = rod_z(6, 90, 0, -1, 15)\n\nresult = hub.union(end).union(arm).cut(shaft_hole).cut(end_hole)\n```\n\n**Explanation**:\n- The hub is a block with a diameter of 30 mm and a thickness of 5 mm, centered at (0, 0, 0).\n- The end is a block with a diameter of 18 mm and a thickness of 5 mm, centered at (90, 0, 0).\n- The arm is a block with a width of 15 mm and a thickness of 5 mm, connecting the hub and the end.\n- The shaft hole is a rod of diameter 12 mm through the center of the hub and arm.\n- The end hole is a rod of diameter 6 mm through the center of the end and arm.\n- The `result` variable is the final assembled part after cutting out the holes.",
+ "code": "# round hub: 30 mm diameter, 5 mm thickness\nhub = block(-15, 15, -5, 5, 0, 5)\n\n# round end: 18 mm diameter, 5 mm thickness\nend = block(75, 90, -5, 5, 0, 5)\n\n# straight arm: 15 mm width, 5 mm thickness\narm = block(-15, 75, -5, 5, 0, 5)\n\n# shaft hole: 12 mm diameter, through the hub and arm\nshaft_hole = rod_z(12, 0, 0, -1, 15)\n\n# end hole: 6 mm diameter, through the end and arm\nend_hole = rod_z(6, 90, 0, -1, 15)\n\nresult = hub.union(end).union(arm).cut(shaft_hole).cut(end_hole)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# round hub: 30 mm diameter, 5 mm thickness\nhub = block(-15, 15, -5, 5, 0, 5)\n\n# round end: 18 mm diameter, 5 mm thickness\nend = block(75, 90, -5, 5, 0, 5)\n\n# straight arm: 15 mm width, 5 mm thickness\narm = block(-15, 75, -5, 5, 0, 5)\n\n# shaft hole: 12 mm diameter, through the hub and arm\nshaft_hole = rod_z(12, 0, 0, -1, 15)\n\n# end hole: 6 mm diameter, through the end and arm\nend_hole = rod_z(6, 90, 0, -1, 15)\n\nresult = hub.union(end).union(arm).cut(shaft_hole).cut(end_hole)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 44.3
+}

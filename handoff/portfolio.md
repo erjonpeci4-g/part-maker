@@ -9,7 +9,7 @@
 2. **4 to 22 of 40** on the ten practice requests used for tuning (both languages). Say with it: this did not carry over.
 3. **391 of 391** parts that were wrong on purpose are caught by the grader, and 60 of 60 good ones pass.
 
-**Honest points to keep:** the first sealed scores were 6 and 2 of 40. A look at a passing part showed a square foot where a round one was asked for; the check was added, the saved parts were measured again, and the scores fell. The loop is ahead of simply starting over (@@AGAIN@@), but not by enough to prove it.
+**Honest points to keep:** the first sealed scores were 6 and 2 of 40. A look at a passing part showed a square foot where a round one was asked for; the check was added, the saved parts were measured again, and the scores fell. Simply starting over gave 2 of 40, and the loop without the simulation 3 of 40, so neither the feedback nor the simulation is proven to be what helps.
 
 **Do not say:** that it designs safe parts, that it replaces an engineer, that it is the first, or that the simulation is a real-world test.
 

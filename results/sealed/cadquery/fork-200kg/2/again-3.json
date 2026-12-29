@@ -1,0 +1,109 @@
+{
+ "number": 3,
+ "answer": "**Base plate thickness: 16 mm**\n\n```python\n# base plate: 16 mm thick, so z from 0 to 16\nbase_plate = block(-55, 55, -20, 20, 0, 16)\n\n# first upright cheek: 40 mm wide along x, so x from -20 to 20\nupright1 = block(-20, 20, -20, 20, 0, 60)\n\n# second upright cheek: 40 mm wide along x, so x from -20 to 20\nupright2 = block(-20, 20, -20, 20, 0, 60)\n\n# screw hole: diameter 9, along the z axis, centre at x = -42, y = 0\nscrew_hole1 = rod_z(9, -42, 0, -1, 26)\n\n# screw hole: diameter 9, along the z axis, centre at x = 42, y = 0\nscrew_hole2 = rod_z(9, 42, 0, -1, 26)\n\n# pin hole: diameter 10, along the y axis, centre at x = 0, z = 45\npin_hole = rod_y(10, 0, 45, -16, 60)\n\n# slot between the cheeks: x from -55 to 55, y from -10 to 10, z from 16 to 60\nslot = block(-55, 55, -10, 10, 16, 60)\n\nresult = base_plate.union(upright1).union(upright2).cut(screw_hole1).cut(screw_hole2).cut(pin_hole).cut(slot)\n```\n\nThe base plate starts at z = 0 and ends at z = 16. The first upright cheek starts at z = 0 and ends at z = 60, and the second upright cheek starts at z = 0 and ends at z = 60. The screw holes are cut from the base plate along the z-axis, and the pin hole is cut through the whole part along the y-axis. The slot is cut through the base plate and upright cheeks, creating an empty space between the cheeks.",
+ "code": "# base plate: 16 mm thick, so z from 0 to 16\nbase_plate = block(-55, 55, -20, 20, 0, 16)\n\n# first upright cheek: 40 mm wide along x, so x from -20 to 20\nupright1 = block(-20, 20, -20, 20, 0, 60)\n\n# second upright cheek: 40 mm wide along x, so x from -20 to 20\nupright2 = block(-20, 20, -20, 20, 0, 60)\n\n# screw hole: diameter 9, along the z axis, centre at x = -42, y = 0\nscrew_hole1 = rod_z(9, -42, 0, -1, 26)\n\n# screw hole: diameter 9, along the z axis, centre at x = 42, y = 0\nscrew_hole2 = rod_z(9, 42, 0, -1, 26)\n\n# pin hole: diameter 10, along the y axis, centre at x = 0, z = 45\npin_hole = rod_y(10, 0, 45, -16, 60)\n\n# slot between the cheeks: x from -55 to 55, y from -10 to 10, z from 16 to 60\nslot = block(-55, 55, -10, 10, 16, 60)\n\nresult = base_plate.union(upright1).union(upright2).cut(screw_hole1).cut(screw_hole2).cut(pin_hole).cut(slot)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the pin hole (diameter 10, along y, at x = 0, z = 45) is missing or blocked"
+    ]
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 803.1 g, but may weigh 500 g at most"
+    ]
+   }
+  },
+  "weight": 803.11,
+  "volume": 102307.6,
+  "box": [
+   [
+    -55.0,
+    55.0
+   ],
+   [
+    -20.0,
+    20.0
+   ],
+   [
+    -0.0,
+    60.0
+   ]
+  ],
+  "seconds": 0.5
+ },
+ "next": [
+  "# base plate: 16 mm thick, so z from 0 to 16\nbase_plate = block(-55, 55, -20, 20, 0, 16)\n\n# first upright cheek: 40 mm wide along x, so x from -20 to 20\nupright1 = block(-20, 20, -20, 20, 0, 60)\n\n# second upright cheek: 40 mm wide along x, so x from -20 to 20\nupright2 = block(-20, 20, -20, 20, 0, 60)\n\n# screw hole: diameter 9, along the z axis, centre at x = -42, y = 0\nscrew_hole1 = rod_z(9, -42, 0, -1, 26)\n\n# screw hole: diameter 9, along the z axis, centre at x = 42, y = 0\nscrew_hole2 = rod_z(9, 42, 0, -1, 26)\n\n# pin hole: diameter 10, along the y axis, centre at x = 0, z = 45\npin_hole = rod_y(10, 0, 45, -16, 60)\n\n# slot between the cheeks: x from -55 to 55, y from -10 to 10, z from 16 to 60\nslot = block(-55, 55, -10, 10, 16, 60)\n\nresult = base_plate.union(upright1).union(upright2).cut(screw_hole1).cut(screw_hole2).cut(pin_hole).cut(slot)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the pin hole (diameter 10, along y, at x = 0, z = 45) is missing or blocked"
+     ]
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 803.1 g, but may weigh 500 g at most"
+     ]
+    }
+   },
+   "weight": 803.11,
+   "volume": 102307.6,
+   "box": [
+    [
+     -55.0,
+     55.0
+    ],
+    [
+     -20.0,
+     20.0
+    ],
+    [
+     -0.0,
+     60.0
+    ]
+   ],
+   "seconds": 0.5
+  }
+ ],
+ "seconds": 43.3
+}

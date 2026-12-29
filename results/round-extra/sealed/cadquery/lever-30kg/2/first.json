@@ -1,0 +1,39 @@
+{
+ "number": 0,
+ "answer": "Thicknesses: 5 mm for the hub and arm, 3 mm for the end.  \n\n```python\n# hub: 36 mm outer diameter, 5 mm thick, centred on x = 0, y = 0, standing on z = 0\nhub = block(-18, 18, -2.5, 2.5, 0, 5)\n# arm: 5 mm thick, from x = 0 to x = 120, y from -5 to 5, standing on z = 0\narm = block(-5, 125, -2.5, 2.5, 0, 5)\n# end: 22 mm outer diameter, 3 mm thick, centred on x = 120, y = 0, standing on z = 0\nend = block(117.5, 122.5, -1.5, 1.5, 0, 3)\nresult = hub.union(arm).union(end)\n# shaft hole: diameter 16, along the z axis, centre at x = 0, y = 0\nresult = result.cut(rod_z(16, 0, 0, -1, 21))\n# end hole: diameter 8, along the z axis, centre at x = 120, y = 0\nresult = result.cut(rod_z(8, 120, 0, -1, 3))\n```\n\nThe finished part must be in a variable called result.",
+ "code": "# hub: 36 mm outer diameter, 5 mm thick, centred on x = 0, y = 0, standing on z = 0\nhub = block(-18, 18, -2.5, 2.5, 0, 5)\n# arm: 5 mm thick, from x = 0 to x = 120, y from -5 to 5, standing on z = 0\narm = block(-5, 125, -2.5, 2.5, 0, 5)\n# end: 22 mm outer diameter, 3 mm thick, centred on x = 120, y = 0, standing on z = 0\nend = block(117.5, 122.5, -1.5, 1.5, 0, 3)\nresult = hub.union(arm).union(end)\n# shaft hole: diameter 16, along the z axis, centre at x = 0, y = 0\nresult = result.cut(rod_z(16, 0, 0, -1, 21))\n# end hole: diameter 8, along the z axis, centre at x = 120, y = 0\nresult = result.cut(rod_z(8, 120, 0, -1, 3))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# hub: 36 mm outer diameter, 5 mm thick, centred on x = 0, y = 0, standing on z = 0\nhub = block(-18, 18, -2.5, 2.5, 0, 5)\n# arm: 5 mm thick, from x = 0 to x = 120, y from -5 to 5, standing on z = 0\narm = block(-5, 125, -2.5, 2.5, 0, 5)\n# end: 22 mm outer diameter, 3 mm thick, centred on x = 120, y = 0, standing on z = 0\nend = block(117.5, 122.5, -1.5, 1.5, 0, 3)\nresult = hub.union(arm).union(end)\n# shaft hole: diameter 16, along the z axis, centre at x = 0, y = 0\nresult = result.cut(rod_z(16, 0, 0, -1, 21))\n# end hole: diameter 8, along the z axis, centre at x = 120, y = 0\nresult = result.cut(rod_z(8, 120, 0, -1, 3))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 30.1
+}

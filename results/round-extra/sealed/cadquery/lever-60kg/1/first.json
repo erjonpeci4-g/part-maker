@@ -1,0 +1,121 @@
+{
+ "number": 0,
+ "answer": "The lever will have an arm width of 30 mm and a thickness of 10 mm.\n\n```python\n# round hub: 44 mm diameter, centered at x = 0, y = 0, standing on z = 0\nhub = rod_z(44, 0, 0, -22, 22)\n# round end: 28 mm diameter, centered at x = 160, y = 0, standing on z = 0\nend = rod_z(28, 160, 0, -14, 14)\n# straight arm: 30 mm width, 10 mm thickness, connecting hub to end, standing on z = 0\narm = block(-22, 190, -5, 5, 0, 10)\nresult = hub.union(end).union(arm)\n# shaft hole: 20 mm diameter, along z axis, centre at x = 0, y = 0\nresult = result.cut(rod_z(20, 0, 0, -1, 26))\n# end hole: 10 mm diameter, along z axis, centre at x = 160, y = 0\nresult = result.cut(rod_z(10, 160, 0, -1, 26))\n```\n\nThe finished part must be in a variable called result.",
+ "code": "# round hub: 44 mm diameter, centered at x = 0, y = 0, standing on z = 0\nhub = rod_z(44, 0, 0, -22, 22)\n# round end: 28 mm diameter, centered at x = 160, y = 0, standing on z = 0\nend = rod_z(28, 160, 0, -14, 14)\n# straight arm: 30 mm width, 10 mm thickness, connecting hub to end, standing on z = 0\narm = block(-22, 190, -5, 5, 0, 10)\nresult = hub.union(end).union(arm)\n# shaft hole: 20 mm diameter, along z axis, centre at x = 0, y = 0\nresult = result.cut(rod_z(20, 0, 0, -1, 26))\n# end hole: 10 mm diameter, along z axis, centre at x = 160, y = 0\nresult = result.cut(rod_z(10, 160, 0, -1, 26))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": false,
+    "problems": [
+     "along x the part covers -22.0 to 190.0, but it must cover -22 to 174",
+     "along z the part covers -22.0 to 22.0, but it must start at 0 and end at 30 at most"
+    ]
+   },
+   "holes": {
+    "ok": false,
+    "problems": [
+     "the shaft hole (diameter 20, along z, at x = 0, y = 0) is missing or blocked",
+     "the end hole (diameter 10, along z, at x = 160, y = 0) is missing or blocked"
+    ]
+   },
+   "shape": {
+    "ok": false,
+    "problems": [
+     "the far end must be round with diameter 28, but its outline is not that circle"
+    ]
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 718.7 g, but may weigh 570 g at most"
+    ]
+   }
+  },
+  "weight": 718.72,
+  "volume": 89839.6,
+  "box": [
+   [
+    -22.01,
+    190.0
+   ],
+   [
+    -22.01,
+    22.01
+   ],
+   [
+    -22.01,
+    22.01
+   ]
+  ],
+  "seconds": 0.5
+ },
+ "next": [
+  "# round hub: 44 mm diameter, centered at x = 0, y = 0, standing on z = 0\nhub = rod_z(44, 0, 0, -22, 22)\n# round end: 28 mm diameter, centered at x = 160, y = 0, standing on z = 0\nend = rod_z(28, 160, 0, -14, 14)\n# straight arm: 30 mm width, 10 mm thickness, connecting hub to end, standing on z = 0\narm = block(-22, 190, -5, 5, 0, 10)\nresult = hub.union(end).union(arm)\n# shaft hole: 20 mm diameter, along z axis, centre at x = 0, y = 0\nresult = result.cut(rod_z(20, 0, 0, -1, 26))\n# end hole: 10 mm diameter, along z axis, centre at x = 160, y = 0\nresult = result.cut(rod_z(10, 160, 0, -1, 26))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": false,
+     "problems": [
+      "along x the part covers -22.0 to 190.0, but it must cover -22 to 174",
+      "along z the part covers -22.0 to 22.0, but it must start at 0 and end at 30 at most"
+     ]
+    },
+    "holes": {
+     "ok": false,
+     "problems": [
+      "the shaft hole (diameter 20, along z, at x = 0, y = 0) is missing or blocked",
+      "the end hole (diameter 10, along z, at x = 160, y = 0) is missing or blocked"
+     ]
+    },
+    "shape": {
+     "ok": false,
+     "problems": [
+      "the far end must be round with diameter 28, but its outline is not that circle"
+     ]
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 718.7 g, but may weigh 570 g at most"
+     ]
+    }
+   },
+   "weight": 718.72,
+   "volume": 89839.6,
+   "box": [
+    [
+     -22.01,
+     190.0
+    ],
+    [
+     -22.01,
+     22.01
+    ],
+    [
+     -22.01,
+     22.01
+    ]
+   ],
+   "seconds": 0.5
+  }
+ ],
+ "seconds": 38.4
+}

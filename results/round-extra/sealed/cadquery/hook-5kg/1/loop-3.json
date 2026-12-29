@@ -1,0 +1,39 @@
+{
+ "number": 3,
+ "answer": "Change the wall and peg dimensions to ensure they are one connected body. The wall should be wider and the peg should be shorter.\n\n```python\n# wall plate: 10 mm thick, so x from -20 to 20\nwall = block(-20, 20, -15, 15, -30, -24)\n# peg: 10 mm diameter, so x from -5 to 55\npeg = rod_x(10, 0, 0, -5, 45)\nresult = wall.union(peg)\n# screw hole along x through the wall, cut from below to above\nresult = result.cut(rod_x(4, 0, -22, -1, 6))\n# screw hole along x through the wall, cut from below to above\nresult = result.cut(rod_x(4, 0, 22, -1, 6))\n```",
+ "code": "# wall plate: 10 mm thick, so x from -20 to 20\nwall = block(-20, 20, -15, 15, -30, -24)\n# peg: 10 mm diameter, so x from -5 to 55\npeg = rod_x(10, 0, 0, -5, 45)\nresult = wall.union(peg)\n# screw hole along x through the wall, cut from below to above\nresult = result.cut(rod_x(4, 0, -22, -1, 6))\n# screw hole along x through the wall, cut from below to above\nresult = result.cut(rod_x(4, 0, 22, -1, 6))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 2 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# wall plate: 10 mm thick, so x from -20 to 20\nwall = block(-20, 20, -15, 15, -30, -24)\n# peg: 10 mm diameter, so x from -5 to 55\npeg = rod_x(10, 0, 0, -5, 45)\nresult = wall.union(peg)\n# screw hole along x through the wall, cut from below to above\nresult = result.cut(rod_x(4, 0, -22, -1, 6))\n# screw hole along x through the wall, cut from below to above\nresult = result.cut(rod_x(4, 0, 22, -1, 6))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 2 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 23.9
+}

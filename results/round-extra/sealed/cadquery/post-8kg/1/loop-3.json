@@ -1,0 +1,111 @@
+{
+ "number": 3,
+ "answer": "Change the thicknesses to 3.14 mm for the foot and 12.25 mm for the post. The rest is correct.\n\n```python\n# foot: 3.14 mm thick, so z from 0 to 3.14\nfoot = block(-35, 35, -35, 35, 0, 3.14)\n# post: 12.25 mm diameter, so x from -6.125 to 6.125, y from -6.125 to 6.125, z from 0 to 100\npost = block(-6.125, 6.125, -6.125, 6.125, 0, 100)\nresult = foot.union(post)\n# screw holes, each straight through\nresult = result.cut(rod_z(5, -19, -19, -1, 31))\nresult = result.cut(rod_z(5, -19, 19, -1, 31))\nresult = result.cut(rod_z(5, 19, -19, -1, 31))\nresult = result.cut(rod_z(5, 19, 19, -1, 31))\n```",
+ "code": "# foot: 3.14 mm thick, so z from 0 to 3.14\nfoot = block(-35, 35, -35, 35, 0, 3.14)\n# post: 12.25 mm diameter, so x from -6.125 to 6.125, y from -6.125 to 6.125, z from 0 to 100\npost = block(-6.125, 6.125, -6.125, 6.125, 0, 100)\nresult = foot.union(post)\n# screw holes, each straight through\nresult = result.cut(rod_z(5, -19, -19, -1, 31))\nresult = result.cut(rod_z(5, -19, 19, -1, 31))\nresult = result.cut(rod_z(5, 19, -19, -1, 31))\nresult = result.cut(rod_z(5, 19, 19, -1, 31))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": false,
+    "problems": [
+     "the foot must be round with diameter 70, but its outline is not that circle",
+     "the post must be round, but it is not"
+    ]
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 80.1 g, but may weigh 73 g at most"
+    ]
+   }
+  },
+  "weight": 80.12,
+  "volume": 29674.4,
+  "box": [
+   [
+    -35.0,
+    35.0
+   ],
+   [
+    -35.0,
+    35.0
+   ],
+   [
+    -0.0,
+    100.0
+   ]
+  ],
+  "seconds": 0.6
+ },
+ "next": [
+  "# foot: 3.14 mm thick, so z from 0 to 3.14\nfoot = block(-35, 35, -35, 35, 0, 3.14)\n# post: 12.25 mm diameter, so x from -6.125 to 6.125, y from -6.125 to 6.125, z from 0 to 100\npost = block(-6.125, 6.125, -6.125, 6.125, 0, 100)\nresult = foot.union(post)\n# screw holes, each straight through\nresult = result.cut(rod_z(5, -19, -19, -1, 31))\nresult = result.cut(rod_z(5, -19, 19, -1, 31))\nresult = result.cut(rod_z(5, 19, -19, -1, 31))\nresult = result.cut(rod_z(5, 19, 19, -1, 31))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": false,
+     "problems": [
+      "the foot must be round with diameter 70, but its outline is not that circle",
+      "the post must be round, but it is not"
+     ]
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 80.1 g, but may weigh 73 g at most"
+     ]
+    }
+   },
+   "weight": 80.12,
+   "volume": 29674.4,
+   "box": [
+    [
+     -35.0,
+     35.0
+    ],
+    [
+     -35.0,
+     35.0
+    ],
+    [
+     -0.0,
+     100.0
+    ]
+   ],
+   "seconds": 0.6
+  }
+ ],
+ "seconds": 31.1
+}

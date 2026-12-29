@@ -39,7 +39,7 @@ The question I measured: **does that loop really help, and is it the simulation 
 | **Sealed, 20 new requests, CadQuery** | **0 of 40** | **4 of 40** |
 | Sealed, OpenSCAD | 0 of 40 | 0 of 40 |
 
-So the loop works where I tuned it and hardly carries over. Two runs of all 20 agree on every verdict, so this is not a bad day. The controls in CadQuery: starting over gave @@AGAIN@@, no simulation gave @@SHAPE@@. The loop is ahead, but with so few successes I cannot say it is more than luck.
+So the loop works where I tuned it and hardly carries over. Two runs of all 20 agree on every verdict, so this is not a bad day. The controls in CadQuery: starting over gave 2 of 40, no simulation gave 3 of 40, the full loop 4 of 40. So the simulation rescued one part. With so few successes I cannot say the order is more than luck.
 
 The model's weak spot is not strength, it is space. It starts a shelf at x = 61 when the wall ends at x = 60, and the part falls apart. I checked all 212 tries called "not one piece": 189 had a real gap and 23 touched only at an edge or a corner.
 

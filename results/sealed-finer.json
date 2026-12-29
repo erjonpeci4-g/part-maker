@@ -1,6 +1,6 @@
 {
- "passed_before": 7,
- "still_pass": 7,
+ "passed_before": 9,
+ "still_pass": 9,
  "by_way": [
   {
    "language": "cadquery",
@@ -18,7 +18,7 @@
    "language": "cadquery",
    "way": "shape",
    "still_passes": true,
-   "parts": 1
+   "parts": 3
   }
  ],
  "no_longer": []

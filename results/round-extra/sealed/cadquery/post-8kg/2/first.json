@@ -1,0 +1,111 @@
+{
+ "number": 0,
+ "answer": "To meet the strength and stiffness requirements, I choose a post diameter of 20 mm and a foot thickness of 10 mm. This ensures the post is strong enough to withstand the sideways push and the foot is thick enough to support the load without bending excessively.\n\n```python\n# Post: diameter 20 mm, height 100 mm\npost = block(-10, 10, -10, 10, 0, 100)\n\n# Foot: diameter 70 mm, thickness 10 mm, lying on z = 0\nfoot = block(-35, 35, -35, 35, 0, 10)\n\n# Combine post and foot\nresult = post.union(foot)\n\n# Screw holes: diameter 5 mm, along the z-axis\nresult = result.cut(rod_z(5, -19, -19, -1, 26))\nresult = result.cut(rod_z(5, -19, 19, -1, 26))\nresult = result.cut(rod_z(5, 19, -19, -1, 26))\nresult = result.cut(rod_z(5, 19, 19, -1, 26))\n```",
+ "code": "# Post: diameter 20 mm, height 100 mm\npost = block(-10, 10, -10, 10, 0, 100)\n\n# Foot: diameter 70 mm, thickness 10 mm, lying on z = 0\nfoot = block(-35, 35, -35, 35, 0, 10)\n\n# Combine post and foot\nresult = post.union(foot)\n\n# Screw holes: diameter 5 mm, along the z-axis\nresult = result.cut(rod_z(5, -19, -19, -1, 26))\nresult = result.cut(rod_z(5, -19, 19, -1, 26))\nresult = result.cut(rod_z(5, 19, -19, -1, 26))\nresult = result.cut(rod_z(5, 19, 19, -1, 26))\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": false,
+    "problems": [
+     "the foot must be round with diameter 70, but its outline is not that circle",
+     "the post must be round, but it is not"
+    ]
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 227.4 g, but may weigh 73 g at most"
+    ]
+   }
+  },
+  "weight": 227.38,
+  "volume": 84214.6,
+  "box": [
+   [
+    -35.0,
+    35.0
+   ],
+   [
+    -35.0,
+    35.0
+   ],
+   [
+    -0.0,
+    100.0
+   ]
+  ],
+  "seconds": 0.4
+ },
+ "next": [
+  "# Post: diameter 20 mm, height 100 mm\npost = block(-10, 10, -10, 10, 0, 100)\n\n# Foot: diameter 70 mm, thickness 10 mm, lying on z = 0\nfoot = block(-35, 35, -35, 35, 0, 10)\n\n# Combine post and foot\nresult = post.union(foot)\n\n# Screw holes: diameter 5 mm, along the z-axis\nresult = result.cut(rod_z(5, -19, -19, -1, 26))\nresult = result.cut(rod_z(5, -19, 19, -1, 26))\nresult = result.cut(rod_z(5, 19, -19, -1, 26))\nresult = result.cut(rod_z(5, 19, 19, -1, 26))\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": false,
+     "problems": [
+      "the foot must be round with diameter 70, but its outline is not that circle",
+      "the post must be round, but it is not"
+     ]
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 227.4 g, but may weigh 73 g at most"
+     ]
+    }
+   },
+   "weight": 227.38,
+   "volume": 84214.6,
+   "box": [
+    [
+     -35.0,
+     35.0
+    ],
+    [
+     -35.0,
+     35.0
+    ],
+    [
+     -0.0,
+     100.0
+    ]
+   ],
+   "seconds": 0.4
+  }
+ ],
+ "seconds": 31.5
+}

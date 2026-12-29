@@ -1,0 +1,39 @@
+{
+ "number": 2,
+ "answer": "**Base plate thickness: 8 mm**\n\n```python\n# Base plate: 8 mm thick, so z from 0 to 8\nbase_plate = block(-55, 55, -20, 20, 0, 8)\n\n# Upright cheek 1: 10 mm wide along x, so x from -5 to 5, from y = -20 to y = -10\ncheek1 = block(-5, 5, -20, -10, 0, 60)\n\n# Upright cheek 2: 10 mm wide along x, so x from -5 to 5, from y = 10 to y = 20\ncheek2 = block(-5, 5, 10, 20, 0, 60)\n\n# Screw holes: diameter 9, along the z axis, centre at x = -42, y = 0\nscrew_hole1 = rod_z(9, -42, 0, -1, 8)\n\n# Screw holes: diameter 9, along the z axis, centre at x = 42, y = 0\nscrew_hole2 = rod_z(9, 42, 0, -1, 8)\n\n# Pin hole: diameter 10, along the y axis, centre at x = 0, z = 45\npin_hole = rod_y(10, 0, 45, -55, 55)\n\nresult = base_plate.union(cheek1).union(cheek2).cut(screw_hole1).cut(screw_hole2).cut(pin_hole)\n```\n\n**Explanation of the design:**\n- The base plate is 8 mm thick, covering x from -55 to 55 and y from -20 to 20.\n- The upright cheeks are 10 mm wide along x, reaching up to z = 60 and covering y from -20 to -10 and 10 to 20.\n- Screw holes are placed at x = -42, y = 0 and x = 42, y = 0, each 9 mm in diameter.\n- A pin hole is placed at x = 0, y = 0, z = 45, 10 mm in diameter.\n- The pin hole is in the slot between the cheeks, from x = -55 to 55, y = -10 to 10, z = 16 to 60.",
+ "code": "# Base plate: 8 mm thick, so z from 0 to 8\nbase_plate = block(-55, 55, -20, 20, 0, 8)\n\n# Upright cheek 1: 10 mm wide along x, so x from -5 to 5, from y = -20 to y = -10\ncheek1 = block(-5, 5, -20, -10, 0, 60)\n\n# Upright cheek 2: 10 mm wide along x, so x from -5 to 5, from y = 10 to y = 20\ncheek2 = block(-5, 5, 10, 20, 0, 60)\n\n# Screw holes: diameter 9, along the z axis, centre at x = -42, y = 0\nscrew_hole1 = rod_z(9, -42, 0, -1, 8)\n\n# Screw holes: diameter 9, along the z axis, centre at x = 42, y = 0\nscrew_hole2 = rod_z(9, 42, 0, -1, 8)\n\n# Pin hole: diameter 10, along the y axis, centre at x = 0, z = 45\npin_hole = rod_y(10, 0, 45, -55, 55)\n\nresult = base_plate.union(cheek1).union(cheek2).cut(screw_hole1).cut(screw_hole2).cut(pin_hole)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": false,
+    "problems": [
+     "the part is in 3 separate pieces, it must be one connected body"
+    ]
+   }
+  }
+ },
+ "next": [
+  "# Base plate: 8 mm thick, so z from 0 to 8\nbase_plate = block(-55, 55, -20, 20, 0, 8)\n\n# Upright cheek 1: 10 mm wide along x, so x from -5 to 5, from y = -20 to y = -10\ncheek1 = block(-5, 5, -20, -10, 0, 60)\n\n# Upright cheek 2: 10 mm wide along x, so x from -5 to 5, from y = 10 to y = 20\ncheek2 = block(-5, 5, 10, 20, 0, 60)\n\n# Screw holes: diameter 9, along the z axis, centre at x = -42, y = 0\nscrew_hole1 = rod_z(9, -42, 0, -1, 8)\n\n# Screw holes: diameter 9, along the z axis, centre at x = 42, y = 0\nscrew_hole2 = rod_z(9, 42, 0, -1, 8)\n\n# Pin hole: diameter 10, along the y axis, centre at x = 0, z = 45\npin_hole = rod_y(10, 0, 45, -55, 55)\n\nresult = base_plate.union(cheek1).union(cheek2).cut(screw_hole1).cut(screw_hole2).cut(pin_hole)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": false,
+     "problems": [
+      "the part is in 3 separate pieces, it must be one connected body"
+     ]
+    }
+   }
+  }
+ ],
+ "seconds": 31.4
+}

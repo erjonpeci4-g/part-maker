@@ -57,7 +57,7 @@ The requests and known-good answers are my own work with help from Claude; no da
 ## How far the checks can be trusted
 - **Textbook.** Cantilever within 0.1%; plate with a hole within 0.4% on the finest of three meshes.
 - **Finer mesh** (`results/finer-mesh.json`). All 30 known-good parts solved again on a mesh 1.4 times finer. Bending changes 0.2% typically, 3.4% at most. Stress changes 1.4% typically, but 23% and 14% for two parts where the highest stress sits next to a screw. One of 30 verdicts changes. So a part close to the limit can go either way, and the winners of the sealed test are checked again on the finer mesh.
-- **Grader** (`results/grader-test.json`). 60 of 60 good parts pass, 382 of 382 wrong parts fail, 380 for the reason I expected. The other two were "too thin" parts so thin that they fell apart, so they failed as "not one piece".
+- **Grader** (`results/grader-test.json`). 60 of 60 good parts pass, 382 of 382 wrong parts fail, 380 for the reason I expected. The other two were "too thin" parts so thin that they fell apart, so they failed as "not one piece". (Later one case was added, "square instead of round": now 391 of 391 and 389.)
 
 ## Prompt versions (tuned on the 10 practice requests only)
 - **v0** Plain CadQuery or OpenSCAD. Both first tries failed on shape or on a made-up command. Dropped.
@@ -97,9 +97,9 @@ What was decided before looking at corrected scores:
 | CadQuery | 0 of 40 | **4 of 40** (95% range 0 to 9) | 6 of 40 |
 | OpenSCAD | 0 of 40 | 0 of 40 | 2 of 40 |
 
-- Controls, CadQuery: start over @@AGAIN@@, no simulation @@SHAPE@@. The ranges of the differences are wide, so none of this is proven.
-- Corrected grader inside the loop, the nine round requests again (extra, CadQuery): @@ROUND@@.
-- Right parts: both `fork-200kg`, one `fork-60kg`, one `step-60kg`. All of them, and the three from the controls, still pass on a mesh 1.4 times finer (`results/sealed-finer.json`).
+- Controls, CadQuery: start over 2 of 40, no simulation 3 of 40. Loop minus start over: +5 points (95% range -7.5 to +20). Loop minus no simulation: +2.5 points (0 to 7.5). None of this is proven. Three of the four right parts only had to hear that they were too heavy; the stress findings rescued one, `step-60kg`.
+- Corrected grader inside the loop, the nine round requests again (extra, CadQuery): 0 of 18 (`results/round-extra`). Naming the fault did not help: ten of the 18 still ended with a wrong shape or size.
+- Right parts: both `fork-200kg`, one `fork-60kg`, one `step-60kg`. All of them, and the five from the controls, still pass on a mesh 1.4 times finer (`results/sealed-finer.json`).
 - Repeat (`results/repeat.json`): 20 requests run a second time, 20 of 20 the same end verdict, 16 of 20 the same first program.
 - "Not one piece" is the most common end. All 212 such tries were checked: 189 have a real gap (the smallest 0.8 mm), 23 touch only at an edge or a corner. The checker is right.
 - Sentences into forms: 24 of 24 kinds and 23 of 24 fully right on the ones used for tuning, 12 of 12 and 11 of 12 on new ones. The miss: "holes 90 mm apart" was read as a hole of 90 mm. Left as it is.

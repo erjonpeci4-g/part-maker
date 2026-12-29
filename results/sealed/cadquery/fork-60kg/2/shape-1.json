@@ -1,0 +1,153 @@
+{
+ "number": 1,
+ "answer": "Reduce the thicknesses to 5.5 mm for the base plate and 10 mm for the cheeks.\n\n```python\n# base plate: 5.5 mm thick, so z from 0 to 5.5\nbase_plate = block(-45, 45, -17, 17, 0, 5.5)\n# two upright cheeks: 20 mm wide, so x from -10 to 10\ncheek_left = block(-10, 10, -17, -8, 0, 50)\ncheek_right = block(-10, 10, 8, 17, 0, 50)\nresult = base_plate.union(cheek_left).union(cheek_right)\n# screw holes along z through the base plate, cut from below to above\nresult = result.cut(rod_z(7, -34, 0, -1, 6))\nresult = result.cut(rod_z(7, 34, 0, -1, 6))\n# pin hole along y through the cheeks, cut through the whole part\nresult = result.cut(rod_y(8, 0, 38, -46, 46))\n# empty slot between the cheeks\nempty_slot = block(-45, 45, -8, 8, 14, 50)\nresult = result.cut(empty_slot)\n```",
+ "code": "# base plate: 5.5 mm thick, so z from 0 to 5.5\nbase_plate = block(-45, 45, -17, 17, 0, 5.5)\n# two upright cheeks: 20 mm wide, so x from -10 to 10\ncheek_left = block(-10, 10, -17, -8, 0, 50)\ncheek_right = block(-10, 10, 8, 17, 0, 50)\nresult = base_plate.union(cheek_left).union(cheek_right)\n# screw holes along z through the base plate, cut from below to above\nresult = result.cut(rod_z(7, -34, 0, -1, 6))\nresult = result.cut(rod_z(7, 34, 0, -1, 6))\n# pin hole along y through the cheeks, cut through the whole part\nresult = result.cut(rod_y(8, 0, 38, -46, 46))\n# empty slot between the cheeks\nempty_slot = block(-45, 45, -8, 8, 14, 50)\nresult = result.cut(empty_slot)\n",
+ "report": {
+  "passed": false,
+  "checks": {
+   "runs": {
+    "ok": true,
+    "problems": []
+   },
+   "solid": {
+    "ok": true,
+    "problems": []
+   },
+   "size": {
+    "ok": true,
+    "problems": []
+   },
+   "holes": {
+    "ok": true,
+    "problems": []
+   },
+   "shape": {
+    "ok": true,
+    "problems": []
+   },
+   "weight": {
+    "ok": false,
+    "problems": [
+     "it weighs 85.1 g, but may weigh 69 g at most"
+    ]
+   },
+   "strength": {
+    "ok": true,
+    "problems": []
+   },
+   "stiffness": {
+    "ok": true,
+    "problems": []
+   }
+  },
+  "weight": 85.11,
+  "volume": 31521.9,
+  "box": [
+   [
+    -45.0,
+    45.0
+   ],
+   [
+    -17.0,
+    17.0
+   ],
+   [
+    -0.0,
+    50.0
+   ]
+  ],
+  "sim": {
+   "stress": 25.0880362367046,
+   "at": [
+    -25.7,
+    1.4,
+    0.0
+   ],
+   "raw_peak": 35.809745324797866,
+   "bend": 0.023401477202315432,
+   "nodes": 10369,
+   "elements": 5401,
+   "size": 4.8550146873406055,
+   "force_error": 2.2737367544323206e-13,
+   "allowed": 96.0,
+   "factor": 9.566312713183677
+  },
+  "seconds": 7.0
+ },
+ "next": [
+  "# base plate: 5.5 mm thick, so z from 0 to 5.5\nbase_plate = block(-45, 45, -17, 17, 0, 5.5)\n# two upright cheeks: 20 mm wide, so x from -10 to 10\ncheek_left = block(-10, 10, -17, -8, 0, 50)\ncheek_right = block(-10, 10, 8, 17, 0, 50)\nresult = base_plate.union(cheek_left).union(cheek_right)\n# screw holes along z through the base plate, cut from below to above\nresult = result.cut(rod_z(7, -34, 0, -1, 6))\nresult = result.cut(rod_z(7, 34, 0, -1, 6))\n# pin hole along y through the cheeks, cut through the whole part\nresult = result.cut(rod_y(8, 0, 38, -46, 46))\n# empty slot between the cheeks\nempty_slot = block(-45, 45, -8, 8, 14, 50)\nresult = result.cut(empty_slot)\n",
+  {
+   "passed": false,
+   "checks": {
+    "runs": {
+     "ok": true,
+     "problems": []
+    },
+    "solid": {
+     "ok": true,
+     "problems": []
+    },
+    "size": {
+     "ok": true,
+     "problems": []
+    },
+    "holes": {
+     "ok": true,
+     "problems": []
+    },
+    "shape": {
+     "ok": true,
+     "problems": []
+    },
+    "weight": {
+     "ok": false,
+     "problems": [
+      "it weighs 85.1 g, but may weigh 69 g at most"
+     ]
+    },
+    "strength": {
+     "ok": true,
+     "problems": []
+    },
+    "stiffness": {
+     "ok": true,
+     "problems": []
+    }
+   },
+   "weight": 85.11,
+   "volume": 31521.9,
+   "box": [
+    [
+     -45.0,
+     45.0
+    ],
+    [
+     -17.0,
+     17.0
+    ],
+    [
+     -0.0,
+     50.0
+    ]
+   ],
+   "sim": {
+    "stress": 25.0880362367046,
+    "at": [
+     -25.7,
+     1.4,
+     0.0
+    ],
+    "raw_peak": 35.809745324797866,
+    "bend": 0.023401477202315432,
+    "nodes": 10369,
+    "elements": 5401,
+    "size": 4.8550146873406055,
+    "force_error": 2.2737367544323206e-13,
+    "allowed": 96.0,
+    "factor": 9.566312713183677
+   },
+   "seconds": 7.0
+  }
+ ],
+ "seconds": 49.8
+}

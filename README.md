@@ -14,10 +14,10 @@ Describe a simple mechanical part in a sentence. A small AI model on your own la
 | OpenSCAD | 0 of 40 | 0 of 40 |
 
 - **The loop helps a little, the model is too small.** On the ten practice requests used for tuning it went from 4 of 40 to 22 of 40, both languages together. That did not carry over to new kinds of part.
-- **Is it the feedback, or just more tries?** In CadQuery, starting over four times without feedback gave @@AGAIN@@, and a checker without the simulation gave @@SHAPE@@. The gaps are too small to prove anything.
+- **Is it the feedback, or just more tries?** In CadQuery, starting over four times without feedback gave 2 of 40, and a checker without the simulation gave 3 of 40. Three of the four right parts only had to hear that they were too heavy; the stress findings rescued one, `step-60kg`. The gaps are too small to prove anything.
 - **What goes wrong.** Most often the part falls into separate pieces, with a gap that can be as small as 1 mm. Then wrong shapes, sizes and holes. Few parts get far enough to be too weak.
 - **The grader had a fault, and the scores above are corrected.** It never checked that round pieces are round, so it passed square feet. I found that by looking at a passing part after the test. The first scores were 6 and 2 of 40. The saved parts were measured again; nothing was rerun. [PLAN.md](PLAN.md) has the story.
-- With the corrected grader inside the loop, the nine round requests ran again as an extra, in CadQuery: @@ROUND@@.
+- With the corrected grader inside the loop, the nine round requests ran again as an extra, in CadQuery: 0 of 18. Being told "this must be round" did not rescue any of them.
 - A second run of 20 requests ended with the same verdict 20 times out of 20.
 
 ## How far to trust the checks
@@ -27,7 +27,7 @@ Describe a simple mechanical part in a sentence. A small AI model on your own la
 | Beam and plate with a hole, against the textbook | within 0.1% and 0.4% |
 | Known-good parts that pass | 60 of 60 |
 | Parts wrong on purpose that are caught | 391 of 391 |
-| Passing parts that still pass on a finer mesh | 7 of 7 |
+| Passing parts that still pass on a finer mesh | 9 of 9 |
 | Known-good parts whose verdict changes on a finer mesh | 1 of 30 |
 
 ## Run it

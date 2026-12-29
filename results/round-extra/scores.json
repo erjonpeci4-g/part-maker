@@ -1,0 +1,104 @@
+{
+ "cadquery": {
+  "first": {
+   "met": 0,
+   "of": 18,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "requests_ever": 0
+  },
+  "loop": {
+   "met": 0,
+   "of": 18,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "requests_ever": 0
+  },
+  "loop minus first": {
+   "points": 0.0,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "after each try": {
+   "loop": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "failed checks": {
+   "first: weight": 10,
+   "first: shape": 10,
+   "end: shape": 9,
+   "end: size": 7,
+   "first: holes": 6,
+   "first: size": 5,
+   "end: holes": 4,
+   "first: runs": 4,
+   "end: solid": 4,
+   "end: weight": 4,
+   "first: solid": 3,
+   "end: runs": 3
+  },
+  "shape right on the first try": 0.0,
+  "per request": {
+   "hook-15kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "hook-5kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "hook-printed": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "lever-30kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "lever-12kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "lever-60kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "post-20kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "post-8kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   },
+   "post-45kg": {
+    "first": 0,
+    "loop": 0,
+    "again": 0,
+    "of": 2
+   }
+  }
+ }
+}
