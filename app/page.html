@@ -16,7 +16,7 @@ button{cursor:pointer;touch-action:manipulation;background:none;border:0;padding
 :focus-visible{outline:2px solid #fff;outline-offset:4px}
 #stage{position:absolute;inset:0;touch-action:none}
 #stage canvas{display:block}
-header,footer,#verdict{position:relative;pointer-events:none}
+header,footer{position:relative;z-index:1;pointer-events:none}
 header>*,footer>*{pointer-events:auto}
 #name{display:flex;justify-content:space-between;align-items:baseline;gap:20px;font-size:17px}
 h1{font-size:22px;font-weight:700}
@@ -48,8 +48,8 @@ footer{margin-top:auto;padding-bottom:16px}
 #verdict{max-width:680px}
 #verdict strong{display:block;font-size:clamp(38px,4.3vw,70px);line-height:1;font-weight:800;letter-spacing:-.015em}
 #verdict p{margin-top:10px;font-size:19px;text-wrap:pretty}
-#tools{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}
-#tools .acts{display:flex;gap:24px;flex-wrap:wrap;justify-content:flex-end}
+#tools{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}
+#tools .acts{display:flex;gap:24px;justify-content:flex-end;white-space:nowrap}
 #scale{display:grid;grid-template-columns:repeat(3,auto);font-size:16px;margin-top:4px}
 #scale i{grid-column:1/-1;height:9px;width:300px;background:linear-gradient(90deg,var(--metal) 0 13%,#ffd02e 78%,#ff8f1f 87%,var(--red) 87.1%)}
 #scale span:nth-of-type(1){text-align:left}#scale span:nth-of-type(2){text-align:center}
@@ -77,6 +77,8 @@ dialog h2{font-size:34px;font-weight:800}
 #list b{font-weight:700;font-size:23px}#list span{font-weight:600}#list small{grid-column:1/-1;font-size:17px;color:var(--soft)}
 pre{font:15px/1.55 Consolas,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-width:1100px}
 [hidden]{display:none!important}
+@media (min-width:821px) and (max-width:1100px){#tools .acts{display:grid;grid-template-columns:auto auto;gap:0 24px}}
+@media (min-width:821px) and (max-height:800px){body{padding-top:14px}textarea{font-size:26px}#tries{margin-top:14px}footer{padding-bottom:10px}#verdict strong{font-size:46px}}
 @media (max-width:820px){
  body{height:auto;overflow:auto;padding:14px 18px 0}
  #name{flex-wrap:wrap;gap:0 16px}#name p{order:3;flex:1 0 100%;font-size:16px}
@@ -85,7 +87,7 @@ pre{font:15px/1.55 Consolas,Menlo,monospace;white-space:pre-wrap;overflow-wrap:a
  #stage{position:relative;inset:auto;height:50dvh;min-height:340px;margin:0 -18px;touch-action:pan-y}
  #says{flex-direction:column;align-items:flex-start;gap:14px}
  #verdict strong{font-size:42px}#verdict p{font-size:17px}
- #tools{align-items:flex-start;text-align:left}#tools .acts{justify-content:flex-start;gap:4px 20px}
+ #tools{align-items:flex-start;text-align:left}#tools .acts{justify-content:flex-start;gap:4px 20px;flex-wrap:wrap}
  #tries li{width:25%}#tries b{font-size:16px}#tries::before{left:-18px;right:-18px}
  dialog{padding:18px}
 }
@@ -254,8 +256,8 @@ function around(p, about) { // the wall or floor, the screws, and the load
 const phone = () => innerWidth <= 820
 function room() { // the free strip between the sentence and the verdict, where the part is centred
   const h = $('#stage').clientHeight; if (phone()) return [0, h]
-  const a = document.querySelector('body>header').getBoundingClientRect().bottom, b = $('#tries').getBoundingClientRect().top
-  return [Math.min(a, h * .4), Math.max(b - 60, h * .6)]
+  const a = document.querySelector('body>header').getBoundingClientRect().bottom, b = $('#tries').getBoundingClientRect().top - 60
+  return [Math.min(a, h * .4), Math.max(b, h * .6)]
 }
 function frame(p, about) {
   const r = p.size * .5, mid = p.box.getCenter(new T.Vector3()), back = about?.force[2] > 0 ? .5 : .62

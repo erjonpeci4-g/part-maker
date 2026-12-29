@@ -21,7 +21,7 @@ for language in ('cadquery', 'openscad'):
                     break
             runs.append(dict(request=name, title=spec['title'], kg=spec['kg'], material=MATERIALS[spec['material']]['name'], language=language, run=int(seed),
                              right=tries[-1]['right'], tries=tries))
-out = dict(what='Real results of the sealed test, corrected for roundness, misses included. stress_share: highest stress as a share of what is allowed (above 1 is too weak).',
+out = dict(what='Real results of the sealed test, measured again with the later shape checks, misses included. stress_share: highest stress as a share of what is allowed (above 1 is too weak).',
            right_first_try=sum(r['tries'][0]['right'] for r in runs), right_with_loop=sum(r['right'] for r in runs), runs_in_total=len(runs), runs=runs)
 (HERE / 'handoff/demo.json').write_text(json.dumps(out, indent=1), 'utf8')
 print({k: v for k, v in out.items() if k != 'runs'})

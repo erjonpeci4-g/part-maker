@@ -63,9 +63,9 @@
   },
   "failed checks": {
    "end: solid": 16,
+   "end: shape": 14,
    "first: solid": 14,
    "first: weight": 14,
-   "end: shape": 13,
    "first: shape": 13,
    "end: size": 9,
    "first: size": 8,
@@ -217,14 +217,6 @@
    "high": 0.0,
    "requests_ever": 0
   },
-  "shape": {
-   "met": 0,
-   "of": 1,
-   "share": 0.0,
-   "low": 0.0,
-   "high": 0.0,
-   "requests_ever": 0
-  },
   "loop minus first": {
    "points": 0.0,
    "low": 0.0,
@@ -239,9 +231,9 @@
    ]
   },
   "failed checks": {
+   "end: shape": 20,
+   "first: shape": 19,
    "first: solid": 19,
-   "end: shape": 19,
-   "first: shape": 18,
    "end: solid": 16,
    "first: size": 14,
    "end: size": 14,
@@ -253,7 +245,7 @@
    "first: strength": 1,
    "end: strength": 1
   },
-  "shape right on the first try": 0.025,
+  "shape right on the first try": 0.0,
   "per request": {
    "hook-15kg": {
     "first": 0,

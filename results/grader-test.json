@@ -1,9 +1,9 @@
 {
  "good_parts": 60,
  "good_passed": 60,
- "wrong_parts": 391,
- "wrong_caught": 391,
- "caught_for_the_right_reason": 389,
+ "wrong_parts": 481,
+ "wrong_caught": 481,
+ "caught_for_the_right_reason": 479,
  "kinds": {
   "good, CadQuery": [
    30,
@@ -28,6 +28,34 @@
   "a floating piece": [
    30,
    30
+  ],
+  "arm hollowed out from below": [
+   3,
+   3
+  ],
+  "a second plate nobody asked for": [
+   3,
+   3
+  ],
+  "an empty outline": [
+   30,
+   30
+  ],
+  "a pocket in the plate": [
+   7,
+   7
+  ],
+  "half as wide in one place": [
+   7,
+   7
+  ],
+  "square instead of round": [
+   9,
+   9
+  ],
+  "* hollow peg": [
+   3,
+   3
   ],
   "a solid block": [
    30,
@@ -61,13 +89,93 @@
    30,
    30
   ],
-  "an empty outline": [
-   30,
-   30
+  "* square peg, round only at the tip": [
+   3,
+   3
   ],
-  "square instead of round": [
-   9,
-   9
+  "peg 4 mm off centre": [
+   3,
+   3
+  ],
+  "* two thin tabs instead of one": [
+   3,
+   3
+  ],
+  "a groove in the arm": [
+   3,
+   3
+  ],
+  "arm half as wide in one place": [
+   3,
+   3
+  ],
+  "far end thinner than the hub": [
+   3,
+   3
+  ],
+  "* hollow post": [
+   3,
+   3
+  ],
+  "* square post, round only at the top": [
+   3,
+   3
+  ],
+  "post 4 mm off centre": [
+   3,
+   3
+  ],
+  "one foot half as wide": [
+   3,
+   3
+  ],
+  "* wall 15 mm from where it was asked": [
+   3,
+   3
+  ],
+  "* only one cheek": [
+   2,
+   2
+  ],
+  "arm half as wide in the middle": [
+   3,
+   3
+  ],
+  "a hollow inside": [
+   7,
+   7
+  ],
+  "* tab 5 mm off centre": [
+   3,
+   3
+  ],
+  "base plate thinner on one side": [
+   3,
+   3
+  ],
+  "a window in one wall": [
+   3,
+   3
+  ],
+  "a hollow top": [
+   3,
+   3
+  ],
+  "* wall 6 mm from where it was asked": [
+   3,
+   3
+  ],
+  "a window in the wall": [
+   3,
+   3
+  ],
+  "* cheeks stop 3 mm short of the outside": [
+   2,
+   2
+  ],
+  "cheeks 5 mm off centre": [
+   2,
+   2
   ]
  },
  "not_right": [

@@ -1,7 +1,7 @@
 """The kinds of part this project knows. Each one turns a few numbers into a full, measurable request.
 
 A request says what is fixed (outer sizes, holes, where it is held, where the load goes, weight limit) and leaves
-the rest to the designer (thicknesses, ribs). Millimetres, Z is up. `ref` holds the free sizes of a known-good answer,
+the rest to the designer (thicknesses and widths). Millimetres, Z is up. `ref` holds the free sizes of a known-good answer,
 written both ways: `cadquery(spec)` and `openscad(spec)`.
 """
 from maker.materials import G, MATERIALS

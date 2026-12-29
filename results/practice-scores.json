@@ -53,8 +53,8 @@
   },
   "failed checks": {
    "first: weight": 11,
+   "first: shape": 6,
    "first: size": 5,
-   "first: shape": 5,
    "first: holes": 5,
    "end: size": 4,
    "end: shape": 4,
@@ -65,7 +65,7 @@
    "first: strength": 1,
    "first: runs": 1
   },
-  "shape right on the first try": 0.55,
+  "shape right on the first try": 0.5,
   "per request": {
    "bracket-20kg": {
     "first": 0,

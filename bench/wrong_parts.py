@@ -26,6 +26,53 @@ def square(s):
     return program('cq', solids, more + cuts)
 
 
+def own(s):
+    """Wrong in a way that belongs to this kind of part. The outer size and the holes are right, one sentence is not.
+    The ones marked * came from an outside check that got them past an earlier grader."""
+    p, r, f, (X, Y, Z) = s['params'], s['ref'], s['family'], (s['size'][a] for a in 'xyz')
+    B, R, solids = lambda *a: box('cq', *a), lambda *a: rod('cq', *a), getattr(families, s['family'] + '_ref')('cq', s, s['ref'])[0]
+    if f == 'wall_bracket':
+        L, H, t = X[1], Z[1], r['arm']
+        return {'arm hollowed out from below': (solids, [B(.3 * L, .8 * L, .6 * Y[0], .6 * Y[1], H - t - 1, H - .4 * t)]),
+                'arm half as wide in the middle': (solids, [B(.35 * L, .65 * L, Y[0] - 1, 0, 0, H + 1)]),
+                'a second plate nobody asked for': (solids + [B(.5 * L, .5 * L + 3, *Y, .3 * H, H)], [])}
+    if f in ('strap', 'bar', 'ceiling_plate'):
+        t, (a, b) = r['t'], (.25 * X[0] + .75 * X[1] - 12, .25 * X[0] + .75 * X[1])
+        return {'a pocket in the plate': (solids, [B(a, b, .7 * Y[0], .7 * Y[1], .5 * t, t + 1)]), 'a hollow inside': (solids, [B(a, b, .7 * Y[0], .7 * Y[1], .25 * t, .75 * t)]),
+                'half as wide in one place': (solids, [B(a, b, Y[0] - 1, 0, -1, t + 1)])}
+    if f == 'peg_hook':
+        L, d = p['reach'], r['peg']
+        return {'* square peg, round only at the tip': ([solids[0], B(0, L - 20, -d / 2, d / 2, -d / 2, d / 2), solids[1]], []),
+                '* hollow peg': (solids, [R('x', d * .6, (0, 0), r['plate'], L + 1)]), 'peg 4 mm off centre': ([solids[0], R('x', d, (4, 0), 0, L)], [])}
+    if f == 'lifting_eye':
+        w, t, H = r['wide'] / 2, r['tab'], p['height']
+        return {'* tab 5 mm off centre': ([solids[0], B(-w, w, 5 - t / 2, 5 + t / 2, 0, H)], []),
+                '* two thin tabs instead of one': ([solids[0], B(-w, w, -t / 2 - 4, -4, 0, H), B(-w, w, 4, t / 2 + 4, 0, H)], []),
+                'base plate thinner on one side': (solids, [B(w + 1, X[1] + 1, Y[0] - 1, Y[1] + 1, r['plate'] * .5, r['plate'] + 1)])}
+    if f == 'lever':
+        C, t = p['distance'], r['t']
+        return {'a groove in the arm': (solids, [B(.45 * C, .6 * C, -.35 * r['arm'], .35 * r['arm'], .4 * t, t + 1)]),
+                'far end thinner than the hub': (solids, [B(C - p['end'] / 2 - 1, X[1] + 1, *(2 * v for v in Y), .6 * t, t + 1)]),
+                'arm half as wide in one place': (solids, [B(.45 * C, .6 * C, 0, Y[1] + 1, -1, t + 1)])}
+    if f == 'post':
+        d, H = r['post'], p['height']
+        return {'* square post, round only at the top': ([solids[0], B(-d / 2, d / 2, -d / 2, d / 2, 0, H - 20), solids[1]], []),
+                '* hollow post': (solids, [R('z', d * .6, (0, 0), r['foot'], H + 1)]), 'post 4 mm off centre': ([solids[0], R('z', d, (4, 0), 0, H)], [])}
+    if f == 'pipe_bridge':
+        g, H = p['gap'] / 2, p['height']
+        return {'a window in one wall': (solids, [B(g - 1, g + r['wall'] + 1, .5 * Y[0], .5 * Y[1], .3 * H, .6 * H)]),
+                'one foot half as wide': (solids, [B(g + r['wall'], X[1] + 1, .3 * Y[1], Y[1] + 1, -1, r['foot'] + 1)]), 'a hollow top': (solids, [B(-.6 * g, .6 * g, .6 * Y[0], .6 * Y[1], H - .75 * r['top'], H - .25 * r['top'])])}
+    if f == 'step_bracket':
+        F, L, H = p['foot'], p['length'], p['height']
+        wall = lambda off: ([solids[0], B(F - off - r['wall'], F - off, *Y, 0, H), B(F - off - r['wall'], L, *Y, H - r['shelf'], H)], [])
+        return {'* wall 6 mm from where it was asked': wall(6), '* wall 15 mm from where it was asked': wall(15),
+                'a window in the wall': (solids, [B(F - r['wall'] - 1, F + 1, .5 * Y[0], .5 * Y[1], .3 * H, .7 * H)])}
+    if f == 'fork':
+        W, g, H, w = p['width'] / 2, p['gap'] / 2, p['height'], r['wide'] / 2
+        return {'* cheeks stop 3 mm short of the outside': ([solids[0], B(-w, w, 3 - W, -g, 0, H), B(-w, w, g, W - 3, 0, H)], []), '* only one cheek': (solids[:2], []),
+                'cheeks 5 mm off centre': ([solids[0], B(5 - w, 5 + w, -W, -g, 0, H), B(5 - w, 5 + w, g, W, 0, H)], [])}
+
+
 def cases(s):
     """name: (language, program, checks of which at least one must catch it; None means it must pass)"""
     good, ref, size = reference(s, 'cq'), s['ref'], s['size']
@@ -52,6 +99,8 @@ def cases(s):
     out['cut in two halves'] = ('openscad', 'difference() {\n' + reference(s, 'scad') + f'translate([{(x[0] + x[1]) / 2 + 6}, -500, -500]) cube([0.6, 1000, 1000]);\n}}\n', ['solid'])
     if round_places(s):
         out['square instead of round'] = ('cadquery', square(s), ['shape'])
+    for name, (solids, cuts) in own(s).items():
+        out[name] = ('cadquery', program('cq', solids, cuts + hole_rods('cq', s)), ['shape'])
     top = z[1] if 'z' not in s['free'] else max(2.0, ref.get('t', 5))
     out['a solid block'] = ('cadquery', program('cq', [box('cq', *x, *y, z[0], z[1])], hole_rods('cq', s)), ['weight', 'shape'])
     out['an empty outline'] = ('cadquery', 'import cadquery as cq\nresult = cq.Workplane("XY")\n', ['runs', 'solid'])

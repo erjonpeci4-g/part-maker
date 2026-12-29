@@ -6,8 +6,10 @@ import numpy as np
 import pytest
 
 from bench.textbook import cantilever, plate
-from bench.wrong_parts import cases, run
-from maker.families import make
+from bench.wrong_parts import cases, own, run
+from maker import geometry
+from maker.build import main
+from maker.families import hole_rods, program, reference
 from bench.run import requests
 
 
@@ -31,9 +33,25 @@ def test_grader(name):
         assert (r['passed'] if must is None else any(k in failed for k in [*must, *(['solid'] if case == 'too thin' else [])])), (case, failed)
 
 
+@pytest.mark.parametrize('name', list(requests()))
+def test_every_sentence_is_measured(name):
+    """The good part has the right shape, and each part that breaks one sentence of its request has not. Without the simulation."""
+    spec = requests()[name]
+
+    def shape(code):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / 'code.py').write_text(code)
+            main(Path(d))
+            solids = geometry.load(Path(d))
+            assert len(solids) == 1
+            return geometry.check_shape(geometry.Mesh(solids[0]), spec)
+    assert shape(reference(spec, 'cq')) == []
+    for case, (solids, cuts) in own(spec).items():
+        assert shape(program('cq', solids, cuts + hole_rods('cq', spec))), case
+
+
 def test_a_post_bends_like_the_formula_says():
     """An independent check of the whole chain: a round post, sideways force, stress = 32 M / (pi d^3)."""
-    from maker.families import reference
     spec = requests()['post-20kg']
     r = run('cadquery', reference(spec, 'cq'), spec)['sim']
     d, foot = spec['ref']['post'], spec['ref']['foot']

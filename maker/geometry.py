@@ -12,6 +12,7 @@ from OCP.TopAbs import TopAbs_SHELL
 from OCP.TopExp import TopExp_Explorer
 from OCP.TopoDS import TopoDS
 
+from maker.pieces import check_pieces
 from maker.roundness import check_round
 
 
@@ -78,6 +79,15 @@ class Mesh:
             z = z[np.append(True, np.diff(z) > 1e-6)] if len(z) else z
             out.append(z[:len(z) // 2 * 2].reshape(-1, 2))
         return out
+
+
+class Edges:
+    """The outer box of a mesh, with the names CadQuery uses."""
+
+    def __init__(self, mesh):
+        for a, lo, hi in zip('xyz', mesh.v.min(0), mesh.v.max(0)):
+            setattr(self, a + 'min', lo)
+            setattr(self, a + 'max', hi)
 
 
 def ring(at, r, n=24):
@@ -148,4 +158,7 @@ def check_shape(mesh, spec):
             hits += any(b > lo + .5 and a < hi - .5 for a, b in x)
         if hits > .02 * len(points):
             problems.append(f'the {c["what"]} must stay empty, but {100 * hits / len(points):.0f}% of it is filled')
-    return problems + check_round(mesh, spec)
+    problems += check_round(mesh, spec)
+    if not problems and not check_size(Edges(mesh), spec):  # compare the whole volume, once the outside is right
+        problems = check_pieces(mesh, spec)
+    return problems

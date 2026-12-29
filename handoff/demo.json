@@ -1,5 +1,5 @@
 {
- "what": "Real results of the sealed test, corrected for roundness, misses included. stress_share: highest stress as a share of what is allowed (above 1 is too weak).",
+ "what": "Real results of the sealed test, measured again with the later shape checks, misses included. stress_share: highest stress as a share of what is allowed (above 1 is too weak).",
  "right_first_try": 0,
  "right_with_loop": 4,
  "runs_in_total": 80,
@@ -329,7 +329,8 @@
     {
      "right": false,
      "failed": [
-      "holes"
+      "holes",
+      "shape"
      ],
      "grams": 603.84,
      "stress_share": null,
@@ -367,7 +368,8 @@
     {
      "right": false,
      "failed": [
-      "holes"
+      "holes",
+      "shape"
      ],
      "grams": 593.0,
      "stress_share": null,
@@ -385,7 +387,8 @@
     {
      "right": false,
      "failed": [
-      "holes"
+      "holes",
+      "shape"
      ],
      "grams": 593.0,
      "stress_share": null,
@@ -2276,6 +2279,7 @@
     {
      "right": false,
      "failed": [
+      "shape",
       "strength"
      ],
      "grams": 623.86,
@@ -2285,6 +2289,7 @@
     {
      "right": false,
      "failed": [
+      "shape",
       "weight",
       "strength"
      ],
@@ -2295,6 +2300,7 @@
     {
      "right": false,
      "failed": [
+      "shape",
       "weight",
       "strength"
      ],
@@ -2305,6 +2311,7 @@
     {
      "right": false,
      "failed": [
+      "shape",
       "strength"
      ],
      "grams": 797.94,

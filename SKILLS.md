@@ -7,8 +7,9 @@
 | Meshing with Gmsh | `maker/simulate.py` | A mesh 1.4 times finer changes the stress by 1.4% typically, 23% at worst |
 | Finite element analysis with CalculiX | `maker/simulate.py`, `bench/textbook.py` | Within 0.1% (beam) and 0.4% (plate with a hole) of the textbook |
 | Writing tasks with measurable requirements and known-good answers | `data/requests.json`, `bench/set_requests.py` | 30 requests, each solved in both languages |
-| Automatic grader | `maker/grade.py`, `maker/roundness.py` | Eight checks. Missed square feet at first, which cost 4 false passes in 80 runs |
-| Testing the grader with wrong parts | `bench/wrong_parts.py` | 391 of 391 caught, 389 for the expected reason |
+| Automatic grader | `maker/grade.py`, `maker/pieces.py`, `maker/roundness.py` | Eight checks. Missed square feet at first, which cost 4 false passes in 80 runs. An outside check then got 26 of 32 wrong parts past it; since the whole volume is compared, none of 32 |
+| Testing the grader with wrong parts | `bench/wrong_parts.py`, `bench/random_damage.py` | 481 of 481 caught, 479 for the expected reason, and 360 of 360 random changes. It only covers mistakes somebody thought of: "all caught" was also true before the outside check found gaps |
+| Testing a page with real clicks | `tests/page_check.mjs`, `tests/test_page.py` | Every control, four screen sizes. Would have caught that the 3D view covered the buttons on a computer screen |
 | Generate, test and repair loop | `maker/loop.py`, `maker/ask.py` | Sealed, CadQuery: 0 to 4 of 40. Practice, both languages: 4 to 22 of 40 |
 | Feedback that follows from the measurement | `maker/ask.py` | Practice, one run each, CadQuery: 2 to 7 of 10 with the same model |
 | Fair controls | `bench/run.py`, `bench/score.py` | Start over: 2 of 40. No simulation: 3 of 40. Loop: 4 of 40. Too close to prove that the feedback, or the simulation, is what helps |

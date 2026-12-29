@@ -57,7 +57,7 @@ The requests and known-good answers are my own work with help from Claude; no da
 ## How far the checks can be trusted
 - **Textbook.** Cantilever within 0.1%; plate with a hole within 0.4% on the finest of three meshes.
 - **Finer mesh** (`results/finer-mesh.json`). All 30 known-good parts solved again on a mesh 1.4 times finer. Bending changes 0.2% typically, 3.4% at most. Stress changes 1.4% typically, but 23% and 14% for two parts where the highest stress sits next to a screw. One of 30 verdicts changes. So a part close to the limit can go either way, and the winners of the sealed test are checked again on the finer mesh.
-- **Grader** (`results/grader-test.json`). 60 of 60 good parts pass, 382 of 382 wrong parts fail, 380 for the reason I expected. The other two were "too thin" parts so thin that they fell apart, so they failed as "not one piece". (Later one case was added, "square instead of round": now 391 of 391 and 389.)
+- **Grader** (`results/grader-test.json`). 60 of 60 good parts pass, 382 of 382 wrong parts fail, 380 for the reason I expected. The other two were "too thin" parts so thin that they fell apart, so they failed as "not one piece". (Later one case was added, "square instead of round": 391 of 391 and 389, and more cases after the outside check, see below.)
 
 ## Prompt versions (tuned on the 10 practice requests only)
 - **v0** Plain CadQuery or OpenSCAD. Both first tries failed on shape or on a made-up command. Dropped.
@@ -90,6 +90,31 @@ What was decided before looking at corrected scores:
 - Every saved sealed try is measured again. No model runs again, and a false pass becomes a miss. This can only lower the score. A few of those runs had tries left when they stopped, so they might have done better.
 - The programs of all other passing parts were read by hand and match their requests.
 - As an extra, not the main number: the three round kinds run again in CadQuery with the corrected grader, because the loop could never tell the model that its foot was square.
+
+## More gaps, found by an outside check (29 Dec 2026)
+Another session built 32 wrong parts of its own. 26 passed: square or hollow posts and pegs, a tab off centre or split in two, a wall 6 or 15 mm from its place, cheeks 3 mm short. My "391 of 391" was true only for the mistakes I had thought of. It also found that on a computer screen the 3D view lay over the top controls, so no click reached them.
+
+- **New check, `maker/pieces.py`.** Adding one more detail each time would leave the next gap. Instead the free thicknesses and widths are read off the part, the exact shape of the request is built from them, and the whole volume is compared: nothing may be missing, nothing extra.
+- **Rule for the scores, same as before:** every saved part is measured again (practice, sealed, controls, repeat, extra), no model runs again, a false pass becomes a miss.
+- **Result:** All 60 known-good programs (30 requests, two languages) still pass, all 32 wrong parts are caught, and so are 481 of 481 in my own test (90 new cases, `bench/wrong_parts.py`). No saved pass was lost: practice stays 22 of 40, sealed 4 and 0 of 40, starting over 2, no simulation 3, extra round run 0 of 18. A few tries that had already failed for another reason now also count as a wrong shape. 26 old practice tries, 4 passes among them, had kept only their program; those programs were built again without the model (`bench/rebuild.py`), with the same volume as in their reports.
+- **Damage nobody chose** (`bench/random_damage.py`): 360 random blocks cut out of or added to the good parts, each at least 2% of the volume. 360 caught; the checks from before would have missed 204.
+- The limits (0.5 mm, 1.5% of a piece) were set after 31 of the 32 parts were caught, to catch the last one, a printed hook with a square peg.
+
+Every sentence under "Shape" in a request, and what measures it:
+
+| Sentence | Measured by |
+|---|---|
+| covers x, y, z from ... to ..., reaches up to, sticks out to | outer size (0.5 mm) and whole volume |
+| face lies on ... = ..., flat | flat places, whole volume |
+| round, with diameter ..., solid | roundness, whole volume |
+| in the middle, centred on, at the end of the foot, one on each side | whole volume |
+| one or two pieces, straight arm that joins them | whole volume, one connected body |
+| must not cover the holes | holes |
+| at most ... mm thick, no wider than the hub | outer size, free slot, the read-off width |
+| must stay empty | free spaces |
+| you choose its thickness | read off the part; whether it is enough is up to strength, bending and weight |
+
+**Not measured:** differences under 0.5 mm, small rounded corners up to 1.5% of a piece, the inside of pieces thinner than 1 mm, thread, surface and fit. Ribs count as wrong, because no request asks for them; no saved part used any.
 
 ## Results of the sealed test
 | 20 requests, 2 runs each | First try | With the loop | Before the correction |
