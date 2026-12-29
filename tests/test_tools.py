@@ -21,7 +21,7 @@ def test_plate_with_a_hole():
     assert abs(r['stress'] / r['stress_textbook'] - 1) < .03
 
 
-@pytest.mark.parametrize('name', ['bracket-20kg', 'fork-60kg'])
+@pytest.mark.parametrize('name', ['bracket-20kg', 'fork-60kg', 'post-8kg'])
 def test_grader(name):
     # made too thin, the cheeks of a fork are narrower than their pin hole and come apart: 'not one piece' is then right too
     spec = requests()[name]

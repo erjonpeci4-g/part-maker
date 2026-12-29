@@ -17,6 +17,6 @@
 
 **Data:** 30 requests of my own, made with help from Claude.
 
-**Zip:** `dist/part-maker.zip`, @@ZIP@@. The examples need no download. Making new parts: about 2.5 GB container and 4.7 GB model the first time. Port 8042.
+**Zip:** `dist/part-maker.zip`, 1.3 MB. The examples need no download. Making new parts: about 2.5 GB container and 4.7 GB model the first time. Port 8042.
 
 **Files here:** `demo.json` (all 80 sealed runs, misses included), `shots/` (1600x1000: one bracket falling apart, too weak, then holding; and the square foot).

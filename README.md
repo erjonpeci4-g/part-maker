@@ -51,7 +51,7 @@ The first time, that builds a container (about 2.5 GB) and downloads the model (
 ```
 python -m bench.run sealed --seeds 2      # some hours on a laptop card; stop and go on at any time
 python -m bench.score sealed              # the table above, from results/
-python start.py --test                    # 33 tests, 8 of them try to break out of the container
+python start.py --test                    # 34 tests, 8 of them try to break out of the container
 ```
 
 `python -m bench.score sealed` works at once from the saved tries. A new model run will not be word for word the same: 16 of 20 first programs were.
