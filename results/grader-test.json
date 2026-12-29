@@ -1,9 +1,9 @@
 {
  "good_parts": 60,
  "good_passed": 60,
- "wrong_parts": 382,
- "wrong_caught": 382,
- "caught_for_the_right_reason": 380,
+ "wrong_parts": 391,
+ "wrong_caught": 391,
+ "caught_for_the_right_reason": 389,
  "kinds": {
   "good, CadQuery": [
    30,
@@ -64,6 +64,10 @@
   "an empty outline": [
    30,
    30
+  ],
+  "square instead of round": [
+   9,
+   9
   ]
  },
  "not_right": [

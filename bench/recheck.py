@@ -9,7 +9,8 @@ HERE = Path(__file__).resolve().parent.parent
 which = sys.argv[1]
 
 if sys.argv[2] == 'join':
-    rows = [r for p in (HERE / 'work').glob('recheck-*.json') for r in json.loads(p.read_text())]
+    rows = [r for p in (HERE / 'work').glob('recheck-*.json') for r in json.loads(p.read_text())
+            if json.loads((HERE / 'results' / which / r['language'] / r['request'] / r['seed'] / f"{r['label']}.json").read_text('utf8'))['report']['passed']]  # still a pass after bench/regrade.py
     count = collections.Counter((r['language'], 'first' if r['label'] == 'first' else r['label'].split('-')[0], r['ok']) for r in rows)
     out = dict(passed_before=len(rows), still_pass=sum(r['ok'] for r in rows), by_way=[dict(language=l, way=w, still_passes=ok, parts=n) for (l, w, ok), n in sorted(count.items())],
                no_longer=[r for r in rows if not r['ok']])

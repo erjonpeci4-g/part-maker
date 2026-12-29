@@ -91,15 +91,19 @@ What was decided before looking at corrected scores:
 - The programs of all other passing parts were read by hand and match their requests.
 - As an extra, not the main number: the three round kinds run again in CadQuery with the corrected grader, because the loop could never tell the model that its foot was square.
 
+## Results of the sealed test
+| 20 requests, 2 runs each | First try | With the loop | Before the correction |
+|---|---|---|---|
+| CadQuery | 0 of 40 | **4 of 40** (95% range 0 to 9) | 6 of 40 |
+| OpenSCAD | 0 of 40 | 0 of 40 | 2 of 40 |
+
+- Controls, CadQuery: start over @@AGAIN@@, no simulation @@SHAPE@@. The ranges of the differences are wide, so none of this is proven.
+- Corrected grader inside the loop, the nine round requests again (extra, CadQuery): @@ROUND@@.
+- Right parts: both `fork-200kg`, one `fork-60kg`, one `step-60kg`. All of them, and the three from the controls, still pass on a mesh 1.4 times finer (`results/sealed-finer.json`).
+- Repeat (`results/repeat.json`): 20 requests run a second time, 20 of 20 the same end verdict, 16 of 20 the same first program.
+- "Not one piece" is the most common end. All 212 such tries were checked: 189 have a real gap (the smallest 0.8 mm), 23 touch only at an edge or a corner. The checker is right.
+- Sentences into forms: 24 of 24 kinds and 23 of 24 fully right on the ones used for tuning, 12 of 12 and 11 of 12 on new ones. The miss: "holes 90 mm apart" was read as a hole of 90 mm. Left as it is.
+- Live test in the app: a swing plate for 90 kg held on the first try (44 s), a backpack hook failed all four, "a wooden chair" was refused.
+
 ## Status
-**Done and checked:** container with all four tools; textbook checks (cantilever within 0.1%, plate with a hole within 0.4% on the finest mesh); 30 requests with fitted known-good answers, frozen before any model saw the sealed ones; builder and grader containers with 8 escape tests passing; page looked at on desktop and phone width.
-
-**Not done, in this order:**
-1. Grader test: running in containers part-maker-wrong0 and part-maker-wrong1 (323 so far, not as expected: [('lift-100kg', 'too thin', ['solid'])]). When both are finished: `python -m bench.wrong_parts join`. The one odd case is a tab that became narrower than its hole, so it was caught as "not one piece" instead of "too weak".
-2. Practice run with the new prompts (helpers block, rod_x, rod_y, rod_z): waiting in the GPU queue, log in work/turn1.log, then `python -m bench.score practice`. The first prompts were dropped after two tries: both failed on shape or on a made-up command. Kept in work/old.
-3. Tune on practice only, write the settings down, then run `bench.run sealed --seeds 3` once, in turns under 80 minutes (it resumes). Score with `bench.score sealed`.
-4. `bench.finer` (mesh check) and `bench.sentences` (through the GPU queue).
-5. Real examples with `bench.make_examples`. The ones in app/examples now are test parts made by hand, NOT model results: replace them before showing the app.
-6. README, EXPLAIN, SKILLS, handoff with screenshots, zip tested from an empty folder, tests/test_tools.py.
-
-No score exists yet. bench/turn.py keeps the card for one turn and runs the lines of work/todo.txt.
+Finished: tools, requests, grader, loop, sealed test, app, documents, handoff. What would come next: a bigger model, requests written by other people, and one printed part loaded for real.

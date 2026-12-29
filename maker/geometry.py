@@ -12,6 +12,8 @@ from OCP.TopAbs import TopAbs_SHELL
 from OCP.TopExp import TopExp_Explorer
 from OCP.TopoDS import TopoDS
 
+from maker.roundness import check_round
+
 
 def solid_from_stl(path):
     import trimesh
@@ -146,4 +148,4 @@ def check_shape(mesh, spec):
             hits += any(b > lo + .5 and a < hi - .5 for a, b in x)
         if hits > .02 * len(points):
             problems.append(f'the {c["what"]} must stay empty, but {100 * hits / len(points):.0f}% of it is filled')
-    return problems
+    return problems + check_round(mesh, spec)

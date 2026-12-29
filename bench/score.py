@@ -28,9 +28,15 @@ def chains(which, out='results'):
                         if not f.exists():
                             break
                         chain.append(json.loads(f.read_text('utf8'))['report'])
-                    if len(chain) == TRIES or content(chain[-1], mode):
+                    # A run that stopped at a false pass (see bench/regrade.py) used fewer tries, and is a miss.
+                    if len(chain) == TRIES or content(chain[-1], mode) or any(r.get('regraded') for r in chain) and mode in modes_run(place):
                         found[language, mode][name].append(chain)
     return found
+
+
+def modes_run(place):
+    """Which ways of working were used here, also when the first try already ended it."""
+    return [m for m in MODES if m == 'loop' or (place / f'{m}-1.json').exists()]
 
 
 def met(chain, mode, tries=TRIES):

@@ -1,0 +1,3880 @@
+{
+ "what": "Real results of the sealed test, corrected for roundness, misses included. stress_share: highest stress as a share of what is allowed (above 1 is too weak).",
+ "right_first_try": 0,
+ "right_with_loop": 4,
+ "runs_in_total": 80,
+ "runs": [
+  {
+   "request": "hook-15kg",
+   "title": "Coat hook",
+   "kg": 15,
+   "material": "steel (S235)",
+   "language": "cadquery",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "runs"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "runs"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "hook-15kg",
+   "title": "Coat hook",
+   "kg": 15,
+   "material": "steel (S235)",
+   "language": "cadquery",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "runs"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "shape",
+      "weight"
+     ],
+     "grams": 295.22,
+     "stress_share": 0.4,
+     "bends_mm": 0.06
+    },
+    {
+     "right": false,
+     "failed": [
+      "shape",
+      "strength"
+     ],
+     "grams": 176.16,
+     "stress_share": 1.78,
+     "bends_mm": 0.42
+    },
+    {
+     "right": false,
+     "failed": [
+      "shape",
+      "weight"
+     ],
+     "grams": 255.55,
+     "stress_share": 0.61,
+     "bends_mm": 0.1
+    }
+   ]
+  },
+  {
+   "request": "hook-5kg",
+   "title": "Coat hook",
+   "kg": 5,
+   "material": "aluminium (6061-T6)",
+   "language": "cadquery",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "hook-5kg",
+   "title": "Coat hook",
+   "kg": 5,
+   "material": "aluminium (6061-T6)",
+   "language": "cadquery",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes",
+      "shape",
+      "weight"
+     ],
+     "grams": 55.31,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes",
+      "shape",
+      "weight"
+     ],
+     "grams": 33.47,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes",
+      "shape"
+     ],
+     "grams": 19.68,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes",
+      "shape"
+     ],
+     "grams": 19.71,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "hook-printed",
+   "title": "Coat hook",
+   "kg": 4,
+   "material": "printed plastic (PLA)",
+   "language": "cadquery",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "runs"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "runs"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "runs"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "runs"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "hook-printed",
+   "title": "Coat hook",
+   "kg": 4,
+   "material": "printed plastic (PLA)",
+   "language": "cadquery",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "runs"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "runs"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "runs"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "runs"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "lift-300kg",
+   "title": "Lifting eye",
+   "kg": 300,
+   "material": "steel (S235)",
+   "language": "cadquery",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "holes"
+     ],
+     "grams": 604.32,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "holes"
+     ],
+     "grams": 603.84,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "holes"
+     ],
+     "grams": 603.84,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "holes"
+     ],
+     "grams": 604.32,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "lift-300kg",
+   "title": "Lifting eye",
+   "kg": 300,
+   "material": "steel (S235)",
+   "language": "cadquery",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "holes"
+     ],
+     "grams": 593.57,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "holes"
+     ],
+     "grams": 593.0,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "holes"
+     ],
+     "grams": 593.57,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "holes"
+     ],
+     "grams": 593.0,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "lift-100kg",
+   "title": "Lifting eye",
+   "kg": 100,
+   "material": "aluminium (6061-T6)",
+   "language": "cadquery",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "lift-100kg",
+   "title": "Lifting eye",
+   "kg": 100,
+   "material": "aluminium (6061-T6)",
+   "language": "cadquery",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "lift-800kg",
+   "title": "Lifting eye",
+   "kg": 800,
+   "material": "steel (S235)",
+   "language": "cadquery",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes"
+     ],
+     "grams": 1423.01,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes"
+     ],
+     "grams": 1423.01,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "lift-800kg",
+   "title": "Lifting eye",
+   "kg": 800,
+   "material": "steel (S235)",
+   "language": "cadquery",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "lever-30kg",
+   "title": "Lever",
+   "kg": 30,
+   "material": "steel (S235)",
+   "language": "cadquery",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape"
+     ],
+     "grams": 215.77,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape"
+     ],
+     "grams": 215.77,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "lever-30kg",
+   "title": "Lever",
+   "kg": 30,
+   "material": "steel (S235)",
+   "language": "cadquery",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape"
+     ],
+     "grams": 134.64,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "shape",
+      "strength"
+     ],
+     "grams": 145.91,
+     "stress_share": 1.76,
+     "bends_mm": 0.81
+    }
+   ]
+  },
+  {
+   "request": "lever-12kg",
+   "title": "Lever",
+   "kg": 12,
+   "material": "aluminium (6061-T6)",
+   "language": "cadquery",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes",
+      "shape",
+      "weight"
+     ],
+     "grams": 53.26,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes",
+      "shape",
+      "weight"
+     ],
+     "grams": 78.34,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes",
+      "shape"
+     ],
+     "grams": 28.42,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "lever-12kg",
+   "title": "Lever",
+   "kg": 12,
+   "material": "aluminium (6061-T6)",
+   "language": "cadquery",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape",
+      "weight"
+     ],
+     "grams": 71.78,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape",
+      "weight"
+     ],
+     "grams": 38.05,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes",
+      "shape",
+      "weight"
+     ],
+     "grams": 87.78,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "lever-60kg",
+   "title": "Lever",
+   "kg": 60,
+   "material": "stainless steel (304)",
+   "language": "cadquery",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes",
+      "shape",
+      "weight"
+     ],
+     "grams": 718.72,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape",
+      "weight"
+     ],
+     "grams": 619.52,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape",
+      "weight"
+     ],
+     "grams": 630.24,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape"
+     ],
+     "grams": 381.51,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "lever-60kg",
+   "title": "Lever",
+   "kg": 60,
+   "material": "stainless steel (304)",
+   "language": "cadquery",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "runs"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "runs"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "runs"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "runs"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "post-20kg",
+   "title": "Post on a round foot",
+   "kg": 20,
+   "material": "steel (S235)",
+   "language": "cadquery",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "shape",
+      "weight"
+     ],
+     "grams": 2005.37,
+     "stress_share": 0.04,
+     "bends_mm": 0.0
+    },
+    {
+     "right": false,
+     "failed": [
+      "shape",
+      "weight"
+     ],
+     "grams": 1296.4,
+     "stress_share": 0.38,
+     "bends_mm": 0.02
+    },
+    {
+     "right": false,
+     "failed": [
+      "shape",
+      "strength",
+      "stiffness"
+     ],
+     "grams": 288.92,
+     "stress_share": 6.75,
+     "bends_mm": 3.53
+    },
+    {
+     "right": false,
+     "failed": [
+      "shape",
+      "strength"
+     ],
+     "grams": 402.13,
+     "stress_share": 1.01,
+     "bends_mm": 0.33
+    }
+   ]
+  },
+  {
+   "request": "post-20kg",
+   "title": "Post on a round foot",
+   "kg": 20,
+   "material": "steel (S235)",
+   "language": "cadquery",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "shape",
+      "weight"
+     ],
+     "grams": 2005.37,
+     "stress_share": 0.04,
+     "bends_mm": 0.0
+    },
+    {
+     "right": false,
+     "failed": [
+      "shape",
+      "weight"
+     ],
+     "grams": 1296.4,
+     "stress_share": 0.38,
+     "bends_mm": 0.02
+    },
+    {
+     "right": false,
+     "failed": [
+      "shape",
+      "weight"
+     ],
+     "grams": 1213.83,
+     "stress_share": 0.89,
+     "bends_mm": 0.08
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes",
+      "shape"
+     ],
+     "grams": 128.56,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "post-8kg",
+   "title": "Post on a round foot",
+   "kg": 8,
+   "material": "aluminium (6061-T6)",
+   "language": "cadquery",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "holes",
+      "shape",
+      "weight"
+     ],
+     "grams": 516.54,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "holes",
+      "shape",
+      "weight"
+     ],
+     "grams": 795.92,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "shape",
+      "strength",
+      "stiffness"
+     ],
+     "grams": 21.08,
+     "stress_share": 6.2,
+     "bends_mm": 16.25
+    },
+    {
+     "right": false,
+     "failed": [
+      "shape"
+     ],
+     "grams": 55.6,
+     "stress_share": 0.74,
+     "bends_mm": 1.27
+    }
+   ]
+  },
+  {
+   "request": "post-8kg",
+   "title": "Post on a round foot",
+   "kg": 8,
+   "material": "aluminium (6061-T6)",
+   "language": "cadquery",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "shape",
+      "weight"
+     ],
+     "grams": 206.52,
+     "stress_share": 0.07,
+     "bends_mm": 0.04
+    },
+    {
+     "right": false,
+     "failed": [
+      "shape",
+      "weight"
+     ],
+     "grams": 85.67,
+     "stress_share": 0.34,
+     "bends_mm": 0.31
+    },
+    {
+     "right": false,
+     "failed": [
+      "shape"
+     ],
+     "grams": 62.31,
+     "stress_share": 0.72,
+     "bends_mm": 0.77
+    }
+   ]
+  },
+  {
+   "request": "post-45kg",
+   "title": "Post on a round foot",
+   "kg": 45,
+   "material": "stainless steel (304)",
+   "language": "cadquery",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "holes",
+      "shape",
+      "weight"
+     ],
+     "grams": 1824.0,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "holes",
+      "shape"
+     ],
+     "grams": 1213.89,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "holes",
+      "shape"
+     ],
+     "grams": 1213.89,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "holes",
+      "shape"
+     ],
+     "grams": 1213.89,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "post-45kg",
+   "title": "Post on a round foot",
+   "kg": 45,
+   "material": "stainless steel (304)",
+   "language": "cadquery",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "shape",
+      "weight"
+     ],
+     "grams": 3558.99,
+     "stress_share": 0.26,
+     "bends_mm": 0.01
+    },
+    {
+     "right": false,
+     "failed": [
+      "shape",
+      "weight"
+     ],
+     "grams": 3558.99,
+     "stress_share": 0.26,
+     "bends_mm": 0.01
+    },
+    {
+     "right": false,
+     "failed": [
+      "shape",
+      "weight"
+     ],
+     "grams": 3372.66,
+     "stress_share": 0.45,
+     "bends_mm": 0.02
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape"
+     ],
+     "grams": 1349.06,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "pipe-150kg",
+   "title": "Pipe bridge",
+   "kg": 150,
+   "material": "steel (S235)",
+   "language": "cadquery",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "runs"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "pipe-150kg",
+   "title": "Pipe bridge",
+   "kg": 150,
+   "material": "steel (S235)",
+   "language": "cadquery",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "pipe-40kg",
+   "title": "Pipe bridge",
+   "kg": 40,
+   "material": "aluminium (6061-T6)",
+   "language": "cadquery",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "runs"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "pipe-40kg",
+   "title": "Pipe bridge",
+   "kg": 40,
+   "material": "aluminium (6061-T6)",
+   "language": "cadquery",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape",
+      "weight"
+     ],
+     "grams": 162.72,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape",
+      "weight"
+     ],
+     "grams": 157.81,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "pipe-printed",
+   "title": "Pipe bridge",
+   "kg": 15,
+   "material": "printed plastic (PLA)",
+   "language": "cadquery",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "pipe-printed",
+   "title": "Pipe bridge",
+   "kg": 15,
+   "material": "printed plastic (PLA)",
+   "language": "cadquery",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "step-25kg",
+   "title": "Step bracket",
+   "kg": 25,
+   "material": "steel (S235)",
+   "language": "cadquery",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape"
+     ],
+     "grams": 445.78,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape"
+     ],
+     "grams": 445.78,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape"
+     ],
+     "grams": 445.78,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape"
+     ],
+     "grams": 445.78,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "step-25kg",
+   "title": "Step bracket",
+   "kg": 25,
+   "material": "steel (S235)",
+   "language": "cadquery",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape"
+     ],
+     "grams": 385.97,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape"
+     ],
+     "grams": 387.38,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape"
+     ],
+     "grams": 443.9,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape"
+     ],
+     "grams": 443.9,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "step-8kg",
+   "title": "Step bracket",
+   "kg": 8,
+   "material": "aluminium (6061-T6)",
+   "language": "cadquery",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "step-8kg",
+   "title": "Step bracket",
+   "kg": 8,
+   "material": "aluminium (6061-T6)",
+   "language": "cadquery",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "step-60kg",
+   "title": "Step bracket",
+   "kg": 60,
+   "material": "stainless steel (304)",
+   "language": "cadquery",
+   "run": 1,
+   "right": true,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "strength",
+      "stiffness"
+     ],
+     "grams": 545.57,
+     "stress_share": 2.3,
+     "bends_mm": 2.2
+    },
+    {
+     "right": true,
+     "failed": [],
+     "grams": 763.96,
+     "stress_share": 0.99,
+     "bends_mm": 1.02
+    }
+   ]
+  },
+  {
+   "request": "step-60kg",
+   "title": "Step bracket",
+   "kg": 60,
+   "material": "stainless steel (304)",
+   "language": "cadquery",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "fork-200kg",
+   "title": "Fork",
+   "kg": 200,
+   "material": "steel (S235)",
+   "language": "cadquery",
+   "run": 1,
+   "right": true,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "weight"
+     ],
+     "grams": 621.04,
+     "stress_share": 0.53,
+     "bends_mm": 0.01
+    },
+    {
+     "right": true,
+     "failed": [],
+     "grams": 495.67,
+     "stress_share": 0.52,
+     "bends_mm": 0.01
+    }
+   ]
+  },
+  {
+   "request": "fork-200kg",
+   "title": "Fork",
+   "kg": 200,
+   "material": "steel (S235)",
+   "language": "cadquery",
+   "run": 2,
+   "right": true,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "weight"
+     ],
+     "grams": 558.58,
+     "stress_share": 0.3,
+     "bends_mm": 0.01
+    },
+    {
+     "right": true,
+     "failed": [],
+     "grams": 485.4,
+     "stress_share": 0.38,
+     "bends_mm": 0.01
+    }
+   ]
+  },
+  {
+   "request": "fork-60kg",
+   "title": "Fork",
+   "kg": 60,
+   "material": "aluminium (6061-T6)",
+   "language": "cadquery",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes",
+      "weight"
+     ],
+     "grams": 80.54,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes"
+     ],
+     "grams": 67.66,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes",
+      "weight"
+     ],
+     "grams": 112.76,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes"
+     ],
+     "grams": 62.02,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "fork-60kg",
+   "title": "Fork",
+   "kg": 60,
+   "material": "aluminium (6061-T6)",
+   "language": "cadquery",
+   "run": 2,
+   "right": true,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "weight"
+     ],
+     "grams": 116.98,
+     "stress_share": 0.1,
+     "bends_mm": 0.01
+    },
+    {
+     "right": true,
+     "failed": [],
+     "grams": 63.48,
+     "stress_share": 0.35,
+     "bends_mm": 0.04
+    }
+   ]
+  },
+  {
+   "request": "hook-15kg",
+   "title": "Coat hook",
+   "kg": 15,
+   "material": "steel (S235)",
+   "language": "openscad",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes",
+      "shape",
+      "weight"
+     ],
+     "grams": 237.37,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes",
+      "shape"
+     ],
+     "grams": 189.04,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "holes",
+      "shape",
+      "weight"
+     ],
+     "grams": 1696.54,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "runs"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "hook-15kg",
+   "title": "Coat hook",
+   "kg": 15,
+   "material": "steel (S235)",
+   "language": "openscad",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "hook-5kg",
+   "title": "Coat hook",
+   "kg": 5,
+   "material": "aluminium (6061-T6)",
+   "language": "openscad",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape",
+      "weight"
+     ],
+     "grams": 26.94,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape"
+     ],
+     "grams": 20.9,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape",
+      "weight"
+     ],
+     "grams": 26.94,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape"
+     ],
+     "grams": 20.86,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "hook-5kg",
+   "title": "Coat hook",
+   "kg": 5,
+   "material": "aluminium (6061-T6)",
+   "language": "openscad",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "hook-printed",
+   "title": "Coat hook",
+   "kg": 4,
+   "material": "printed plastic (PLA)",
+   "language": "openscad",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes",
+      "shape"
+     ],
+     "grams": 55.56,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "holes",
+      "shape",
+      "weight"
+     ],
+     "grams": 333.38,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "holes",
+      "shape",
+      "weight"
+     ],
+     "grams": 333.38,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes",
+      "shape",
+      "weight"
+     ],
+     "grams": 255.26,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "hook-printed",
+   "title": "Coat hook",
+   "kg": 4,
+   "material": "printed plastic (PLA)",
+   "language": "openscad",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes",
+      "shape"
+     ],
+     "grams": 54.64,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "holes",
+      "shape",
+      "weight"
+     ],
+     "grams": 328.8,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes",
+      "shape",
+      "weight"
+     ],
+     "grams": 348.15,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes",
+      "shape",
+      "weight"
+     ],
+     "grams": 350.66,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "lift-300kg",
+   "title": "Lifting eye",
+   "kg": 300,
+   "material": "steel (S235)",
+   "language": "openscad",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes"
+     ],
+     "grams": 557.16,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes"
+     ],
+     "grams": 557.16,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "lift-300kg",
+   "title": "Lifting eye",
+   "kg": 300,
+   "material": "steel (S235)",
+   "language": "openscad",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "strength"
+     ],
+     "grams": 623.86,
+     "stress_share": 4.09,
+     "bends_mm": 0.04
+    },
+    {
+     "right": false,
+     "failed": [
+      "weight",
+      "strength"
+     ],
+     "grams": 1361.22,
+     "stress_share": 1.25,
+     "bends_mm": 0.01
+    },
+    {
+     "right": false,
+     "failed": [
+      "weight",
+      "strength"
+     ],
+     "grams": 850.59,
+     "stress_share": 1.3,
+     "bends_mm": 0.01
+    },
+    {
+     "right": false,
+     "failed": [
+      "strength"
+     ],
+     "grams": 797.94,
+     "stress_share": 1.31,
+     "bends_mm": 0.02
+    }
+   ]
+  },
+  {
+   "request": "lift-100kg",
+   "title": "Lifting eye",
+   "kg": 100,
+   "material": "aluminium (6061-T6)",
+   "language": "openscad",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "holes",
+      "weight"
+     ],
+     "grams": 188.52,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "holes"
+     ],
+     "grams": 126.56,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "lift-100kg",
+   "title": "Lifting eye",
+   "kg": 100,
+   "material": "aluminium (6061-T6)",
+   "language": "openscad",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "lift-800kg",
+   "title": "Lifting eye",
+   "kg": 800,
+   "material": "steel (S235)",
+   "language": "openscad",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes"
+     ],
+     "grams": 959.42,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes"
+     ],
+     "grams": 959.42,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes"
+     ],
+     "grams": 959.42,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes"
+     ],
+     "grams": 959.42,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "lift-800kg",
+   "title": "Lifting eye",
+   "kg": 800,
+   "material": "steel (S235)",
+   "language": "openscad",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "holes",
+      "shape"
+     ],
+     "grams": 1293.23,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "holes",
+      "shape"
+     ],
+     "grams": 1382.24,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "holes",
+      "shape"
+     ],
+     "grams": 1382.24,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "lever-30kg",
+   "title": "Lever",
+   "kg": 30,
+   "material": "steel (S235)",
+   "language": "openscad",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "lever-30kg",
+   "title": "Lever",
+   "kg": 30,
+   "material": "steel (S235)",
+   "language": "openscad",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes",
+      "shape"
+     ],
+     "grams": 192.47,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "holes",
+      "shape",
+      "weight"
+     ],
+     "grams": 393.74,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "holes",
+      "shape"
+     ],
+     "grams": 227.07,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "holes",
+      "shape"
+     ],
+     "grams": 227.07,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "lever-12kg",
+   "title": "Lever",
+   "kg": 12,
+   "material": "aluminium (6061-T6)",
+   "language": "openscad",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "lever-12kg",
+   "title": "Lever",
+   "kg": 12,
+   "material": "aluminium (6061-T6)",
+   "language": "openscad",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "lever-60kg",
+   "title": "Lever",
+   "kg": 60,
+   "material": "stainless steel (304)",
+   "language": "openscad",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "lever-60kg",
+   "title": "Lever",
+   "kg": 60,
+   "material": "stainless steel (304)",
+   "language": "openscad",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes",
+      "shape"
+     ],
+     "grams": 199.05,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "runs"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "runs"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "post-20kg",
+   "title": "Post on a round foot",
+   "kg": 20,
+   "material": "steel (S235)",
+   "language": "openscad",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape",
+      "weight"
+     ],
+     "grams": 918.91,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes",
+      "shape"
+     ],
+     "grams": 495.74,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "post-20kg",
+   "title": "Post on a round foot",
+   "kg": 20,
+   "material": "steel (S235)",
+   "language": "openscad",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape",
+      "weight"
+     ],
+     "grams": 996.66,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape"
+     ],
+     "grams": 527.77,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "holes",
+      "shape",
+      "weight"
+     ],
+     "grams": 6452.41,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes",
+      "shape",
+      "weight"
+     ],
+     "grams": 5157.16,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "post-8kg",
+   "title": "Post on a round foot",
+   "kg": 8,
+   "material": "aluminium (6061-T6)",
+   "language": "openscad",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "shape",
+      "weight"
+     ],
+     "grams": 173.04,
+     "stress_share": 0.16,
+     "bends_mm": 0.12
+    },
+    {
+     "right": false,
+     "failed": [
+      "shape"
+     ],
+     "grams": 72.32,
+     "stress_share": 0.61,
+     "bends_mm": 0.8
+    }
+   ]
+  },
+  {
+   "request": "post-8kg",
+   "title": "Post on a round foot",
+   "kg": 8,
+   "material": "aluminium (6061-T6)",
+   "language": "openscad",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape",
+      "weight"
+     ],
+     "grams": 104.19,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape"
+     ],
+     "grams": 72.93,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape"
+     ],
+     "grams": 72.93,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape",
+      "weight"
+     ],
+     "grams": 135.44,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "post-45kg",
+   "title": "Post on a round foot",
+   "kg": 45,
+   "material": "stainless steel (304)",
+   "language": "openscad",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "shape",
+      "weight"
+     ],
+     "grams": 1482.52,
+     "stress_share": 0.7,
+     "bends_mm": 0.31
+    },
+    {
+     "right": false,
+     "failed": [
+      "shape",
+      "strength"
+     ],
+     "grams": 1304.73,
+     "stress_share": 1.0,
+     "bends_mm": 0.48
+    },
+    {
+     "right": false,
+     "failed": [
+      "shape"
+     ],
+     "grams": 1394.04,
+     "stress_share": 0.8,
+     "bends_mm": 0.38
+    }
+   ]
+  },
+  {
+   "request": "post-45kg",
+   "title": "Post on a round foot",
+   "kg": 45,
+   "material": "stainless steel (304)",
+   "language": "openscad",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape",
+      "weight"
+     ],
+     "grams": 2251.12,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape"
+     ],
+     "grams": 1347.35,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape"
+     ],
+     "grams": 1347.35,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape"
+     ],
+     "grams": 1347.35,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "pipe-150kg",
+   "title": "Pipe bridge",
+   "kg": 150,
+   "material": "steel (S235)",
+   "language": "openscad",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "pipe-150kg",
+   "title": "Pipe bridge",
+   "kg": 150,
+   "material": "steel (S235)",
+   "language": "openscad",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "pipe-40kg",
+   "title": "Pipe bridge",
+   "kg": 40,
+   "material": "aluminium (6061-T6)",
+   "language": "openscad",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "pipe-40kg",
+   "title": "Pipe bridge",
+   "kg": 40,
+   "material": "aluminium (6061-T6)",
+   "language": "openscad",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape",
+      "weight"
+     ],
+     "grams": 130.67,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape",
+      "weight"
+     ],
+     "grams": 94.01,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "pipe-printed",
+   "title": "Pipe bridge",
+   "kg": 15,
+   "material": "printed plastic (PLA)",
+   "language": "openscad",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "pipe-printed",
+   "title": "Pipe bridge",
+   "kg": 15,
+   "material": "printed plastic (PLA)",
+   "language": "openscad",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "step-25kg",
+   "title": "Step bracket",
+   "kg": 25,
+   "material": "steel (S235)",
+   "language": "openscad",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape"
+     ],
+     "grams": 392.15,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "step-25kg",
+   "title": "Step bracket",
+   "kg": 25,
+   "material": "steel (S235)",
+   "language": "openscad",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape"
+     ],
+     "grams": 293.14,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape"
+     ],
+     "grams": 293.14,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape",
+      "weight"
+     ],
+     "grams": 2450.96,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape",
+      "weight"
+     ],
+     "grams": 657.99,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "step-8kg",
+   "title": "Step bracket",
+   "kg": 8,
+   "material": "aluminium (6061-T6)",
+   "language": "openscad",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "step-8kg",
+   "title": "Step bracket",
+   "kg": 8,
+   "material": "aluminium (6061-T6)",
+   "language": "openscad",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "step-60kg",
+   "title": "Step bracket",
+   "kg": 60,
+   "material": "stainless steel (304)",
+   "language": "openscad",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape"
+     ],
+     "grams": 720.67,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape"
+     ],
+     "grams": 796.19,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape"
+     ],
+     "grams": 648.02,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape"
+     ],
+     "grams": 572.02,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "step-60kg",
+   "title": "Step bracket",
+   "kg": 60,
+   "material": "stainless steel (304)",
+   "language": "openscad",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "solid"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape"
+     ],
+     "grams": 1208.04,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape"
+     ],
+     "grams": 979.23,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "shape"
+     ],
+     "grams": 979.23,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "fork-200kg",
+   "title": "Fork",
+   "kg": 200,
+   "material": "steel (S235)",
+   "language": "openscad",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes",
+      "shape"
+     ],
+     "grams": 319.79,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes",
+      "shape",
+      "weight"
+     ],
+     "grams": 511.66,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes",
+      "shape"
+     ],
+     "grams": 474.98,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "shape",
+      "weight"
+     ],
+     "grams": 1887.65,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "fork-200kg",
+   "title": "Fork",
+   "kg": 200,
+   "material": "steel (S235)",
+   "language": "openscad",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "shape",
+      "weight"
+     ],
+     "grams": 624.99,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "shape"
+     ],
+     "grams": 439.82,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "shape",
+      "weight"
+     ],
+     "grams": 570.45,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "runs"
+     ],
+     "grams": null,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "fork-60kg",
+   "title": "Fork",
+   "kg": 60,
+   "material": "aluminium (6061-T6)",
+   "language": "openscad",
+   "run": 1,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes",
+      "shape"
+     ],
+     "grams": 61.13,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes",
+      "shape"
+     ],
+     "grams": 61.13,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes",
+      "shape"
+     ],
+     "grams": 61.13,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "size",
+      "holes",
+      "shape"
+     ],
+     "grams": 61.13,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  },
+  {
+   "request": "fork-60kg",
+   "title": "Fork",
+   "kg": 60,
+   "material": "aluminium (6061-T6)",
+   "language": "openscad",
+   "run": 2,
+   "right": false,
+   "tries": [
+    {
+     "right": false,
+     "failed": [
+      "holes",
+      "shape",
+      "weight"
+     ],
+     "grams": 256.99,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "holes",
+      "shape",
+      "weight"
+     ],
+     "grams": 348.69,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "holes",
+      "shape",
+      "weight"
+     ],
+     "grams": 323.94,
+     "stress_share": null,
+     "bends_mm": null
+    },
+    {
+     "right": false,
+     "failed": [
+      "holes",
+      "shape",
+      "weight"
+     ],
+     "grams": 311.21,
+     "stress_share": null,
+     "bends_mm": null
+    }
+   ]
+  }
+ ]
+}

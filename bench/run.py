@@ -28,13 +28,15 @@ def main():
     a.add_argument('--modes', default='loop,again,shape')
     a.add_argument('--out', default='results')
     a.add_argument('--minutes', type=float, default=80)
+    a.add_argument('--only', help='names of requests, with commas')
     a.add_argument('--threads', type=int, default=2)
     a = a.parse_args()
     end, todo, stats = time.time() + a.minutes * 60, queue.Queue(), []
     for seed in range(1, a.seeds + 1):
         for language in a.languages.split(','):
             for name, spec in requests(a.set).items():
-                todo.put((language, name, seed, spec))
+                if not a.only or name in a.only.split(','):
+                    todo.put((language, name, seed, spec))
 
     def work(k):
         shop = Workshop(HERE / 'work/jobs')

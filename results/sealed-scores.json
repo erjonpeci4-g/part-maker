@@ -9,12 +9,12 @@
    "requests_ever": 0
   },
   "loop": {
-   "met": 6,
+   "met": 4,
    "of": 40,
-   "share": 0.15,
-   "low": 0.025,
-   "high": 0.3,
-   "requests_ever": 4
+   "share": 0.1,
+   "low": 0.0,
+   "high": 0.225,
+   "requests_ever": 3
   },
   "again": {
    "met": 2,
@@ -25,34 +25,34 @@
    "requests_ever": 2
   },
   "shape": {
-   "met": 2,
+   "met": 1,
    "of": 38,
-   "share": 0.053,
+   "share": 0.026,
    "low": 0.0,
-   "high": 0.139,
-   "requests_ever": 2
+   "high": 0.086,
+   "requests_ever": 1
   },
   "loop minus first": {
-   "points": 0.15,
-   "low": 0.025,
-   "high": 0.3
+   "points": 0.1,
+   "low": 0.0,
+   "high": 0.225
   },
   "loop minus again": {
-   "points": 0.097,
-   "low": -0.053,
-   "high": 0.273
+   "points": 0.047,
+   "low": -0.078,
+   "high": 0.198
   },
   "loop minus shape": {
-   "points": 0.097,
-   "low": 0.024,
-   "high": 0.183
+   "points": 0.074,
+   "low": 0.0,
+   "high": 0.149
   },
   "after each try": {
    "loop": [
     0.0,
     0.075,
-    0.1,
-    0.15
+    0.075,
+    0.1
    ],
    "again": [
     0.0,
@@ -65,18 +65,18 @@
    "end: solid": 16,
    "first: solid": 14,
    "first: weight": 14,
+   "end: shape": 13,
+   "first: shape": 13,
    "end: size": 9,
    "first: size": 8,
    "end: holes": 8,
    "first: runs": 7,
    "first: holes": 7,
-   "first: shape": 4,
    "end: runs": 3,
    "end: strength": 2,
-   "end: shape": 2,
    "end: weight": 1
   },
-  "shape right on the first try": 0.175,
+  "shape right on the first try": 0.075,
   "per request": {
    "hook-15kg": {
     "first": 0,
@@ -140,7 +140,7 @@
    },
    "post-8kg": {
     "first": 0,
-    "loop": 2,
+    "loop": 0,
     "again": 0,
     "of": 2
    },
@@ -210,12 +210,12 @@
    "requests_ever": 0
   },
   "loop": {
-   "met": 2,
+   "met": 0,
    "of": 40,
-   "share": 0.05,
+   "share": 0.0,
    "low": 0.0,
-   "high": 0.125,
-   "requests_ever": 2
+   "high": 0.0,
+   "requests_ever": 0
   },
   "shape": {
    "met": 0,
@@ -226,34 +226,34 @@
    "requests_ever": 0
   },
   "loop minus first": {
-   "points": 0.05,
+   "points": 0.0,
    "low": 0.0,
-   "high": 0.125
+   "high": 0.0
   },
   "after each try": {
    "loop": [
     0.0,
-    0.025,
-    0.05,
-    0.05
+    0.0,
+    0.0,
+    0.0
    ]
   },
   "failed checks": {
    "first: solid": 19,
+   "end: shape": 19,
+   "first: shape": 18,
    "end: solid": 16,
    "first: size": 14,
    "end: size": 14,
    "first: weight": 11,
-   "end: shape": 11,
    "first: holes": 10,
    "end: holes": 9,
-   "first: shape": 8,
    "end: weight": 8,
    "end: runs": 3,
    "first: strength": 1,
    "end: strength": 1
   },
-  "shape right on the first try": 0.075,
+  "shape right on the first try": 0.025,
   "per request": {
    "hook-15kg": {
     "first": 0,
@@ -317,13 +317,13 @@
    },
    "post-8kg": {
     "first": 0,
-    "loop": 1,
+    "loop": 0,
     "again": 0,
     "of": 2
    },
    "post-45kg": {
     "first": 0,
-    "loop": 1,
+    "loop": 0,
     "again": 0,
     "of": 2
    },

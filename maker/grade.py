@@ -34,6 +34,8 @@ def grade(folder, spec, finer=1.0, view=True, always_simulate=False):
         return report
     if len(solids) != 1:
         note('solid', [f'the part is in {len(solids)} separate pieces, it must be one connected body' if solids else 'the part is empty'])
+        if view and solids:  # show the gaps
+            plain_view(folder, [geometry.Mesh(x) for x in solids])
         return report
     solid, material = solids[0], MATERIALS[spec['material']]
     if not note('solid', [] if solid.isValid() and solid.Volume() > 0 else ['the body is broken (its surfaces do not close properly)']):
@@ -71,11 +73,22 @@ def grade(folder, spec, finer=1.0, view=True, always_simulate=False):
         if view:
             write_view(folder / 'view.json', *drawing, allowed)
     elif view:
-        used = dict(v=np.round(skin.v, 2).ravel().tolist(), t=skin.t.ravel().tolist())
-        (folder / 'view.json').write_text(json.dumps(used, separators=(',', ':')))
+        plain_view(folder, [skin])
     report['passed'] = all(checks.get(c, {}).get('ok', False) for c in ORDER)
     report['seconds'] = round(time.time() - t, 1)
     return report
+
+
+def plain_view(folder, skins):
+    """The shape alone, for parts that were not simulated."""
+    start = np.cumsum([0] + [len(x.v) for x in skins])
+    points = [x.v for x in skins]
+    if len(points) > 1:  # separate pieces are drawn pulled apart, because many gaps are only 1 mm
+        middle = lambda v: (v.min(0) + v.max(0)) / 2
+        every = np.concatenate(points)
+        points = [v + .25 * (middle(v) - middle(every)) for v in points]
+    used = dict(v=np.round(np.concatenate(points), 2).ravel().tolist(), t=np.concatenate([x.t + n for x, n in zip(skins, start)]).ravel().tolist())
+    (folder / 'view.json').write_text(json.dumps(used, separators=(',', ':')))
 
 
 def write_view(path, xyz, tris, out, move, stress, far, allowed):

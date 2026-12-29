@@ -80,7 +80,7 @@ pre{font:15px/1.55 Consolas,Menlo,monospace;white-space:pre-wrap;overflow-wrap:a
 @media (max-width:820px){
  body{height:auto;overflow:auto;padding:14px 18px 0}
  #name{flex-wrap:wrap;gap:0 16px}#name p{order:3;flex:1 0 100%;font-size:16px}
- #ask{flex-direction:column;align-items:stretch;gap:12px}textarea{font-size:24px}
+ #ask{flex-direction:column;align-items:stretch;gap:12px}textarea{font-size:21px;max-height:7.5em}
  #check{font-size:22px}
  #stage{position:relative;inset:auto;height:50dvh;min-height:340px;margin:0 -18px;touch-action:pan-y}
  #says{flex-direction:column;align-items:flex-start;gap:14px}
@@ -99,7 +99,7 @@ pre{font:15px/1.55 Consolas,Menlo,monospace;white-space:pre-wrap;overflow-wrap:a
   </section>
   <section id="check" hidden>
     <div id="form"></div>
-    <p class="note">The model is small and often fails. In the test, 6 of 40 parts ended right after four tries.</p>
+    <p class="note">The model is small and often fails. In the test, 4 of 40 new kinds of part ended right within four tries.</p>
     <div class="row"><button class="main" id="go">Yes, make it</button><button class="link" id="back">Back</button></div>
     <p class="bad" id="error2" role="alert" hidden></p>
   </section>
@@ -122,7 +122,7 @@ pre{font:15px/1.55 Consolas,Menlo,monospace;white-space:pre-wrap;overflow-wrap:a
   <p id="small">A computer simulation, not a safety test. Do not trust a real load or a person's safety to it.</p>
 </footer>
 
-<dialog id="pick"><header><h2>Examples from the test</h2><button class="link" data-close>Close</button></header><p class="note">Real tries from the test. Only 6 of 40 ended right: here are 4 of those and 2 that failed.</p><ul id="list"></ul></dialog>
+<dialog id="pick"><header><h2>Examples from the test</h2><button class="link" data-close>Close</button></header><p class="note" style="margin:0 0 14px">Real tries from the test. Only 4 of 40 ended right: here are 3 of those and 2 that failed.</p><ul id="list"></ul></dialog>
 <dialog id="program"><header><h2>The program the model wrote</h2><button class="link" data-close>Close</button></header><pre></pre></dialog>
 
 <script type="importmap">{"imports":{"three":"/lib/three.module.min.js"}}</script>
@@ -294,9 +294,9 @@ async function show(i, keep) {
   let head, text
   const facts = () => `It weighs ${num(t.weight)} g and bends ${sim.bend < .1 ? 'less than 0.1' : num(sim.bend)} mm.`
   if (t.passed) { head = `It holds ${kg}`; text = `The most loaded spot reaches ${Math.round(100 * sim.stress / sim.allowed)}% of the stress that is allowed, and that already includes a safety factor of ${now.about.safety}. ${facts()}` }
-  else if (sim && sim.stress > sim.allowed) { head = `Too weak for ${kg}`; text = `The red spot gets ${num(sim.stress / sim.allowed)} times the stress that is allowed. ${facts()}` }
-  else if (sim) { head = FAIL[first.check]; text = first.check == 'weight' ? `It holds ${kg}, but weighs ${num(t.weight)} g. The limit is ${num(now.about.limit)} g.` : `It bends ${num(sim.bend)} mm under ${kg}. The limit is ${now.about.bend} mm.` }
-  else { head = FAIL[first.check]; const p = first.problems[0]; text = first.check == 'runs' ? 'The program the model wrote has a mistake, so there is no part to test.' : p[0].toUpperCase() + p.slice(1) + '.' + (many > 1 || first.problems.length > 1 ? ' Other checks failed too.' : '') }
+  else if (sim && first.check != 'shape' && sim.stress > sim.allowed) { head = `Too weak for ${kg}`; text = `The red spot gets ${num(sim.stress / sim.allowed)} times the stress that is allowed. ${facts()}` }
+  else if (sim && first.check != 'shape') { head = FAIL[first.check]; text = first.check == 'weight' ? `It holds ${kg}, but weighs ${num(t.weight)} g. The limit is ${num(now.about.limit)} g.` : `It bends ${num(sim.bend)} mm under ${kg}. The limit is ${now.about.bend} mm.` }
+  else { head = FAIL[first.check]; const p = first.problems[0]; text = first.check == 'runs' ? 'The program the model wrote has a mistake, so there is no part to test.' : p[0].toUpperCase() + p.slice(1) + '.' + (many > 1 || first.problems.length > 1 ? ' Other checks failed too.' : '') + (/pieces/.test(p) ? ' They are drawn further apart here.' : '') }
   $('#verdict strong').textContent = head; $('#verdict p').textContent = text
   $('#code').hidden = false; $('#getstep').hidden = $('#getstl').hidden = t.failed.some(f => f.check == 'runs' || f.check == 'solid')
   $('#sim').hidden = $('#load').hidden = !sim
@@ -304,8 +304,9 @@ async function show(i, keep) {
   if (mine != turn) return
   clear(); if (!d) return
   part = build(d); on = 0; pose(part, 0)
+  const apart = t.failed.some(f => f.check == 'solid') // pieces pulled apart have no true sizes
   if (sim) { group.add(around(part, now.about)); $('#kg').textContent = kg }
-  group.add(part.mesh, part.wire, scribe(part)); if (!keep) frame(part, now.about)
+  group.add(part.mesh, part.wire); if (!apart) group.add(scribe(part)); if (!keep) frame(part, now.about)
   press(!!sim)
 }
 function press(yes) { goal = yes ? 1 : 0; $('#load').textContent = yes ? 'Take the load off' : 'Put the load on'; $('#bent').textContent = part?.zoom > 1.5 ? `Bending drawn ${num(part.zoom)} times larger` : '' }

@@ -29,13 +29,24 @@ The question I measured: **does that loop really help, and is it the simulation 
 ## How it was tested
 - **The simulation against the textbook.** A beam fixed at one end must bend by a known formula: within 0.1%. A plate with a hole must have about three times the stress next to the hole: within 0.4% on the finest mesh.
 - **A finer mesh.** I solved all 30 good parts again on a finer mesh. Bending barely changed. The stress typically changed 1.4%, but for two parts 14% and 23%, and 1 of 30 verdicts changed.
-- **The grader with wrong parts.** I broke every good part on purpose in 13 ways: a hole missing, too thin, in inches, a loose piece, even a program that tries to write its own "passed" report. 382 of 382 were caught and all 60 good parts passed.
+- **The grader with wrong parts.** I broke the good parts on purpose in 14 ways: a hole missing, too thin, in inches, a loose piece, even a program that tries to write its own "passed" report. 391 of 391 were caught and all 60 good parts passed.
 - **The model on kinds of part it was not tuned on.** I improved the prompts on brackets, straps, bars and ceiling plates only. The score comes from seven other kinds, such as hooks and levers, scored once.
 
-@@RESULT@@
+## The result
+| Right on every check | First try | With the loop |
+|---|---|---|
+| Practice, 10 requests used for tuning, both languages | 4 of 40 | 22 of 40 |
+| **Sealed, 20 new requests, CadQuery** | **0 of 40** | **4 of 40** |
+| Sealed, OpenSCAD | 0 of 40 | 0 of 40 |
+
+So the loop works where I tuned it and hardly carries over. Two runs of all 20 agree on every verdict, so this is not a bad day. The controls in CadQuery: starting over gave @@AGAIN@@, no simulation gave @@SHAPE@@. The loop is ahead, but with so few successes I cannot say it is more than luck.
+
+The model's weak spot is not strength, it is space. It starts a shelf at x = 61 when the wall ends at x = 60, and the part falls apart. I checked all 212 tries called "not one piece": 189 had a real gap and 23 touched only at an edge or a corner.
 
 ## What went wrong on the way
-- **My own feedback was bad.** At first the loop hardly helped (2 of 10 practice parts). The message always said "make it 1.4 times thicker", even when the part was too heavy. When the advice followed from the measurement, the same model reached 7 of 10. The checker is only half of a loop: the other half is what you tell the model.
+- **My grader had a hole.** After the sealed test I looked at a passing post in the app. The request says a round foot, and this one was square. No check measured roundness, and my test with wrong parts never tried it. I added the check, measured every saved part again without running the model again, and the score fell from 6 to 4 (CadQuery) and from 2 to 0 (OpenSCAD). Lesson: a grader only catches what you thought of, so look at the winners with your own eyes.
+- **Half a program.** In 12 practice tries the model wrote one sentence and stopped. Now it is asked once to go on.
+- **My own feedback was bad.** At first the loop hardly helped (2 of 10 practice parts). The message always said "make it 1.4 times thicker", even when the part was too heavy. When the advice followed from the measurement, the same model reached 7 of 10 (one run each; the final version, over more runs, gets 12 of 20). The checker is only half of a loop: the other half is what you tell the model.
 - **The sharp corner trap.** At a perfectly sharp inner corner, the calculated stress grows for ever as the mesh gets finer. It is not real. I read the stress 2 mm away from such corners.
 - **My clamp was too good.** I first held the bar along a wide strip, which made it stiffer than the hand formula. The comparison with the formula showed it.
 - **A slow laptop looked like bad code.** A 60-second limit failed good programs when other work was running. The limit now counts processor time.

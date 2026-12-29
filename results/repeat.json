@@ -1,0 +1,11 @@
+{
+ "runs": 20,
+ "met_first_run": 2,
+ "met_second_run": 2,
+ "same": {
+  "first_program": 16,
+  "first_verdict": 20,
+  "end_verdict": 20
+ },
+ "end_differs": []
+}
